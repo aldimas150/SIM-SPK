@@ -5,6 +5,7 @@ import {LoadingProvider,useLoading} from './LoadingContext.jsx';
 import {mountLucideIcons} from './lucideIconSystem.jsx';
 import {enhanceSummary} from './smooth.js';
 import './smooth.css';
+import './button-system.css';
 
 const params=new URLSearchParams(location.search);
 let page=params.get('page')||'summary';
@@ -307,9 +308,10 @@ function App(){
     const workflowMessage=host.querySelector('#emptyWorkflowMessage');
     if(!card||!wrap||!caption||!count)return;
     const normalize=value=>String(value||'').trim().toLocaleLowerCase('id');
+    const hasOpenDetailFilter=Boolean(openDetailFilter&&(openDetailFilter.createdBy!==null||openDetailFilter.date));
     let visibleCount=0;
     rows.forEach(row=>{
-      const matches=!openDetailFilter||(
+      const matches=!hasOpenDetailFilter||(
         (openDetailFilter.createdBy===null||normalize(row.dataset.spkCreatedBy)===normalize(openDetailFilter.createdBy))&&
         (!openDetailFilter.date||row.dataset.spkDate===openDetailFilter.date)
       );
@@ -318,10 +320,15 @@ function App(){
     });
     rows.forEach((row,index)=>{if(!row.hidden)row.querySelector('.no').textContent=String(visibleCount?rows.slice(0,index).filter(r=>!r.hidden).length+1:0)});
     count.textContent=new Intl.NumberFormat('id-ID').format(visibleCount);
-    caption.textContent=openDetailFilter
+    caption.textContent=hasOpenDetailFilter
       ? `${openDetailFilter.name}${openDetailFilter.date?` · ${openDetailFilter.date}`:''} · ${new Intl.NumberFormat('id-ID').format(visibleCount)} SPK OPEN`
       : 'Seluruh SPK OPEN dari periode import terpilih';
-    if(reset)reset.hidden=!openDetailFilter;
+    if(reset){
+      reset.hidden=!hasOpenDetailFilter;
+      reset.disabled=!hasOpenDetailFilter;
+      reset.tabIndex=hasOpenDetailFilter?0:-1;
+      reset.setAttribute('aria-hidden',String(!hasOpenDetailFilter));
+    }
     if(empty)empty.hidden=visibleCount!==0;
     const table=wrap.querySelector('table');
     if(table)table.hidden=visibleCount===0;
@@ -337,7 +344,7 @@ function App(){
     };
     updateChart();
     wrap.scrollTop=0;wrap.scrollLeft=0;
-    if(openDetailFilter)card.scrollIntoView({behavior:'smooth',block:'start'});
+    if(hasOpenDetailFilter)card.scrollIntoView({behavior:'smooth',block:'start'});
     return()=>clearTimeout(timer);
   },[doc,openDetailFilter]);
 

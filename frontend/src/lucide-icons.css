@@ -23,16 +23,21 @@
   color: inherit;
   transition: color 0.16s ease;
 }
-.auth-door-icon {
-  display: block;
+.auth-action-icon {
   flex: 0 0 24px;
   width: 24px;
   height: 24px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.auth-action-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.9;
 }
 .lucide-kpi-icon {
   margin-right: 0;

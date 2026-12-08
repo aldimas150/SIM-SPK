@@ -13,19 +13,18 @@ test('summary keeps the selected import period', () => {
   const html = views.summary({ data, user: { role: 'admin' } });
   assert.match(html, /window\.__spkCurrentImport=1/);
 });
-test('summary uses the Door Perspective logout icon and keeps dynamic matrix count controls', () => {
+test('summary uses the shared logout icon slot and keeps dynamic matrix count controls', () => {
   const html = views.summary({ data, user: { role: 'admin' } });
-  assert.match(html, /<svg class="auth-door-icon"[^>]*width="24" height="24" viewBox="0 0 24 24"/);
-  assert.match(html, /M15\.5 12H22m0 0-3-3m3 3-3 3/);
-  assert.doesNotMatch(html, /logout-door-icon|LogOut/);
+  assert.match(html, /<svg class="auth-action-icon"[^>]*width="24" height="24" viewBox="0 0 24 24"/);
+  assert.doesNotMatch(html, /auth-door-icon|logout-door-icon|LogOut/);
   assert.match(html, /<div class="matrix-filter-group">[\s\S]*<span class="matrix-count" id="matrixCount"/);
   assert.match(html, /countLabel\.textContent=`\$\{visible\.length\} dari \$\{allRows\.length\} petugas`/);
   assert.ok(html.includes('action="/?page=logout"'));
 });
-test('public summary login action uses the inward Door Perspective icon', () => {
+test('public summary login action uses the shared auth icon slot', () => {
   const html = views.summary({ data, user: null });
-  assert.match(html, /<svg class="auth-door-icon"[^>]*width="24" height="24" viewBox="0 0 24 24"/);
-  assert.match(html, /M22 12h-6\.5m0 0 3-3m-3 3 3 3/);
+  assert.match(html, /<svg class="auth-action-icon"[^>]*width="24" height="24" viewBox="0 0 24 24"/);
+  assert.doesNotMatch(html, /auth-door-icon/);
   assert.doesNotMatch(html, /<svg[^>]*>[^<]*LogIn/);
 });
 test('Summary, Upload, and PIC pages share identical logout button markup', () => {

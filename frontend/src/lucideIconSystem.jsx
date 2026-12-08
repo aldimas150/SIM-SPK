@@ -1,20 +1,19 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-import {doorPerspectiveIcon} from './doorPerspectiveIcon.js';
 import './lucide-icons.css';
 import {
   ArrowDownWideNarrow,Building2,CalendarDays,ChartColumnIncreasing,ChartPie,ChevronLeft,ChevronRight,
   CircleAlert,CircleCheck,ClipboardCheck,ClipboardClock,ClipboardList,CloudUpload,Clock,ClockAlert,
   Activity,ChartNoAxesColumn,CircleCheckBig,Download,Eye,FileDown,FileSpreadsheet,FileUp,Files,FolderOpen,History,Info,LayoutGrid,LayoutList,ListFilter,LoaderCircle,LockKeyhole,
   PanelLeftClose,PanelLeftOpen,Percent,RefreshCw,RotateCcw,Save,Search,ShieldCheck,
-  SquarePen,Trash2,TriangleAlert,UserRound,UserRoundPlus,UsersRound,X
+  SquarePen,Trash2,TriangleAlert,UserRound,UserRoundCog,UserRoundMinus,UserRoundPlus,UsersRound,X
 } from 'lucide-react';
 
 const icons={ArrowDownWideNarrow,Building2,CalendarDays,ChartColumnIncreasing,ChartPie,ChevronLeft,ChevronRight,
   CircleAlert,CircleCheck,ClipboardCheck,ClipboardClock,ClipboardList,CloudUpload,Clock,ClockAlert,
   Activity,ChartNoAxesColumn,CircleCheckBig,Download,Eye,FileDown,FileSpreadsheet,FileUp,Files,FolderOpen,History,Info,LayoutGrid,LayoutList,ListFilter,LoaderCircle,LockKeyhole,
   PanelLeftClose,PanelLeftOpen,Percent,RefreshCw,RotateCcw,Save,Search,ShieldCheck,
-  SquarePen,Trash2,TriangleAlert,UserRound,UserRoundPlus,UsersRound,X};
+  SquarePen,Trash2,TriangleAlert,UserRound,UserRoundCog,UserRoundMinus,UserRoundPlus,UsersRound,X};
 
 function mountIcon(element,name,size,roots,{className='',position}={}){
   if(!element||!icons[name])return null;
@@ -39,7 +38,7 @@ function mountIcon(element,name,size,roots,{className='',position}={}){
 }
 
 function svgIcon(svg){
-  if(svg.closest('.sidebar-toggle'))return ['PanelLeftOpen',22];
+  if(svg.closest('.sidebar-toggle,.app-menu-toggle'))return ['PanelLeftOpen',22];
   const nav=svg.closest('.side-nav-link');
   if(nav){
     const label=(nav.getAttribute('aria-label')||'').toLowerCase();
@@ -51,7 +50,7 @@ function svgIcon(svg){
   if(svg.closest('.period-previous'))return ['ChevronLeft',18];
   if(svg.closest('.step-file-icon'))return ['FileSpreadsheet',22];
   if(svg.closest('.cloud-icon'))return ['CloudUpload',40];
-  if(svg.closest('.process-button'))return ['FileUp',18];
+  if(svg.closest('.process-button'))return ['FileUp',22];
   if(svg.closest('.history-summary'))return ['Eye',18];
   if(svg.closest('.delete-import-button'))return ['Trash2',18];
   if(svg.closest('.upload-info-icon'))return ['Info',22];
@@ -93,41 +92,60 @@ export function mountLucideIcons(container){
   roots.cleanups=[];
   const mount=(element,name,size,options)=>mountIcon(element,name,size,roots,options);
 
+  const appHeader=container.querySelector('.app-header');
+  if(appHeader&&!appHeader.querySelector('.app-menu-toggle')){
+    const toggle=document.createElement('button');
+    toggle.className='app-menu-toggle';
+    toggle.type='button';
+    toggle.setAttribute('aria-label','Buka navigasi');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','mainNavigation');
+    toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg>';
+    appHeader.insertBefore(toggle,appHeader.firstChild);
+  }
+
   container.querySelectorAll('svg').forEach(svg=>{
-    if(svg.classList.contains('auth-door-icon'))return;
-    const authControl=svg.closest('.app-action,button[type="submit"]');
+    const authControl=svg.closest('.app-action,.sidebar-logout-button,button[type="submit"],a[href*="page=login"],a[href*="page=logout"]');
     if(authControl){
       const text=(authControl.textContent||authControl.getAttribute('title')||'').toLowerCase();
       if(text.includes('keluar')||text.includes('logout')){
-        svg.outerHTML=doorPerspectiveIcon('logout');
+        mount(svg,'UserRoundMinus',24,{className:'auth-action-icon'});
         return;
       }
       if(text.includes('login')||text.includes('masuk')){
-        svg.outerHTML=doorPerspectiveIcon('login');
+        mount(svg,'UserRoundCog',24,{className:'auth-action-icon'});
         return;
       }
     }
+    if(svg.classList.contains('auth-action-icon'))return;
     const [name,size]=svgIcon(svg);
-    mount(svg,name,size);
+    mount(svg,name,size,svg.closest('.process-button')?{className:'lucide-button-icon'}:undefined);
   });
 
-  const sidebarToggle=container.querySelector('.sidebar-toggle');
-  const sidebarIcon=sidebarToggle?.querySelector('.lucide-icon-slot');
-  if(sidebarToggle&&sidebarIcon?._lucideRoot){
-    const updateSidebarIcon=()=>{
-      const expanded=sidebarToggle.getAttribute('aria-expanded')==='true';
-      const Icon=expanded?PanelLeftClose:PanelLeftOpen;
-      const label=expanded?'Ciutkan sidebar':'Buka sidebar';
-      sidebarToggle.setAttribute('aria-label',label);
-      sidebarToggle.title=label;
-      sidebarIcon._lucideRoot.render(React.createElement(Icon,{
-        size:22,strokeWidth:1.9,strokeLinecap:'round',strokeLinejoin:'round',
-        'aria-hidden':true,focusable:false
-      }));
-    };
-    updateSidebarIcon();
-    const observer=new MutationObserver(updateSidebarIcon);
-    observer.observe(sidebarToggle,{attributes:true,attributeFilter:['aria-expanded']});
+  container.querySelectorAll('.app-action,.sidebar-logout-button,button[type="submit"],a[href*="page=login"],a[href*="page=logout"]').forEach(control=>{
+    const text=(control.textContent||control.getAttribute('aria-label')||control.getAttribute('title')||'').toLowerCase();
+    const name=text.includes('keluar')||text.includes('logout')?'UserRoundMinus':text.includes('login')||text.includes('masuk')?'UserRoundCog':null;
+    if(name&&!control.querySelector(':scope > .lucide-icon-slot'))mount(control,name,24,{className:'lucide-button-icon auth-action-icon',position:'before'});
+  });
+
+  const sidebarToggles=[...container.querySelectorAll('.sidebar-toggle,.app-menu-toggle')];
+  const updateSidebarIcons=()=>sidebarToggles.forEach(toggle=>{
+    const iconSlot=toggle.querySelector(':scope > .lucide-icon-slot');
+    if(!iconSlot?._lucideRoot)return;
+    const expanded=toggle.getAttribute('aria-expanded')==='true';
+    const Icon=expanded?PanelLeftClose:PanelLeftOpen;
+    const label=expanded?'Ciutkan sidebar':'Buka sidebar';
+    toggle.setAttribute('aria-label',label);
+    toggle.title=label;
+    iconSlot._lucideRoot.render(React.createElement(Icon,{
+      size:22,strokeWidth:1.9,strokeLinecap:'round',strokeLinejoin:'round',
+      'aria-hidden':true,focusable:false
+    }));
+  });
+  if(sidebarToggles.length){
+    updateSidebarIcons();
+    const observer=new MutationObserver(updateSidebarIcons);
+    sidebarToggles.forEach(toggle=>observer.observe(toggle,{attributes:true,attributeFilter:['aria-expanded']}));
     roots.cleanups.push(()=>observer.disconnect());
   }
 
@@ -146,10 +164,6 @@ export function mountLucideIcons(container){
   const addBefore=(element,name,size=20,className='')=>{
     if(element&&!element.querySelector(':scope > .lucide-icon-slot'))mount(element,name,size,{className,position:'before'});
   };
-  const addDoorBefore=(element,direction,className='')=>{
-    if(element&&!element.querySelector(':scope > .auth-door-icon'))element.insertAdjacentHTML('afterbegin',doorPerspectiveIcon(direction,className));
-  };
-
   container.querySelectorAll('.app-action.primary[title]').forEach(button=>{
     const text=(button.textContent||button.title||'').toLowerCase();
     if(text.includes('login'))button.setAttribute('aria-label',button.getAttribute('aria-label')||'Login');
@@ -160,8 +174,6 @@ export function mountLucideIcons(container){
     const name=labelIcon(label);
     if(name)addBefore(label,name,18,'lucide-field-icon');
   });
-  const loginSubmit=container.querySelector('.login-card button[type="submit"]');
-  if(loginSubmit)addDoorBefore(loginSubmit,'login','lucide-button-icon');
   const uploadLink=container.querySelector('a.btn-outline-success[href*="page=import"]');
   if(uploadLink)addBefore(uploadLink,'CloudUpload',17,'lucide-button-icon');
   const exportLink=container.querySelector('a.btn-success[href*="page=export"]');

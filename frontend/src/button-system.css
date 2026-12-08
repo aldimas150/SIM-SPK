@@ -1,0 +1,172 @@
+/* Shared button sizing across the native-rendered pages. */
+:is(button:not(.sidebar-toggle):not(.app-menu-toggle), input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .app-action, .side-nav-link, .sidebar-logout-button, a[role="button"]) {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle;
+  gap: 8px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 14px !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+
+:is(button, input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .app-action, .side-nav-link, .sidebar-logout-button, a[role="button"])[hidden] {
+  display: none !important;
+}
+
+#openSpkDetail .panel-head > .reset-open-detail[hidden] {
+  display: inline-flex !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+:is(button:not(.sidebar-toggle):not(.app-menu-toggle), input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .app-action, .side-nav-link, .sidebar-logout-button, a[role="button"]) > .lucide-icon-slot {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+:is(button:not(.sidebar-toggle):not(.app-menu-toggle), input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .app-action, .side-nav-link, .sidebar-logout-button, a[role="button"]) :is(svg, .lucide-icon-slot svg) {
+  flex: 0 0 auto;
+  vertical-align: middle;
+  stroke-width: 1.9 !important;
+}
+
+/* Primary actions and navigation */
+:is(.app-action, .side-nav-link, .sidebar-logout-button, .process-button, .login-card button[type="submit"], .btn-primary, .btn-success, .btn-save, .upload-submit) {
+  height: 44px !important;
+  min-height: 44px !important;
+  padding-inline: 16px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  gap: 8px !important;
+}
+
+:is(.app-action, .side-nav-link, .sidebar-logout-button, .process-button, .login-card button[type="submit"], .btn-primary, .btn-success, .btn-save, .upload-submit) :is(svg, .lucide-icon-slot svg) {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* Sidebar toggle has an isolated rule set so generic button sizing cannot alter it. */
+.sidebar-toggle,
+.app-menu-toggle {
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  flex: 0 0 44px !important;
+  padding: 0 !important;
+  border: 1px solid #DCE5E0 !important;
+  border-radius: 10px !important;
+  background: #fff;
+  color: #308562 !important;
+}
+
+.sidebar-toggle {
+  display: grid !important;
+  place-items: center !important;
+}
+
+.app-menu-toggle {
+  place-items: center !important;
+}
+
+.sidebar-toggle > .lucide-icon-slot,
+.app-menu-toggle > .lucide-icon-slot {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.sidebar-toggle > .lucide-icon-slot svg,
+.app-menu-toggle > .lucide-icon-slot svg {
+  display: block;
+  width: 22px !important;
+  height: 22px !important;
+  stroke: #308562 !important;
+  stroke-width: 1.9 !important;
+}
+
+.sidebar-toggle:hover,
+.sidebar-toggle:focus-visible,
+.app-menu-toggle:hover,
+.app-menu-toggle:focus-visible {
+  background: #edf6f2 !important;
+  border-color: #b9d8cb !important;
+  outline: 0;
+}
+
+.app-action > .lucide-icon-slot {
+  margin: 0 !important;
+}
+
+/* Secondary actions */
+:is(.btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-outline-danger, .btn-secondary, .btn-cancel, .pick-file, .reset-file, .sample-link, .period-previous, .period-next) {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding-inline: 14px !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  gap: 8px !important;
+}
+
+:is(.btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-outline-danger, .btn-secondary, .btn-cancel, .pick-file, .reset-file, .sample-link, .period-previous, .period-next) :is(svg, .lucide-icon-slot svg) {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Compact actions within tables */
+:is(td, .row-actions, .name-actions) :is(button, .btn, .button, a[role="button"], .btn-edit, .btn-cancel) {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding-inline: 12px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  gap: 7px !important;
+}
+
+:is(td, .row-actions, .name-actions) :is(button, .btn, .button, a[role="button"], .btn-edit, .btn-cancel) :is(svg, .lucide-icon-slot svg) {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+@media (max-width: 760px) {
+  :is(button:not(.sidebar-toggle):not(.app-menu-toggle), input[type="button"], input[type="submit"], input[type="reset"], .btn, .button, .app-action, .side-nav-link, .sidebar-logout-button, a[role="button"]) {
+    height: 44px !important;
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .app-action {
+    width: 44px !important;
+    min-width: 44px !important;
+    padding-inline: 0 !important;
+  }
+
+  .sidebar-toggle,
+  .app-menu-toggle {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    flex-basis: 44px !important;
+    padding: 0 !important;
+  }
+
+  :is(td, .row-actions, .name-actions) :is(button, .btn, .button, a[role="button"], .btn-edit, .btn-cancel) {
+    height: 44px !important;
+    min-height: 44px !important;
+    min-width: 44px;
+  }
+}
