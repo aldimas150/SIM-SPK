@@ -76,7 +76,9 @@ function App(){
   const navigationStop=useRef(null);
   const [doc,setDoc]=useState(null);
   const [authStatus,setAuthStatus]=useState('checking');
-  const [openDetailFilter,setOpenDetailFilter]=useState(null);
+  const [selectedUser,setSelectedUser]=useState(null);
+  const [selectedDate,setSelectedDate]=useState(null);
+  const selectedUserCode=selectedUser?.createdBy??null;
   const [error,setError]=useState('');
   const {startLoading,withLoading}=useLoading();
 
@@ -171,6 +173,10 @@ function App(){
       }
       document.head.append(element.cloneNode(true));
     }
+    const themeHref=new URL('/assets/css/ggf-theme.css?v=responsive-matrix-white-20261212',location.href).href;
+    let themeLink=[...document.head.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href===themeHref);
+    if(!themeLink){themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href=themeHref;}
+    document.head.append(themeLink);
     const host=ref.current;
     const scripts=[...doc.querySelectorAll('script')];
     doc.body.querySelectorAll('script').forEach(script=>script.remove());
@@ -280,16 +286,22 @@ function App(){
       if(totalDay){
         const dayNumber=Number(totalDay.dataset.day);
         const date=host.querySelectorAll('thead .day-head[data-date]')[dayNumber-1]?.dataset.date;
-        setOpenDetailFilter({createdBy:null,name:'Semua petugas',date:date||null});
+        setSelectedUser(null);
+        setSelectedDate(date||null);
         return;
       }
       if(!nameButton&&!openCell&&!dayButton)return;
       const row=(nameButton||openCell||dayButton).closest('tr[data-created-by]');
       if(!row)return;
       const createdBy=row.dataset.createdBy==='__empty__'?'':row.dataset.createdBy;
-      setOpenDetailFilter({createdBy,name:row.cells[0].textContent.trim(),date:dayButton?.dataset.date||null});
+      const name=(nameButton?.textContent||row.querySelector('.name')?.textContent||'').trim();
+      setSelectedUser({createdBy,name});
+      setSelectedDate(dayButton?.dataset.date||null);
     };
-    const reset=()=>setOpenDetailFilter(null);
+    const reset=()=>{
+      setSelectedUser(null);
+      setSelectedDate(null);
+    };
     matrix.addEventListener('click',select);
     host.querySelector('#resetOpenDetail')?.addEventListener('click',reset);
     return()=>{
@@ -305,15 +317,14 @@ function App(){
     const wrap=host.querySelector('#openDetailWrap'),caption=host.querySelector('#openDetailCaption');
     const count=host.querySelector('#openDetailCount'),empty=host.querySelector('#openDetailEmpty');
     const reset=host.querySelector('#resetOpenDetail');
-    const workflowMessage=host.querySelector('#emptyWorkflowMessage');
     if(!card||!wrap||!caption||!count)return;
     const normalize=value=>String(value||'').trim().toLocaleLowerCase('id');
-    const hasOpenDetailFilter=Boolean(openDetailFilter&&(openDetailFilter.createdBy!==null||openDetailFilter.date));
+    const hasOpenDetailFilter=Boolean(selectedUser||selectedDate);
     let visibleCount=0;
     rows.forEach(row=>{
       const matches=!hasOpenDetailFilter||(
-        (openDetailFilter.createdBy===null||normalize(row.dataset.spkCreatedBy)===normalize(openDetailFilter.createdBy))&&
-        (!openDetailFilter.date||row.dataset.spkDate===openDetailFilter.date)
+        (!selectedUser||normalize(row.dataset.spkCreatedBy)===normalize(selectedUser.createdBy))&&
+        (!selectedDate||row.dataset.spkDate===selectedDate)
       );
       row.hidden=!matches;
       if(matches)visibleCount++;
@@ -321,7 +332,7 @@ function App(){
     rows.forEach((row,index)=>{if(!row.hidden)row.querySelector('.no').textContent=String(visibleCount?rows.slice(0,index).filter(r=>!r.hidden).length+1:0)});
     count.textContent=new Intl.NumberFormat('id-ID').format(visibleCount);
     caption.textContent=hasOpenDetailFilter
-      ? `${openDetailFilter.name}${openDetailFilter.date?` · ${openDetailFilter.date}`:''} · ${new Intl.NumberFormat('id-ID').format(visibleCount)} SPK OPEN`
+      ? `${selectedUser?.name||'Semua petugas'}${selectedDate?` · ${selectedDate}`:''} · ${new Intl.NumberFormat('id-ID').format(visibleCount)} SPK OPEN`
       : 'Seluruh SPK OPEN dari periode import terpilih';
     if(reset){
       reset.hidden=!hasOpenDetailFilter;
@@ -332,7 +343,18 @@ function App(){
     if(empty)empty.hidden=visibleCount!==0;
     const table=wrap.querySelector('table');
     if(table)table.hidden=visibleCount===0;
-    const workflowRows=rows.filter(row=>!row.hidden&&row.dataset.noWorkflow==='true'&&row.dataset.spkDate);
+  },[doc,selectedUser,selectedDate]);
+
+  useEffect(()=>{
+    if(!doc||page!=='summary')return;
+    const host=ref.current;
+    const rows=[...host.querySelectorAll('#openSpkDetail tbody tr[data-spk-created-by]')];
+    const workflowMessage=host.querySelector('#emptyWorkflowMessage');
+    const normalize=value=>String(value||'').trim().toLocaleLowerCase('id');
+    const workflowRows=rows.filter(row=>
+      row.dataset.noWorkflow==='true'&&row.dataset.spkDate&&
+      (selectedUserCode===null||normalize(row.dataset.spkCreatedBy)===normalize(selectedUserCode))
+    );
     if(workflowMessage)workflowMessage.style.display=workflowRows.length?'none':'grid';
     const chartLabels=Array.from({length:31},(_,index)=>31-index);
     const chartValues=chartLabels.map(day=>workflowRows.filter(row=>Number(row.dataset.spkDate.slice(-2))===day).length);
@@ -343,10 +365,8 @@ function App(){
       if(attempts++<40)timer=setTimeout(updateChart,50);
     };
     updateChart();
-    wrap.scrollTop=0;wrap.scrollLeft=0;
-    if(hasOpenDetailFilter)card.scrollIntoView({behavior:'smooth',block:'start'});
     return()=>clearTimeout(timer);
-  },[doc,openDetailFilter]);
+  },[doc,selectedUserCode]);
 
   return <>
     {error&&<div role="alert" className="alert alert-danger" style={{position:'fixed',top:8,left:'15%',right:'5%',zIndex:10001}}>

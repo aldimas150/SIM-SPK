@@ -205,9 +205,14 @@ export function mountLucideIcons(container){
   const deleteTitle=container.querySelector('.delete-dialog h2');
   if(deleteTitle)addBefore(deleteTitle,'TriangleAlert',22,'lucide-heading-icon');
 
-  container.querySelectorAll('.chart-summary span').forEach(item=>{
+  container.querySelectorAll('.chart-summary > span').forEach(item=>{
     const text=(item.textContent||'').toLowerCase();
     addBefore(item,text.includes('tepat')?'CircleCheck':text.includes('3')?'Clock':'ClockAlert',15,'lucide-status-icon');
+  });
+
+  container.querySelectorAll('.close-month-controls button').forEach(button=>{
+    button.replaceChildren();
+    mount(button,Number(button.dataset.monthStep)<0?'ChevronLeft':'ChevronRight',16);
   });
 
   container.querySelectorAll('.matrix-tools input[type="search"]').forEach(input=>{

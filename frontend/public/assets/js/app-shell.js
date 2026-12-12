@@ -71,7 +71,9 @@
   tooltip.setAttribute('aria-hidden', 'true');
   tooltip.hidden = true;
   const title = document.createElement('strong');
+  title.className = 'sidebar-tooltip-title';
   const description = document.createElement('span');
+  description.className = 'sidebar-tooltip-description';
   tooltip.append(title, description);
   document.body.append(tooltip);
 
@@ -105,6 +107,10 @@
     tooltip.setAttribute('aria-hidden', 'true');
   };
   const showTooltip = target => {
+    if (activeTarget === target) {
+      positionTooltip();
+      return;
+    }
     if (activeTarget && activeTarget !== target) hideTooltip(activeTarget);
     activeTarget = target;
     title.textContent = target.dataset.tooltipTitle;
@@ -158,6 +164,104 @@
 })();
 
 (() => {
+  const matrix = document.querySelector('#activityMatrix');
+  if (!matrix) return;
+
+  const targetSelector = '.day-head[data-matrix-tooltip], .day-cell-btn[data-matrix-tooltip]';
+  const tooltip = document.createElement('div');
+  tooltip.className = 'matrix-date-tooltip';
+  tooltip.id = 'matrixDateTooltip';
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.setAttribute('aria-hidden', 'true');
+  tooltip.hidden = true;
+  document.body.append(tooltip);
+
+  let activeTarget = null;
+  let hoveredTarget = null;
+  let focusedTarget = null;
+  const tooltipTarget = event => {
+    if (!(event.target instanceof Element)) return null;
+    const target = event.target.closest(targetSelector);
+    return target && matrix.contains(target) ? target : null;
+  };
+  const positionTooltip = () => {
+    if (!activeTarget || tooltip.hidden) return;
+    const anchor = activeTarget.getBoundingClientRect();
+    const gap = 8;
+    const margin = 8;
+    const box = tooltip.getBoundingClientRect();
+    const left = Math.max(margin, Math.min(
+      anchor.left + anchor.width / 2 - box.width / 2,
+      window.innerWidth - box.width - margin,
+    ));
+    let top = anchor.top - box.height - gap;
+    if (top < margin) top = anchor.bottom + gap;
+    if (top + box.height > window.innerHeight - margin) {
+      top = Math.max(margin, anchor.top - box.height - gap);
+    }
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  };
+  const hideTooltip = target => {
+    if (target && activeTarget !== target) return;
+    const previousDescription = activeTarget?.dataset.matrixTooltipPreviousDescription;
+    if (activeTarget) {
+      if (previousDescription) activeTarget.setAttribute('aria-describedby', previousDescription);
+      else activeTarget.removeAttribute('aria-describedby');
+      delete activeTarget.dataset.matrixTooltipPreviousDescription;
+    }
+    activeTarget = null;
+    tooltip.hidden = true;
+    tooltip.setAttribute('aria-hidden', 'true');
+  };
+  const showTooltip = target => {
+    if (activeTarget && activeTarget !== target) hideTooltip(activeTarget);
+    activeTarget = target;
+    tooltip.textContent = target.dataset.matrixTooltip;
+    target.dataset.matrixTooltipPreviousDescription = target.getAttribute('aria-describedby') || '';
+    target.setAttribute('aria-describedby', tooltip.id);
+    tooltip.hidden = false;
+    tooltip.setAttribute('aria-hidden', 'false');
+    positionTooltip();
+  };
+  const relatedInside = (target, relatedTarget) => relatedTarget instanceof Node && target.contains(relatedTarget);
+
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType === 'touch') return;
+    const target = tooltipTarget(event);
+    if (!target || target === hoveredTarget || relatedInside(target, event.relatedTarget)) return;
+    hoveredTarget = target;
+    showTooltip(target);
+  });
+  document.addEventListener('pointerout', event => {
+    const target = tooltipTarget(event);
+    if (!target || target !== hoveredTarget || relatedInside(target, event.relatedTarget)) return;
+    hoveredTarget = null;
+    if (focusedTarget !== target) hideTooltip(target);
+  });
+  document.addEventListener('focusin', event => {
+    const target = tooltipTarget(event);
+    if (!target) return;
+    focusedTarget = target;
+    showTooltip(target);
+  });
+  document.addEventListener('focusout', event => {
+    const target = tooltipTarget(event);
+    if (!target || target !== focusedTarget || relatedInside(target, event.relatedTarget)) return;
+    focusedTarget = null;
+    if (hoveredTarget !== target) hideTooltip(target);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !activeTarget) return;
+    hoveredTarget = null;
+    focusedTarget = null;
+    hideTooltip(activeTarget);
+  });
+  window.addEventListener('resize', positionTooltip);
+  window.addEventListener('scroll', positionTooltip, true);
+})();
+
+(() => {
   if (!window.Chart || !document.querySelector('.chart-scroll')) return;
 
   const mobile = window.matchMedia('(max-width: 767px), (max-width: 900px) and (orientation: landscape) and (max-height: 500px)');
@@ -168,9 +272,11 @@
       if (!mobile.matches || !chartIds.includes(chart.canvas.id)) return;
       const { ctx } = chart;
       ctx.save();
-      ctx.font = '600 10px Inter,system-ui,sans-serif';
+      ctx.font = '600 11px Inter, Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      const isCloseChart = chart.canvas.id === 'classChart';
+      const closeChartArea = isCloseChart ? chart.chartArea : null;
       chart.data.datasets.forEach((dataset, datasetIndex) => {
         chart.getDatasetMeta(datasetIndex).data.forEach((bar, index) => {
           const value = Number(dataset.data[index] || 0);
@@ -178,8 +284,52 @@
           const { x, y, base, width } = bar.getProps(['x', 'y', 'base', 'width'], true);
           const segmentHeight = Math.abs(base - y);
           const label = `${value.toFixed(1).replace('.', ',')}%`;
-          if (segmentHeight < 19 || width < ctx.measureText(label).width + 8) return;
-          ctx.fillStyle = chart.canvas.id === 'openChart' || datasetIndex !== 1 ? '#fff' : '#55380d';
+          if (isCloseChart) {
+            if (!closeChartArea) return;
+            const segmentTop = Math.min(y, base);
+            const segmentBottom = Math.max(y, base);
+            const centerY = (y + base) / 2;
+            const color = datasetIndex === 1 ? '#000000' : '#fff';
+            ctx.font = '600 11px Inter, Arial, sans-serif';
+            const oneLineHeight = 19;
+            const oneLineTop = centerY - oneLineHeight / 2;
+            const oneLineBottom = centerY + oneLineHeight / 2;
+            const oneLineWidth = ctx.measureText(label).width;
+            const oneLineFits = segmentHeight >= oneLineHeight
+              && oneLineWidth <= width
+              && x - oneLineWidth / 2 >= closeChartArea.left
+              && x + oneLineWidth / 2 <= closeChartArea.right
+              && oneLineTop >= segmentTop
+              && oneLineBottom <= segmentBottom
+              && oneLineTop >= closeChartArea.top
+              && oneLineBottom <= closeChartArea.bottom;
+            ctx.fillStyle = color;
+            if (oneLineFits) {
+              ctx.fillText(label, x, centerY);
+              return;
+            }
+            const compactFontSize = 9;
+            const lineHeight = compactFontSize + 2;
+            const totalHeight = lineHeight * 2;
+            const numberLabel = label.slice(0, -1);
+            ctx.font = `600 ${compactFontSize}px Inter, Arial, sans-serif`;
+            const compactWidth = Math.max(ctx.measureText(numberLabel).width, ctx.measureText('%').width);
+            const compactFits = segmentHeight >= totalHeight
+              && compactWidth <= width
+              && x - compactWidth / 2 >= closeChartArea.left
+              && x + compactWidth / 2 <= closeChartArea.right
+              && centerY - totalHeight / 2 >= segmentTop
+              && centerY + totalHeight / 2 <= segmentBottom
+              && centerY - totalHeight / 2 >= closeChartArea.top
+              && centerY + totalHeight / 2 <= closeChartArea.bottom;
+            if (!compactFits) return;
+            ctx.fillText(numberLabel, x, centerY - lineHeight / 2);
+            ctx.fillText('%', x, centerY + lineHeight / 2);
+            return;
+          }
+          const labelWidth = ctx.measureText(label).width;
+          if (segmentHeight < 19 || width < labelWidth + 8) return;
+          ctx.fillStyle = chart.canvas.id === 'openChart' || datasetIndex !== 1 ? '#fff' : '#000000';
           ctx.fillText(label, x, (y + base) / 2);
         });
       });
@@ -227,8 +377,7 @@
           chart.options.plugins[layout.labelPluginId] = false;
           chart.options.plugins.tooltip = {
             ...chart.options.plugins.tooltip,
-            enabled: true,
-            mode: 'nearest',
+            enabled: false,
             intersect: true,
           };
         } else {

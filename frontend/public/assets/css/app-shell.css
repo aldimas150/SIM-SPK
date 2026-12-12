@@ -125,11 +125,15 @@ body.app-shell .activity-matrix .excel-table thead th.matrix-title{background-co
 /* Sidebar help is rendered in the document body so it is not clipped by the rail. */
 .sidebar-tooltip{position:fixed;z-index:2000;box-sizing:border-box;width:max-content;min-width:190px;max-width:min(280px,calc(100vw - 24px));max-height:calc(100vh - 16px);overflow-y:auto;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:#202925;color:#fff;box-shadow:0 8px 24px rgba(8,20,15,.24);pointer-events:none;transform:translateY(-50%);opacity:1;transition:opacity .12s ease}
 .sidebar-tooltip[hidden]{display:none}
-.sidebar-tooltip strong{display:block;color:#fff;font-size:12px;font-weight:750;line-height:1.25}
-.sidebar-tooltip span{display:block;margin-top:4px;color:#e1e8e5;font-size:10px;font-weight:400;line-height:1.4;white-space:normal}
+.sidebar-tooltip .sidebar-tooltip-title{display:block;color:#FFFFFF;font-size:12px;font-weight:750;line-height:1.25}
+.sidebar-tooltip .sidebar-tooltip-description{display:block;margin-top:4px;color:#FFFFFF;font-size:10px;font-weight:400;line-height:1.4;white-space:normal}
 .sidebar-tooltip::before{position:absolute;top:50%;left:-5px;width:9px;height:9px;border-left:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:#202925;content:"";transform:translateY(-50%) rotate(45deg)}
 .sidebar-tooltip[data-placement="left"]::before{right:-5px;left:auto;border:0;border-top:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08)}
 @media(prefers-reduced-motion:reduce){.sidebar-tooltip{transition:none}}
+
+/* Compact tooltip for the date controls in the Monitoring SPK matrix. */
+.matrix-date-tooltip{position:fixed;z-index:2001;box-sizing:border-box;width:max-content;max-width:min(260px,calc(100vw - 16px));padding:9px 10px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:#202925;color:#fff;box-shadow:0 8px 20px rgba(8,20,15,.22);font:500 12px/1.35 Inter,Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;pointer-events:none}
+.matrix-date-tooltip[hidden]{display:none}
 
 /* Green and white dashboard treatment based on the irrigation reference. */
 body.app-shell{background:#f7f8f9!important;color:#19382b}
@@ -143,6 +147,7 @@ body.app-shell .chart-grid{grid-template-columns:minmax(0,1fr);gap:20px}
 body.app-shell .chart-panel{min-height:0;border-radius:18px}
 body.app-shell .chart-panel h2{position:relative;margin:0 18px;padding:18px 12px 14px 16px;border-bottom:1px solid #e7eeeb;color:#173e2e;font-size:17px;font-weight:750}
 body.app-shell .chart-panel h2:before{position:absolute;top:17px;bottom:14px;left:0;width:3px;border-radius:2px;background:#00a863;content:""}
+body.app-shell #openChartPanel>h2:before{display:none;content:none}
 body.app-shell .chart-box{height:320px;padding:4px 20px 20px}
 body.app-shell .chart-box.close{height:320px}
 body.app-shell .chart-summary{padding:0 18px 12px}
@@ -318,7 +323,10 @@ button,.button,.btn,.app-action,.sidebar-toggle,.close-month-controls button{min
   body.app-shell .upload-card-grid{grid-template-columns:minmax(0,1fr);row-gap:14px}
   .charts,.uploadgrid,.fields{grid-template-columns:minmax(0,1fr)}
   .matrix-tools,.toolbar{align-items:stretch}
-  .matrix-filter-group{width:100%;min-width:0;flex-wrap:wrap}
+  body.app-shell .matrix-tools{width:100%;min-width:0;max-width:100%}
+  body.app-shell .matrix-filter-group{display:flex;width:100%;min-width:0;flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px}
+  body.app-shell .matrix-filter-group>.lucide-input-wrap,
+  body.app-shell .matrix-filter-group>.lucide-select-wrap{box-sizing:border-box;flex:0 1 auto;width:100%;min-width:0;max-width:100%}
   .matrix-filter-group :is(input,select){flex:1 1 100%;width:100%;min-width:0;max-width:100%}
   .spk-detail-modal>header,.spk-detail-modal>footer{gap:10px;padding:14px}
   .spk-detail-modal>footer{align-items:flex-start}
@@ -382,3 +390,51 @@ button,.button,.btn,.app-action,.sidebar-toggle,.close-month-controls button{min
   body.app-shell .close-chart-heading h2:before{display:none}
   body.app-shell .chart-summary{flex-wrap:wrap;gap:6px;padding:0 12px 10px}
 }
+
+/* Fit the paired cards to their contents while preserving the chart canvas size. */
+body.app-shell .paired-cards>.panel{height:auto}
+body.app-shell .paired-cards>.panel .panel-head{padding-top:8px;padding-bottom:8px}
+body.app-shell .paired-cards>.panel .panel-body{min-height:0;flex:1 1 auto;overflow:visible;padding-top:16px}
+body.app-shell .detail-panel .open-detail-table-wrap{max-height:300px}
+body.app-shell .detail-panel>.panel-body{padding-bottom:10px}
+body.app-shell .workflow-card>.panel-body{position:static;padding-bottom:0}
+body.app-shell .workflow-card .workflow-chart{position:relative!important;left:auto;right:auto;bottom:auto;transform:none;margin:0 0 -10px}
+@media (max-width:767px){
+  body.app-shell .detail-panel .open-detail-table-wrap{max-height:316px}
+  body.app-shell .workflow-card .workflow-chart{margin-bottom:-24px}
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
+  body.app-shell .detail-panel .open-detail-table-wrap{max-height:270px}
+  body.app-shell .workflow-card .workflow-chart{margin-bottom:-20px}
+}
+
+/* Lift and compact only the SPK Kosong chart while keeping the paired cards aligned. */
+body.app-shell .paired-cards{align-items:stretch}
+body.app-shell .paired-cards>.panel{align-self:stretch;height:auto}
+body.app-shell .workflow-card>.panel-body{padding-top:10px!important}
+body.app-shell .workflow-card .workflow-chart{align-self:stretch;margin-top:-10px!important;padding-top:0!important;height:308px!important;min-height:248px!important}
+@media(max-width:767px){body.app-shell .workflow-card .workflow-chart{height:338px!important}}
+@media(orientation:landscape) and (max-height:500px){body.app-shell .workflow-card .workflow-chart{height:288px!important}}
+
+/* Keep the three SPK Close percentage badges consistently spaced. */
+body.app-shell .chart-summary{display:flex;align-items:center;gap:12px}
+body.app-shell .chart-summary>span{display:inline-flex;align-items:center;gap:8px;padding:4px 10px}
+
+/* Shared external tooltip for the Summary bar charts. */
+.spk-chart-tooltip{position:fixed;z-index:3000;display:grid;gap:7px;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 24px));padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#202925;color:#fff;box-shadow:0 8px 24px rgba(8,20,15,.24);font:500 12px/1.35 Inter,Arial,sans-serif;pointer-events:none}
+.spk-chart-tooltip[hidden]{display:none}
+.spk-chart-tooltip-title{font-weight:700;overflow-wrap:anywhere}
+.spk-chart-tooltip-period{margin-top:-4px;color:#dbe5e0;font-size:11px}
+.spk-chart-tooltip-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0}
+.spk-chart-tooltip-marker{width:8px;height:8px;border-radius:50%}
+.spk-chart-tooltip-label{min-width:0;overflow-wrap:anywhere}
+.spk-chart-tooltip-value{font-weight:650;white-space:nowrap}
+/* Keep SPK OPEN custom tooltip text white over the dark tooltip surface. */
+#spkChartTooltip.spk-chart-tooltip-open .spk-chart-tooltip-title,
+#spkChartTooltip.spk-chart-tooltip-open .spk-chart-tooltip-label,
+#spkChartTooltip.spk-chart-tooltip-open .spk-chart-tooltip-value{color:#FFFFFF!important;opacity:1!important}
+/* Keep category labels and values white in the SPK Close external tooltip. */
+#spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-label,
+#spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-value{color:#FFFFFF!important;opacity:1!important}
+#spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-title,
+#spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-period{opacity:1!important}
