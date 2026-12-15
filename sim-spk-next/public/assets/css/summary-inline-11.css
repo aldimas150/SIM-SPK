@@ -1,0 +1,79 @@
+
+.matrix-banner{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 150px;background:#128053;color:#fff;text-align:center}
+.matrix-banner strong{font-size:18px;font-weight:800;letter-spacing:.1px}
+.matrix-update{position:absolute;right:14px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.matrix-update time{padding:5px 12px;border-radius:8px;background:#fff;color:#1f2d27}
+.matrix-tools{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid #d9ddd8;background:#fff}.matrix-filter-group{display:flex;min-width:0;align-items:center;gap:9px}
+.matrix-tools input,.matrix-tools select{box-sizing:border-box;height:34px;min-height:34px;padding:6px 10px;border:1px solid #d9ddd8;border-radius:7px;background-color:#fff;color:#1f2d27;font:inherit;font-size:12px;line-height:20px;vertical-align:middle}
+.matrix-tools input[type=search]{flex:0 0 240px;width:240px;max-width:240px}.matrix-tools select{flex:0 0 auto}.matrix-tools #matrixSection{width:180px;max-width:180px}.matrix-tools #matrixSort{width:200px;max-width:200px}.matrix-count{margin-left:auto;color:#6a776f;font-size:12px;white-space:nowrap}
+.matrix-wrap.activity-matrix{width:100%;max-width:100%;max-height:none;overflow:visible;border:0;border-radius:0}
+.activity-matrix .excel-table{width:100%;max-width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;border-spacing:0;font-size:12px;line-height:1.25}
+.activity-matrix .excel-table th,.activity-matrix .excel-table td{height:37px;padding:3px 5px;overflow:visible;border:1px solid #d9ddd8;text-overflow:clip;white-space:nowrap}
+.activity-matrix .excel-table thead th{position:sticky;top:0;z-index:5;background:#fce4d6;color:#26332e;font-weight:700}
+.activity-matrix .excel-table th.identity.name-col{position:sticky;left:0;z-index:8;width:12%;min-width:0;background:#8ed1b5;color:#26332e}
+.activity-matrix .excel-table th.identity.part-col{position:sticky;left:12%;z-index:8;width:13%;min-width:0;background:#47ad83;color:#26332e}
+.activity-matrix .excel-table th.identity.open-col{width:6%;min-width:0;background:#e4b5e2;color:#26332e}
+.activity-matrix .excel-table th.day-head-cell{width:calc(61% / var(--day-count));min-width:0;padding:0;background:#fce4d6}
+.activity-matrix .excel-table th.day-head-cell.sunday,.activity-matrix .excel-table th.day-head-cell.sunday .day-head{color:#e00000}
+.activity-matrix .excel-table th.total-head{position:sticky;right:0;z-index:8;width:8%;min-width:0;background:#ffd966!important;color:#26332e}
+.activity-matrix .excel-table .day-head{height:34px;color:#26332e;font-size:12px}
+.activity-matrix .excel-table tbody td{height:37px;background:#ededec;color:#303a36}
+.activity-matrix .excel-table tbody tr:nth-child(even) td{background:#e3e4e2}
+.activity-matrix .excel-table tbody tr:hover td,.activity-matrix .excel-table tbody tr:hover .day-cell-btn{background:#cfe6dd}
+.activity-matrix .excel-table td.name{position:sticky;left:0;z-index:4;width:12%;min-width:0;background:#ededec;text-align:left}
+.activity-matrix .excel-table tbody tr:nth-child(even) td.name{background:#e3e4e2}
+.activity-matrix .excel-table td.part{position:sticky;left:12%;z-index:4;width:13%;min-width:0;background:#ededec;text-align:left}
+.activity-matrix .excel-table tbody tr:nth-child(even) td.part{background:#e3e4e2}
+.activity-matrix .excel-table td.open{width:6%;min-width:0;background:#ededec!important;color:#303a36;font-weight:600}
+.activity-matrix .excel-table td.daily{width:calc(61% / var(--day-count));min-width:0;padding:1px;background:#ededec}
+.activity-matrix .excel-table td.daily .day-cell-btn{height:32px;border-radius:3px;font-size:12px}
+.activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-over_7_days{background:#ff0000!important;color:#fff!important}
+.activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-three_to_seven_days{background:#ffc000!important;color:#222!important}
+.activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-under_3_days{background:#358262!important;color:#fff!important}
+.activity-matrix .excel-table td.daily .day-cell-btn.has-value:not([class*="category-"]){background:#358262!important;color:#fff!important}
+.activity-matrix .excel-table th.today{box-shadow:inset 1px 0 #128053,inset -1px 0 #128053,inset 0 0 0 2px #128053}.activity-matrix .excel-table td.today{box-shadow:inset 1px 0 #128053,inset -1px 0 #128053}
+.activity-matrix .excel-table td.total{position:sticky;right:0;z-index:4;width:8%;min-width:0;background:#ededec!important;color:#26332e;font-weight:700}
+.activity-matrix .excel-table tbody tr:nth-child(even) td.total{background:#e3e4e2!important}
+.activity-matrix .excel-table tfoot td{position:sticky;bottom:0;z-index:30;height:38px;background:#ffd966!important;color:#26332e;font-weight:800}
+.activity-matrix .excel-table tfoot td.name{left:0;z-index:10}.activity-matrix .excel-table tfoot td.part{left:12%;z-index:10}.activity-matrix .excel-table tfoot td.total{right:0;z-index:10;background:#ffd966!important}
+.activity-matrix .excel-table tfoot td.open{background:#ffd966!important}.activity-matrix .excel-table tfoot td.daily{background:#ffd966!important;text-align:center}
+.matrix-empty{padding:24px;text-align:center;color:#6a776f;font-size:13px}.matrix-empty[hidden]{display:none}
+@media(max-width:760px){.matrix-banner{min-height:46px;padding:9px 110px 9px 12px}.matrix-banner strong{font-size:15px}.matrix-update{right:8px;gap:5px;font-size:10px}.matrix-update time{padding:4px 7px}.matrix-filter-group{width:100%;flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px}.matrix-tools input[type=search],.matrix-tools #matrixSection,.matrix-tools #matrixSort{width:100%;max-width:none;flex:0 1 100%}.matrix-tools input,.matrix-tools select{height:34px;min-height:34px}.matrix-count{align-self:flex-end;margin-left:auto}.activity-matrix .excel-table{font-size:8px}.activity-matrix .excel-table colgroup col:nth-child(2){display:none}.activity-matrix .excel-table th,.activity-matrix .excel-table td{height:30px;padding:1px}.activity-matrix .excel-table th.identity.part-col,.activity-matrix .excel-table td.part,.activity-matrix .excel-table tfoot td.part{display:none}.activity-matrix .excel-table th.identity.name-col,.activity-matrix .excel-table td.name,.activity-matrix .excel-table tfoot td.name{left:0;width:21%;min-width:0}.activity-matrix .excel-table th.identity.open-col,.activity-matrix .excel-table td.open,.activity-matrix .excel-table tfoot td.open{width:9%;font-size:7px}.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table td.daily{width:calc(60% / var(--day-count))}.activity-matrix .excel-table th.day-head-cell .day-head,.activity-matrix .excel-table td.daily .day-cell-btn{height:28px;padding:0;font-size:6px;letter-spacing:-.35px}.activity-matrix .excel-table th.total-head,.activity-matrix .excel-table td.total,.activity-matrix .excel-table tfoot td.total{right:0;width:10%;font-size:7px}.activity-matrix .excel-table tfoot td{height:30px}}
+@media(max-width:360px){.activity-matrix .excel-table{font-size:7px}.activity-matrix .excel-table th.identity.name-col,.activity-matrix .excel-table td.name,.activity-matrix .excel-table tfoot td.name{width:20%}.activity-matrix .excel-table th.identity.open-col,.activity-matrix .excel-table td.open,.activity-matrix .excel-table tfoot td.open{width:8%}.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table td.daily{width:calc(63% / var(--day-count))}.activity-matrix .excel-table th.total-head,.activity-matrix .excel-table td.total,.activity-matrix .excel-table tfoot td.total{width:9%}.activity-matrix .excel-table th.day-head-cell .day-head,.activity-matrix .excel-table td.daily .day-cell-btn{font-size:5px;letter-spacing:-.5px}}
+.activity-matrix .excel-table colgroup col{min-width:0}
+@media(max-width:760px){.activity-matrix .excel-table colgroup col:first-child{width:21%!important}.activity-matrix .excel-table colgroup col:nth-child(3){width:9%!important}.activity-matrix .excel-table colgroup col.day-column{width:calc(60% / var(--day-count))!important}.activity-matrix .excel-table colgroup col:last-child{width:10%!important}.activity-matrix .excel-table td.name{white-space:normal;overflow-wrap:anywhere;line-height:1.05}}
+@media(max-width:360px){.activity-matrix .excel-table colgroup col:first-child{width:20%!important}.activity-matrix .excel-table colgroup col:nth-child(3){width:8%!important}.activity-matrix .excel-table colgroup col.day-column{width:calc(63% / var(--day-count))!important}.activity-matrix .excel-table colgroup col:last-child{width:9%!important}}
+/* Compact Summary matrix: fit all dates on desktop and scroll on smaller screens. */
+.matrix-wrap.activity-matrix{width:100%;max-width:100%;height:auto;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-color:#c4d3cd #f3f6f5;scrollbar-width:thin}
+.activity-matrix .excel-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.activity-matrix .excel-table colgroup col{box-sizing:border-box;min-width:0}
+.activity-matrix .excel-table colgroup col:first-child{width:120px!important}
+.activity-matrix .excel-table colgroup col:nth-child(2){display:table-column!important;width:100px!important}
+.activity-matrix .excel-table colgroup col:nth-child(3){width:75px!important}
+.activity-matrix .excel-table colgroup col.day-column{width:calc((100% - 370px) / var(--day-count))!important}
+.activity-matrix .excel-table colgroup col:last-child{width:75px!important}
+.activity-matrix .excel-table th.identity.name-col,.activity-matrix .excel-table td.name{left:0;width:120px;min-width:120px;max-width:120px}
+.activity-matrix .excel-table th.identity.part-col,.activity-matrix .excel-table td.part{left:120px;width:100px;min-width:100px;max-width:100px}
+.activity-matrix .excel-table th.identity.open-col,.activity-matrix .excel-table td.open{left:220px;width:75px;min-width:75px;max-width:75px}
+.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table td.daily{width:calc((100% - 370px) / var(--day-count));min-width:0;max-width:none}
+.activity-matrix .excel-table th.total-head,.activity-matrix .excel-table td.total{right:0;width:75px;min-width:75px;max-width:75px}
+.activity-matrix .excel-table th,.activity-matrix .excel-table td{box-sizing:border-box;height:38px;padding:3px 4px;vertical-align:middle}
+.activity-matrix .excel-table th.identity.name-col,.activity-matrix .excel-table th.identity.part-col,.activity-matrix .excel-table td.name,.activity-matrix .excel-table td.part{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-matrix .excel-table td.daily{padding:0;text-align:center;vertical-align:middle}
+.activity-matrix .excel-table td.daily .day-cell-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:24px;min-width:24px;max-width:24px;height:28px;min-height:28px;max-height:28px;margin:0;padding:0;border:0;border-radius:3px;font-family:inherit;font-size:10px;font-weight:600;line-height:1;text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums}
+.activity-matrix .excel-table th.day-head-cell .day-head{display:flex;align-items:center;justify-content:center;gap:1px;box-sizing:border-box;width:100%;height:36px;margin:0;padding:1px;font-size:9px;line-height:1;text-align:center}
+.activity-matrix .excel-table td.total-day{text-align:center;vertical-align:middle}
+.activity-matrix .excel-table tfoot td{height:38px;vertical-align:middle}
+.activity-matrix .excel-table tfoot td.part{left:120px}
+.activity-matrix .excel-table tfoot td.open{left:220px}
+/* Sticky only on the shared table container: data SPK Open cells stay horizontal, never vertically sticky. */
+.activity-matrix .excel-table thead th{position:sticky;top:0;bottom:auto;z-index:30;background-clip:padding-box}
+.activity-matrix .excel-table thead th.identity.name-col,.activity-matrix .excel-table thead th.identity.part-col,.activity-matrix .excel-table thead th.identity.open-col,.activity-matrix .excel-table thead th.total-head{z-index:40}
+.activity-matrix .excel-table tbody td:nth-child(3),.activity-matrix .excel-table tbody td.open{position:sticky;left:220px;right:auto;top:auto!important;bottom:auto!important;z-index:1!important;width:75px;min-width:75px;max-width:75px}
+.activity-matrix .excel-table tfoot td{position:sticky;bottom:0;z-index:40;background:#ffd966!important}
+.activity-matrix .excel-table tfoot td.name{left:0;z-index:50}
+.activity-matrix .excel-table tfoot td.part{left:120px;z-index:50}
+.activity-matrix .excel-table tfoot td.open{left:220px;z-index:50;background:#ffd966!important}
+.activity-matrix .excel-table tfoot td.total{right:0;z-index:50;background:#ffd966!important}
+@media(max-width:1200px){.activity-matrix .excel-table{min-width:1180px}}
+@media(max-width:760px){.matrix-wrap.activity-matrix{height:auto;max-height:none}.activity-matrix .excel-table{min-width:1100px;font-size:10px}.activity-matrix .excel-table colgroup col:nth-child(2){display:table-column!important}.activity-matrix .excel-table th.identity.part-col,.activity-matrix .excel-table td.part,.activity-matrix .excel-table tfoot td.part{display:table-cell!important}.activity-matrix .excel-table th,.activity-matrix .excel-table td{height:38px;padding:3px 4px}.activity-matrix .excel-table th.day-head-cell .day-head{height:36px;font-size:9px}.activity-matrix .excel-table td.daily .day-cell-btn{width:24px;min-width:24px;max-width:24px;height:28px;min-height:28px;max-height:28px;padding:0;font-size:10px;letter-spacing:0}}

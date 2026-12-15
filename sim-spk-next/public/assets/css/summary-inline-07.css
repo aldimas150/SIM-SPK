@@ -1,0 +1,26 @@
+
+/* Match the Import page container and keep the wide month grid inside its card. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.layout{width:100%;max-width:100%;min-width:0}
+.main{width:100%;max-width:100%;min-width:0;padding:24px clamp(18px,2.5vw,40px) 38px!important}
+.sidebar{min-height:104px!important;padding:12px clamp(16px,3vw,42px)!important}
+.brand-logo{width:80px;max-height:43px}.identity-copy{margin-left:16px}.identity-title{font-size:23px;font-weight:850;letter-spacing:-.45px;line-height:1.2}.identity-subtitle{margin-top:4px;font-size:16px;line-height:1.35}
+.page-head{margin-bottom:18px}.page-head h1{color:#0b623e;font-size:28px;font-weight:850;letter-spacing:-.7px}.page-subtitle{font-size:14px}
+.toolbar .btn{padding:8px 12px;font-size:13px;font-weight:650}
+
+.kpi-grid{gap:12px;margin-bottom:18px}.kpi{min-height:88px;padding:13px 15px}.kpi-label{font-size:11px}.kpi-value{font-size:22px}.kpi-note{font-size:10px}
+.panel:has(.activity-matrix){width:100%;max-width:100%;margin:0 0 18px;border:1px solid #e0e9e5!important;border-radius:16px!important;background:#fff;box-shadow:0 6px 24px rgba(24,65,48,.05)!important;overflow:hidden}
+.panel:has(.activity-matrix)>.panel-head{display:none}
+.panel:has(.activity-matrix)>.panel-body{width:100%;max-width:100%;padding:0!important}
+.matrix-wrap.activity-matrix{width:100%;max-width:100%;margin:0;padding:0;border:0;border-radius:0 0 16px 16px;background:#fff;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.activity-matrix .excel-table{width:100%;max-width:none;min-width:1500px;margin:0;border-collapse:collapse;table-layout:fixed;font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
+.activity-matrix .excel-table th,.activity-matrix .excel-table td{height:22px;padding:2px 4px;vertical-align:middle;font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
+.activity-matrix .excel-table thead th.matrix-title{height:48px;font-size:16px;font-weight:400}
+.activity-matrix .matrix-banner strong{font-size:16px;font-weight:400}.activity-matrix .matrix-update,.activity-matrix .matrix-update time{font-size:12px;font-weight:400}
+.activity-matrix .excel-table th.identity,.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table th.total-head,.activity-matrix .excel-table .day-head{font-size:12px;font-weight:400}
+.activity-matrix .excel-table .day-head{height:20px}
+.activity-matrix .excel-table td.name,.activity-matrix .excel-table td.part{min-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:400}
+.activity-matrix .excel-table td.open,.activity-matrix .excel-table td.total{font-size:12px;font-weight:400}
+.activity-matrix .excel-table td.daily .day-cell-btn{height:20px;font-size:12px;font-weight:400}
+.activity-matrix .excel-table thead th.identity.name-col{min-width:150px}.activity-matrix .excel-table thead th.identity.part-col{min-width:140px}.activity-matrix .excel-table thead th.identity.open-col{min-width:90px}.activity-matrix .excel-table th.total-head,.activity-matrix .excel-table td.total{min-width:75px}
+@media(max-width:760px){.sidebar{min-height:80px!important;padding:10px 14px!important}.brand-logo{width:68px;max-height:36px}.identity-copy{margin-left:11px}.identity-title{font-size:16px}.identity-subtitle{font-size:11px}.main{padding:20px 14px 28px!important}.page-head h1{font-size:24px}.activity-matrix .excel-table{min-width:1320px}}

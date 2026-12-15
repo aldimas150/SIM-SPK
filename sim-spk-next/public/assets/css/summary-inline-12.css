@@ -1,0 +1,3 @@
+
+.visitor-mode-badge{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border:1px solid #cfe3db;border-radius:9px;background:#f1f8f5;color:#0b623e;font-size:10px;font-weight:800;letter-spacing:.55px;white-space:nowrap}
+@media(max-width:620px){.visitor-mode-badge{min-height:30px;padding:0 7px;font-size:8px;letter-spacing:.2px}}

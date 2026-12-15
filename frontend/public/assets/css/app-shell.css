@@ -438,3 +438,10 @@ body.app-shell .chart-summary>span{display:inline-flex;align-items:center;gap:8p
 #spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-value{color:#FFFFFF!important;opacity:1!important}
 #spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-title,
 #spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-period{opacity:1!important}
+
+/* Five equal KPI cards on wide dashboards, with compact Grid layouts on smaller screens. */
+@media(min-width:1280px){body.app-shell .kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}body.app-shell .kpi-grid>.kpi{height:68px;min-height:68px;padding:8px}body.app-shell .kpi-grid>.kpi .kpi-label{gap:7px}body.app-shell .kpi-grid>.kpi .lucide-kpi-icon{flex-basis:36px;width:36px;height:36px}}
+@media(max-width:1279px){body.app-shell .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:479px){body.app-shell .kpi-grid{grid-template-columns:minmax(0,1fr)}}
+body.app-shell .kpi-grid>.kpi.lead-time{--kpi-accent:#308562}
+body.app-shell .kpi-grid>.kpi.lead-time .kpi-value{color:#173e2e}

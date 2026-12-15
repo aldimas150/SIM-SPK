@@ -1,0 +1,651 @@
+﻿:root{
+  /* Warna inti diambil dari piksel logo Great Giant Foods. */
+  --ggf-green:#197B40;
+  --ggf-light-green:#A6CE39;
+  --ggf-lemon:#D6DF20;
+  --ggf-orange:#FBA919;
+  --ggf-blue:#25AAE2;
+
+  /* Turunan pastel untuk permukaan, garis, dan interaksi. */
+  --ggf-green-dark:#145F34;
+  --ggf-green-soft:#EAF4E8;
+  --ggf-green-pale:#F4F8F1;
+  --ggf-lemon-soft:#F8F8DB;
+  --ggf-orange-soft:#FFF2D9;
+  --ggf-blue-soft:#E7F5FB;
+  --ggf-ink:#000000;
+  --ggf-muted:#000000;
+  --ggf-gray-text:#000000;
+  --muted:#000000;
+  --ggf-line:#DDE7DE;
+  --ggf-page:#F6F8F5;
+  --ggf-surface:#FFFFFF;
+  --ggf-focus:rgba(25,123,64,.18);
+
+  /* Palet khusus Ketepatan Waktu SPK Close; nilainya dipertahankan. */
+  --close-ontime:#308562;
+  --close-3-7-days:#FACC15;
+  --close-over-7-days:#EF4444;
+}
+
+html body{background-color:var(--ggf-page);color:var(--ggf-ink)}
+body.app-shell,body.app-shell .main{background-color:var(--ggf-page)!important;color:var(--ggf-ink)}
+body.app-shell .app-header,body.app-shell .sidebar{background-color:var(--ggf-surface)!important;border-color:var(--ggf-line)!important}
+body.app-shell .app-header{box-shadow:0 4px 16px rgba(35,76,48,.045)}
+body.app-shell .app-brand-title,body.app-shell .page-head h1,body.app-shell .page-heading h1,
+body.app-shell .panel-title,body.app-shell .panel h2,body.app-shell .panel h3{color:var(--ggf-green-dark)}
+body.app-shell .app-brand-subtitle,body.app-shell .app-user span,body.app-shell .panel-caption{color:var(--ggf-muted)}
+
+body.app-shell .side-nav-link.active{background:#FFFFFF!important;color:var(--ggf-green)!important;box-shadow:0 5px 12px rgba(25,123,64,.18)}
+body.app-shell .side-nav-link.active:before{background:var(--ggf-green)}
+body.app-shell .side-nav-link:hover,body.app-shell .sidebar-logout-button:hover,
+body.app-shell .sidebar-toggle:hover,body.app-shell .sidebar-toggle:focus-visible{background:var(--ggf-green-soft)!important;border-color:#C9DCC4!important;color:var(--ggf-green-dark)!important}
+body.app-shell .side-nav-link:hover,body.app-shell .sidebar-logout-button:hover{color:var(--ggf-green)!important}
+
+body.app-shell :is(.panel,.chart-panel:not(:has(.close-chart-heading)),.upload-step,.file-card,.login-card){border-color:var(--ggf-line)!important;background-color:var(--ggf-surface);box-shadow:0 5px 20px rgba(35,76,48,.045)}
+body.app-shell .kpi-grid>.kpi{--kpi-accent:var(--ggf-green);--kpi-border:#D8E7D7;border-color:var(--ggf-line);background:var(--ggf-surface)}
+body.app-shell .kpi-grid>.kpi.total{--kpi-accent:var(--ggf-green)}
+body.app-shell .kpi-grid>.kpi.open{--kpi-accent:#5D9D45}
+body.app-shell .kpi-grid>.kpi.closed{--kpi-accent:#7B9D78}
+body.app-shell .kpi-grid>.kpi.percent{--kpi-accent:#9C941C}
+body.app-shell .kpi-grid>.kpi .kpi-value{color:var(--ggf-green-dark)}
+body.app-shell .kpi-grid>.kpi .lucide-kpi-icon{background:color-mix(in srgb,var(--kpi-accent) 12%,white);color:var(--kpi-accent)}
+
+body.app-shell :is(.app-action,.btn-primary,.btn-success,.upload-submit,.process-button,.btn-save){border-color:var(--ggf-green)!important;background:var(--ggf-green)!important;color:#fff!important}
+body.app-shell :is(.app-action,.btn-primary,.btn-success,.upload-submit,.process-button,.btn-save):is(:hover,:focus-visible){border-color:var(--ggf-green-dark)!important;background:var(--ggf-green-dark)!important}
+body.app-shell :is(.btn-outline-primary,.btn-outline-success,.app-action:not(.primary)){border-color:#A9C9AB!important;color:var(--ggf-green-dark)!important}
+body.app-shell :is(.btn-outline-primary,.btn-outline-success,.app-action:not(.primary)):is(:hover,:focus-visible){background:var(--ggf-green-soft)!important;border-color:#9CBE9E!important;color:var(--ggf-green-dark)!important}
+body.app-shell :is(input,select,textarea,.form-control,.form-select){border-color:#D1DED2;color:var(--ggf-ink)}
+body.app-shell :is(input,select,textarea,.form-control,.form-select):hover{border-color:#A9C9AB}
+body.app-shell :is(input,select,textarea,.form-control,.form-select):focus,
+body.app-shell :is(input,select,textarea,.form-control,.form-select):focus-visible{border-color:var(--ggf-green)!important;box-shadow:0 0 0 3px var(--ggf-focus)!important;outline:0}
+body.app-shell :focus-visible:not(.close-month-controls button){outline-color:var(--ggf-green)}
+
+body.app-shell .table-responsive{border-color:var(--ggf-line)}
+body.app-shell .table thead th{background:var(--ggf-green-soft)!important;color:#31583D!important;border-color:var(--ggf-line)!important}
+body.app-shell .table td{border-color:#E8EEE7!important}
+body.app-shell .open-detail-table td:nth-child(2){background:var(--ggf-blue-soft)!important;color:#315566!important}
+body.app-shell .open-detail-table td.date{background:var(--ggf-green-soft)!important;color:#31583D!important}
+body.app-shell .open-detail-table td.duration{background:var(--ggf-orange-soft)!important;color:#705126!important}
+body.app-shell .activity-matrix .excel-table thead th{background:var(--ggf-green)!important;color:#fff!important}
+body.app-shell .activity-matrix .excel-table th.identity.name-col{background:#DCEBCF!important;color:#2E4933!important}
+body.app-shell .activity-matrix .excel-table th.identity.part-col{background:#AFCF98!important;color:#294532!important}
+body.app-shell .activity-matrix .excel-table th.identity.open-col{background:#DCEEF4!important;color:#315566!important}
+body.app-shell .activity-matrix .excel-table th.day-head-cell{background:#F4F7EE!important;color:#415442!important}
+body.app-shell .activity-matrix .excel-table th.day-head-cell.weekend,body.app-shell .activity-matrix .excel-table th.day-head-cell.holiday{background:#FFF0D8!important}
+body.app-shell .activity-matrix .excel-table th.total-head{background:#F5F0C7!important;color:#484619!important}
+body.app-shell .activity-matrix .excel-table tbody td{background:#F8FAF7!important;color:#35443A!important}
+body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td{background:#F0F4EE!important}
+body.app-shell .activity-matrix .excel-table tbody tr:hover td.name,body.app-shell .activity-matrix .excel-table tbody tr:hover td.part,
+body.app-shell .activity-matrix .excel-table tbody tr:hover td.total{background:#E8F1E4!important}
+body.app-shell .activity-matrix .excel-table tfoot td.total{background:#DCEBDD!important;color:#000000!important}
+
+body.app-shell .chart-panel:not(:has(.close-chart-heading)) h2{color:var(--ggf-green-dark)}
+body.app-shell .chart-panel:not(:has(.close-chart-heading)) h2:before{background:var(--ggf-light-green)}
+body.app-shell .activity-matrix .excel-table thead th.matrix-title{background:var(--ggf-green)!important}
+body.app-shell .dropbox,body.app-shell .file-picker,body.app-shell .upload-drop{border-color:#B7CEB3;background:var(--ggf-green-pale)}
+body.app-shell :is(.dropbox,.file-picker,.upload-drop):is(:hover,:focus-within,.is-dragging){border-color:var(--ggf-green);background:var(--ggf-green-soft);box-shadow:0 3px 12px rgba(35,76,48,.06)}
+body.app-shell .upload-step .step-file-icon,body.app-shell .excel-icon{background:var(--ggf-green-soft);color:var(--ggf-green)}
+body.app-shell .upload-step .step-badge{border-color:#E5EBD8;background:#F4F7E8;color:#57783F}
+body.app-shell .visitor-mode-badge{border-color:#CFE2C9;background:var(--ggf-green-soft);color:var(--ggf-green-dark)}
+body.app-shell .upload-info{border-left-color:var(--ggf-green);background:var(--ggf-green-soft)}
+body.app-shell .upload-info-icon{background:var(--ggf-green);color:#fff}
+body.app-shell .upload-info h2,body.app-shell .cloud-icon,body.app-shell .upload-reminder svg{color:var(--ggf-green)}
+body.app-shell .choose-file{background:#E5F0D8;color:var(--ggf-green-dark)}
+body.app-shell .upload-drop:hover .choose-file{background:#D9EAC9}
+body.app-shell .badge.text-bg-primary{background:var(--ggf-green)!important}
+body.app-shell .badge.text-bg-success{background:var(--ggf-green-soft)!important;color:var(--ggf-green-dark)!important}
+body.app-shell .badge.text-bg-warning{background:var(--ggf-lemon-soft)!important;color:#5C5B1B!important}
+body.app-shell .badge.text-bg-info{background:var(--ggf-blue-soft)!important;color:#28576A!important}
+body.app-shell .alert-success{border:1px solid #CFE2C9;background:var(--ggf-green-soft);color:#31583D}
+body.app-shell .alert-warning{border:1px solid #ECE8B2;background:var(--ggf-lemon-soft);color:#5C5B1B}
+body.app-shell .alert-info{border:1px solid #C7E4F0;background:var(--ggf-blue-soft);color:#28576A}
+body.app-shell .quick-menu>summary{border-color:var(--ggf-line);color:var(--ggf-green-dark)}
+body.app-shell .quick-menu>summary:hover,body.app-shell .quick-menu[open]>summary{background:var(--ggf-green-soft);border-color:#B7CEB3}
+body.app-shell .quick-menu-panel,body.app-shell .dropdown-menu{border-color:var(--ggf-line);background:var(--ggf-surface);box-shadow:0 14px 34px rgba(35,76,48,.13)}
+body.app-shell .quick-menu-panel a:hover,body.app-shell .quick-menu-panel button:hover,
+body.app-shell .quick-menu-panel a[aria-current="page"],body.app-shell .dropdown-item:hover{background:var(--ggf-green-soft);color:var(--ggf-green-dark)!important}
+body.app-shell .delete-dialog{border-color:var(--ggf-line);color:var(--ggf-ink);box-shadow:0 24px 70px rgba(35,76,48,.22)}
+body.app-shell .delete-dialog h2{color:var(--ggf-green-dark)}
+body.app-shell .page-link{color:var(--ggf-green)}
+body.app-shell .page-item.active .page-link{background:var(--ggf-green);border-color:var(--ggf-green);color:#fff}
+body.app-shell :is(.table-responsive,.matrix-wrap,.open-detail-table-wrap){scrollbar-color:#C6D8C4 transparent}
+body.app-shell :is(.table-responsive,.matrix-wrap,.open-detail-table-wrap)::-webkit-scrollbar-thumb{background:#C6D8C4;background-clip:padding-box}
+
+body.login-page{background:var(--ggf-page)!important;color:var(--ggf-ink)}
+body.login-page .brandbar{border-color:var(--ggf-line)}
+body.login-page .brand-copy h1{color:var(--ggf-green-dark)}
+body.login-page .hero-kicker,body.login-page .hero-foot{color:var(--ggf-green)}
+body.login-page .hero-foot:before{background:var(--ggf-light-green);box-shadow:0 0 0 5px var(--ggf-green-soft)}
+body.login-page .login-card{border-color:var(--ggf-line);box-shadow:0 18px 45px rgba(35,76,48,.08)}
+body.login-page .welcome-icon{background:var(--ggf-green-soft);border-color:#D5E5D2;color:var(--ggf-green)}
+body.login-page :is(.form-control,.form-select):focus{border-color:var(--ggf-green);box-shadow:0 0 0 .2rem var(--ggf-focus)}
+body.login-page .btn-primary,body.login-page .app-action.primary{background:var(--ggf-green)!important;border-color:var(--ggf-green)!important;color:#fff!important}
+body.login-page .btn-primary:hover,body.login-page .btn-primary:focus,body.login-page .app-action.primary:hover,body.login-page .app-action.primary:focus-visible{background:var(--ggf-green-dark)!important;border-color:var(--ggf-green-dark)!important}
+body.login-page .app-action:not(.primary){border-color:#A9C9AB!important;color:var(--ggf-green-dark)!important}
+body.login-page .app-action:not(.primary):is(:hover,:focus-visible){background:var(--ggf-green-soft)!important}
+body.login-page .alert{border:1px solid #F2CECA;background:#FFF1EF;color:#8A3731}
+
+/* The close-timing chart, its percentage badges, legend, and matrix indicators
+   keep their established colors. Keep these tokens independent of GGF accents. */
+.chart-panel:has(.close-chart-heading){--status-green:var(--close-ontime);--status-yellow:var(--close-3-7-days);--status-red:var(--close-over-7-days)}
+
+.spk-detail-modal{border-color:var(--ggf-line);box-shadow:0 24px 70px rgba(35,76,48,.24)}
+.spk-detail-modal>header,.spk-detail-modal>footer{border-color:var(--ggf-line)}
+.spk-detail-modal h2{color:var(--ggf-green-dark)}
+.spk-detail-close,.spk-detail-controls input,.spk-detail-controls select{border-color:#D1DED2}
+.spk-detail-close,.spk-detail-modal footer button{color:var(--ggf-green-dark)}
+.spk-detail-scroll th{background:var(--ggf-green-soft);color:#31583D}
+.spk-name-clickable:focus-visible{outline-color:var(--ggf-green)!important}
+.spk-detail-close:hover,.spk-detail-modal footer button:not(:disabled):hover{border-color:#A9C9AB;background:var(--ggf-green-soft)}
+.spk-detail-controls :is(input,select):focus-visible{border-color:var(--ggf-green);box-shadow:0 0 0 3px var(--ggf-focus)}
+.spk-detail-scroll tbody tr:hover td{background:#F0F6ED}
+
+.global-loading-card{border-color:var(--ggf-line);box-shadow:0 18px 55px rgba(35,76,48,.14)}
+.global-loading-spinner{border-color:#E1EDDA;border-top-color:var(--ggf-green);border-right-color:var(--ggf-green)}
+.global-loading-title{color:var(--ggf-green-dark)}
+
+/* Neutral gray copy becomes black. Colored status, badge, button, icon and
+   close-timing chart colors retain their own rules. */
+body.app-shell :is(p,small,.text-muted,.text-secondary,.text-body-secondary,.text-gray,
+  .panel-caption,.kpi-label,.kpi-note,.app-brand-subtitle,.app-user span,
+  .page-heading p,.page-head p,.account-label,.identity-subtitle,.step-description,
+  .step-title>span,.form-text,.upload-choice,.upload-format,.upload-reminder,.selected-name,
+  .file-status,.process-footer strong,.process-footer>div span,.quick-menu-user span,
+  .spk-detail-summary,.spk-detail-empty,.global-loading-description,#emptyWorkflowMessage,
+  .chart-empty,.empty-message,.sidebar .brand-sub,.sidebar .section-label,.admin-code,
+  .page-subtitle,.matrix-legend,.detail-table td.no,.day-spk-duration,.day-empty,
+  .form-check):not(button):not(button *):not(.btn):not(.btn *):not([role="button"]):not([role="button"] *):not(.alert *){color:var(--ggf-gray-text)!important}
+body.app-shell .side-nav-link:not(.active){color:var(--ggf-gray-text)!important}
+body.app-shell .side-nav-link:not(.active) .lucide-icon-slot{color:#64766f!important}
+body.app-shell .side-nav-link.active .lucide-icon-slot{color:var(--ggf-green)!important}
+body.app-shell .activity-matrix .excel-table :is(th,td):not(.weekend):not(.holiday):not(.text-danger):not(.text-white):not(.text-white-50){color:#000000!important;opacity:1}
+body.app-shell .activity-matrix .excel-table th.matrix-title{color:#FFFFFF!important;opacity:1}
+body.app-shell .activity-matrix .excel-table .day-cell-btn.has-value.category-three_to_seven_days{color:#000000!important}
+body.app-shell .open-detail-table :is(th,td):not(.text-danger):not(.text-white):not(.text-white-50):not(.text-bg-danger):not(.bg-danger){color:#000000!important;opacity:1}
+body.app-shell .open-detail-table :is(.badge,.status-badge):not(.text-bg-danger):not(.bg-danger):not(.text-white):not(.text-white-50){color:#000000!important;opacity:1}
+body.app-shell .spk-detail-modal :is(.spk-detail-summary,.spk-detail-empty,.spk-detail-modal>footer){color:#000000!important;opacity:1}
+body.app-shell :is(.app-brand-title,.app-brand-subtitle,.app-user strong,.app-user span,.page-heading h1,.page-heading p,.page-head h1,.page-head p,.panel-title,.panel h2,.panel h3,.panel-caption,.kpi-label,.kpi-note,.account-label,.identity-subtitle,.step-description,.step-title>span,.form-label,.form-text,.upload-choice,.upload-format,.upload-reminder,.selected-name,.file-status,.process-footer strong,.process-footer>div span,.quick-menu-user span,.page-subtitle,.matrix-legend,.chart-summary span,#closeMonthLabel,.detail-head h2,.detail-table th,.detail-table td,.spk-detail-summary,.spk-detail-empty,.global-loading-title,.global-loading-description,#emptyWorkflowMessage,.chart-empty,.empty-message):not(.text-danger):not(.text-white):not(.text-white-50):not(.alert):not(.alert *){color:#000000!important;opacity:1}
+body.app-shell :is(.badge,.text-bg-success,.text-bg-warning,.text-bg-info,.visitor-mode-badge,.status-badge):not(.text-danger):not(.text-bg-danger):not(.bg-danger):not(.text-white):not(.text-white-50){color:#000000!important;opacity:1}
+body.app-shell :is(input,textarea)::placeholder{color:var(--ggf-gray-text)!important;opacity:1}
+body.app-shell :is(h1,h2,h3,h4,h5,h6,p,small,label,th,td,span:not(.lucide-icon-slot),li,summary,option,select,input,textarea,output,dt,dd,a:not(:has(svg)),button:not(:has(svg))):not(.sidebar-tooltip):not(.sidebar-tooltip *):not(.matrix-update):not(.text-danger):not(.text-danger *):not(.text-white):not(.text-white *):not(.text-white-50):not(.text-white-50 *):not(.text-bg-danger):not(.text-bg-danger *):not(.bg-danger):not(.bg-danger *):not(.badge.bg-danger):not(.badge.bg-danger *):not(.alert-danger):not(.alert-danger *):not(.weekend):not(.weekend *):not(.holiday):not(.holiday *):not(.category-over_7_days):not(.category-over_7_days *):not(.app-action.primary):not(.app-action.primary *):not(.btn-primary):not(.btn-primary *):not(.btn-success):not(.btn-success *):not(.upload-submit):not(.upload-submit *):not(.process-button):not(.process-button *):not(.btn-save):not(.btn-save *):not(.category-under_3_days):not(.category-under_3_days *){color:#000000!important;opacity:1}
+body.login-page :is(p,small,.text-muted,.text-secondary,.form-text,.form-check):not(.alert *):not(button):not(button *):not(.btn):not(.btn *){color:var(--ggf-gray-text)!important}
+body.login-page :is(input,textarea)::placeholder{color:var(--ggf-gray-text)!important;opacity:1}
+body.login-page :is(h1,h2,h3,p,.hero-kicker,.hero-desc,.hero-foot,.form-label,.form-text,.form-check,label):not(.text-danger):not(.text-white):not(.text-white-50):not(.alert):not(.alert *){color:#000000!important;opacity:1}
+body.login-page :is(span:not(.lucide-icon-slot),small,label,p,a:not(:has(svg)),button:not(:has(svg)),input,textarea,select,option):not(.text-danger):not(.text-danger *):not(.text-white):not(.text-white *):not(.text-white-50):not(.text-white-50 *):not(.text-bg-danger):not(.text-bg-danger *):not(.alert-danger):not(.alert-danger *):not(.app-action.primary):not(.app-action.primary *):not(.btn-primary):not(.btn-primary *){color:#000000!important;opacity:1}
+.global-loading-description{color:var(--ggf-gray-text)!important}
+.sidebar-tooltip .sidebar-tooltip-title{color:#FFFFFF!important}
+.sidebar-tooltip .sidebar-tooltip-description{color:#FFFFFF!important;opacity:1}
+
+/* Portal keeps its outlined treatment across shell and login page headers. */
+body.app-shell .app-actions a.app-action[title="Portal"],
+body.login-page .app-actions a.app-action[title="Portal"]{
+  border-color:#A9C9AB!important;
+  background:#FFFFFF!important;
+  color:var(--ggf-green)!important;
+}
+body.app-shell .app-actions a.app-action[title="Portal"]:is(:hover,:focus-visible),
+body.login-page .app-actions a.app-action[title="Portal"]:is(:hover,:focus-visible){
+  border-color:#9CBE9E!important;
+  background:var(--ggf-green-soft)!important;
+  color:var(--ggf-green)!important;
+}
+
+/* Focused color adjustments requested for three dashboard elements. */
+body.app-shell .open-detail-table td:nth-child(2),
+body.app-shell .open-detail-table td.date,
+body.app-shell .open-detail-table td.duration{background:#FFFFFF!important}
+body.app-shell .activity-matrix .excel-table thead th.identity.name-col,
+body.app-shell .activity-matrix .excel-table thead th.identity.part-col,
+body.app-shell .activity-matrix .excel-table thead th.identity.open-col,
+body.app-shell .activity-matrix .excel-table thead th.identity.number-col{background:#FFFFFF!important;color:var(--ggf-green-dark)!important}
+body.app-shell .side-nav-link.active svg,
+body.app-shell .side-nav-link.active .lucide-icon-slot,
+body.app-shell .side-nav-link.active .lucide-icon-slot svg{color:var(--ggf-green)!important;stroke:var(--ggf-green)!important}
+
+body.app-shell .activity-matrix .excel-table tbody td.spk-nama-cell,
+body.app-shell .activity-matrix .excel-table tbody td.spk-bagian-cell{text-align:left!important;vertical-align:middle!important}
+
+/* Keep the Update label white while leaving its date pill unchanged. */
+body.app-shell .activity-matrix .matrix-banner .matrix-update{color:#FFFFFF!important}
+
+/* Compact matrix rows while preserving the internal scroll area and centered values. */
+body.app-shell .activity-matrix .excel-table colgroup col.day-column{width:34px!important;min-width:34px!important;max-width:34px!important}
+body.app-shell .activity-matrix .excel-table thead th{height:30px!important;padding-top:1px!important;padding-bottom:1px!important;vertical-align:middle!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table thead th{text-align:center!important;font-weight:800!important}
+body.app-shell .activity-matrix .excel-table thead th.day-head-cell{width:34px!important;min-width:34px!important;max-width:34px!important;padding-inline:1px!important}
+body.app-shell .activity-matrix .excel-table th.day-head-cell .day-head{height:28px!important;min-height:28px!important;max-height:28px!important;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+body.app-shell .activity-matrix .excel-table tfoot tr,body.app-shell .activity-matrix .excel-table tfoot td{height:28px!important;min-height:28px!important;padding-top:1px!important;padding-bottom:1px!important;vertical-align:middle!important;line-height:1.1!important}
+body.app-shell .activity-matrix .excel-table td.daily{width:34px!important;min-width:34px!important;max-width:34px!important;padding:1px!important;text-align:center!important;vertical-align:middle!important}
+body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn{width:24px!important;min-width:24px!important;max-width:24px!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;text-align:center!important}
+body.app-shell .panel-body:has(>.activity-matrix){padding-bottom:0}
+body.app-shell .matrix-wrap.activity-matrix{height:340px!important;max-height:340px!important;overflow:auto!important;overscroll-behavior:contain}
+@media(max-width:1050px){body.app-shell .matrix-wrap.activity-matrix{height:320px!important;max-height:320px!important}}
+@media(max-width:767px){body.app-shell .matrix-wrap.activity-matrix{height:280px!important;max-height:280px!important}}
+@media(max-width:767px){body.app-shell .matrix-wrap.activity-matrix{scrollbar-width:thin}body.app-shell .matrix-wrap.activity-matrix::-webkit-scrollbar:horizontal{display:none}}
+
+/* Keep the four identity columns aligned when the table is scrolled horizontally. */
+body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:38px!important;min-width:38px!important;max-width:38px!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:120px!important;min-width:120px!important;max-width:120px!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:100px!important;min-width:100px!important;max-width:100px!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:76px!important;min-width:76px!important;max-width:76px!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:78px!important;min-width:78px!important;max-width:78px!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){position:sticky!important;left:0!important;width:38px!important;min-width:38px!important;max-width:38px!important;text-align:center!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table th.number-col{z-index:8!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table td.row-number{z-index:4!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:38px!important;width:120px!important;min-width:120px!important;max-width:120px!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:158px!important;width:100px!important;min-width:100px!important;max-width:100px!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:258px!important;width:76px!important;min-width:76px!important;max-width:76px!important}
+
+/* Compress the identity columns and share the remaining desktop/tablet width across all dates. */
+@media(min-width:768px) and (max-width:1279px){
+  body.app-shell .matrix-wrap.activity-matrix{overflow-x:hidden!important;overflow-y:auto!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:32px!important;min-width:32px!important;max-width:32px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:108px!important;min-width:108px!important;max-width:108px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:92px!important;min-width:92px!important;max-width:92px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:64px!important;min-width:64px!important;max-width:64px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col.day-column{width:calc((100% - 366px) / var(--day-count))!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:70px!important;min-width:70px!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){left:0!important;width:32px!important;min-width:32px!important;max-width:32px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:32px!important;width:108px!important;min-width:108px!important;max-width:108px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:140px!important;width:92px!important;min-width:92px!important;max-width:92px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:232px!important;width:64px!important;min-width:64px!important;max-width:64px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th.day-head-cell,
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily,
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{width:calc((100% - 366px) / var(--day-count))!important;min-width:0!important;max-width:none!important;padding:0!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{width:100%!important;min-width:0!important;max-width:none!important;padding:0!important;font-size:8px!important;letter-spacing:0!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{font-size:8px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:232px!important}
+}
+
+/* Fit all 31 dates inside the available desktop width without hiding columns. */
+@media(min-width:1280px){
+  body.app-shell .matrix-wrap.activity-matrix{overflow-x:hidden!important;overflow-y:auto!important}
+  body.app-shell .activity-matrix .excel-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+  body.app-shell .activity-matrix .excel-table colgroup col:first-child{width:38px!important;min-width:38px!important;max-width:38px!important}
+  body.app-shell .activity-matrix .excel-table colgroup col:nth-child(2){width:120px!important;min-width:120px!important;max-width:120px!important}
+  body.app-shell .activity-matrix .excel-table colgroup col:nth-child(3){width:100px!important;min-width:100px!important;max-width:100px!important}
+  body.app-shell .activity-matrix .excel-table colgroup col:nth-child(4){width:76px!important;min-width:76px!important;max-width:76px!important}
+  body.app-shell .activity-matrix .excel-table colgroup col.day-column{width:calc((100% - 412px) / var(--day-count))!important;min-width:0!important;max-width:none!important}
+  body.app-shell .activity-matrix .excel-table colgroup col:last-child{width:78px!important;min-width:78px!important;max-width:none!important}
+  body.app-shell .activity-matrix .excel-table thead th.day-head-cell,
+  body.app-shell .activity-matrix .excel-table tbody td.daily,
+  body.app-shell .activity-matrix .excel-table tfoot td.daily{width:calc((100% - 412px) / var(--day-count))!important;min-width:0!important;max-width:none!important;padding:0!important}
+  body.app-shell .activity-matrix .excel-table tbody td.daily{width:calc((100% - 412px) / var(--day-count))!important;min-width:0!important;max-width:none!important;padding:0!important}
+  body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn{width:calc(100% - 2px)!important;min-width:0!important;max-width:none!important;padding:0!important;font-size:9px!important;letter-spacing:0!important}
+}
+
+/* Join the sticky yellow total row directly to the last visible data row. */
+body.app-shell .matrix-wrap.activity-matrix .excel-table{border-spacing:0!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody tr:last-child td{border-bottom:0!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table thead th,
+body.app-shell .detail-panel .detail-table thead th{font-size:12px!important;font-weight:600!important;line-height:1.1!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head{font-size:12px!important;font-weight:600!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
+body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{font-size:12px!important;font-weight:500!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
+body.app-shell .detail-panel .detail-table tbody td:nth-child(-n+4){font-size:12px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
+body.app-shell .detail-panel .detail-table tbody td:last-child .status-badge{font-size:12px!important;font-weight:400!important;line-height:1.1!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{position:sticky!important;bottom:0!important;margin:0!important;border-top:0!important;background-clip:padding-box;z-index:50}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{font-weight:800!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.matrix-total-label{left:0!important;text-align:center!important;background:#DCEBDD!important;color:#000000!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:258px!important;background:#DCEBDD!important;color:#000000!important}
+@media(min-width:768px) and (max-width:1279px){body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:232px!important}}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.open:focus:not(:focus-visible),
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily .day-cell-btn:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.open:focus-visible{outline:2px solid #328865!important;outline-offset:-4px!important;box-shadow:none!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily .day-cell-btn:focus-visible{outline:2px solid #328865!important;outline-offset:-2px!important;box-shadow:none!important}
+
+/* Fit eleven border-box rows between the measured sticky header and footer. */
+body.app-shell .matrix-wrap.activity-matrix{--matrix-cell-height:var(--matrix-data-row-height,30px);--matrix-cell-content-height:calc(var(--matrix-cell-height) - 1px)}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody tr,
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td{height:var(--matrix-cell-height)!important;min-height:var(--matrix-cell-height)!important;max-height:var(--matrix-cell-height)!important;line-height:1.1!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td{padding-top:0!important;padding-bottom:0!important;vertical-align:middle}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.row-number{text-align:center!important;font-variant-numeric:tabular-nums}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily{padding:0!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily .day-cell-btn{display:flex!important;align-items:center!important;justify-content:center!important;margin:0 auto!important;height:var(--matrix-cell-content-height)!important;min-height:var(--matrix-cell-content-height)!important;max-height:var(--matrix-cell-content-height)!important;padding-top:0!important;padding-bottom:0!important;line-height:1.1!important}
+#activityMatrix .excel-table tbody td.spk-nama-cell button.pic-detail-trigger{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;max-width:100%!important;height:var(--matrix-cell-content-height)!important;min-height:var(--matrix-cell-content-height)!important;max-height:var(--matrix-cell-content-height)!important;margin:0!important;padding:0!important;text-indent:0!important;text-align:left!important;line-height:1.1!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tbody tr:last-child td{border-bottom:0!important}
+
+/* Monitoring SPK typography standard. These rules intentionally leave every
+   existing layout, table width, row height, card size, and chart size intact. */
+body.app-shell,body.app-shell *{font-family:Inter,Arial,sans-serif}
+body.app-shell .app-brand-title{font-size:22px!important;font-weight:700!important;line-height:1.2!important}
+body.app-shell .app-brand-subtitle{font-size:13px!important;font-weight:400!important;line-height:1.3!important}
+body.app-shell .side-nav-link,body.app-shell .sidebar-logout-button{font-weight:500}
+body.app-shell .page-head h1,body.app-shell .page-heading h1{font-size:28px!important;font-weight:700!important;line-height:1.2!important}
+body.app-shell .eyebrow{font-size:10px!important;font-weight:600!important;line-height:1.2!important}
+body.app-shell .kpi-grid>.kpi .kpi-label{font-size:13px!important;font-weight:500!important;line-height:1.25!important}
+body.app-shell .kpi-grid>.kpi .kpi-value{font-size:24px!important;font-weight:700!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
+body.app-shell .matrix-banner #matrixTitle{font-size:20px!important;font-weight:600!important;line-height:1.25!important}
+body.app-shell .panel-title,body.app-shell .chart-panel h2,body.app-shell .close-chart-heading h2{font-size:18px!important;font-weight:600!important;line-height:1.25!important}
+body.app-shell .panel-caption,body.app-shell .kpi-note{font-size:12px!important;font-weight:400!important;line-height:1.35!important}
+body.app-shell .matrix-tools :is(input,select){font-size:13px!important;font-weight:400!important;line-height:1.35!important}
+body.app-shell .app-action.primary[title="Login Admin"]{font-size:14px!important;font-weight:600!important;line-height:1.2!important}
+
+body.app-shell .activity-matrix .excel-table,
+body.app-shell .detail-table{font-variant-numeric:tabular-nums}
+body.app-shell .activity-matrix .excel-table thead th,
+body.app-shell .detail-table thead th{font-size:12px!important;font-weight:600!important;line-height:1.1!important}
+body.app-shell .matrix-wrap.activity-matrix .excel-table thead th{font-size:12px!important;font-weight:600!important;line-height:1.1!important}
+body.app-shell .activity-matrix .excel-table thead .day-head{font-size:12px!important;font-weight:600!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
+body.app-shell .activity-matrix .excel-table thead .day-head small{font-size:12px!important;font-weight:600!important;line-height:1!important}
+body.app-shell .activity-matrix .excel-table tbody td,
+body.app-shell .detail-table tbody td{font-size:12px!important;font-weight:400!important;line-height:1.1!important}
+body.app-shell .detail-table tbody td:nth-child(-n+4){font-size:12px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
+body.app-shell .activity-matrix .excel-table tbody td:is(.row-number,.open,.daily,.total),
+body.app-shell .activity-matrix .excel-table tbody td.daily .day-cell-btn,
+body.app-shell .detail-table tbody td:is(.no,.date,.duration){font-size:12px!important;font-weight:500!important;font-variant-numeric:tabular-nums}
+body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{font-size:12px!important;font-weight:700!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
+body.app-shell .matrix-update time,body.app-shell .chart-summary,body.app-shell #closeMonthLabel{font-variant-numeric:tabular-nums}
+body.app-shell .chart-summary{font-size:11px!important;font-weight:500!important;line-height:1.3!important}
+body.app-shell .sidebar-tooltip{font-family:Inter,Arial,sans-serif}
+
+/* Compact matrix typography that keeps every date column visible on narrow screens. */
+@media(max-width:767px){
+  body.app-shell .matrix-wrap.activity-matrix{width:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:4%!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:16%!important;min-width:0!important;max-width:none!important;display:table-column!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:10%!important;min-width:0!important;max-width:none!important;display:table-column!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:5%!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col.day-column{width:calc(60% / var(--day-count))!important;min-width:0!important;max-width:none!important;display:table-column!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:5%!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th,td){font-size:8px!important;line-height:1.1!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th{font-size:8px!important;font-weight:600!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td{font-size:8px!important;font-weight:400!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{font-size:8px!important;font-weight:700!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){left:0!important;width:4%!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:4%!important;width:16%!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:20%!important;width:10%!important;min-width:0!important;max-width:none!important;display:table-cell!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:30%!important;width:5%!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.day-head-cell,td.daily){width:calc(60% / var(--day-count))!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th.day-head-cell,
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily,
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{width:calc(60% / var(--day-count))!important;min-width:0!important;max-width:none!important;padding:0!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){right:0!important;width:5%!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.part{left:20%!important;width:10%!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:30%!important;width:5%!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head{width:100%!important;max-width:100%!important;flex-direction:column!important;gap:0!important;font-size:clamp(5px,1.4vw,8px)!important;font-weight:600!important;line-height:1!important;font-variant-numeric:tabular-nums;white-space:normal!important;overflow:hidden!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head small{display:block!important;max-width:100%!important;font-size:clamp(4px,1.2vw,5px)!important;font-weight:500!important;line-height:1!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{width:100%!important;min-width:0!important;max-width:100%!important;font-size:clamp(5px,1.4vw,8px)!important;font-weight:500!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{font-size:clamp(5px,1.4vw,8px)!important;font-weight:700!important;font-variant-numeric:tabular-nums}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td:is(.open,.total){font-size:clamp(5px,1.4vw,8px)!important;font-weight:700!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th:is(.number-col,.open-col,.total-head){font-size:clamp(4.5px,1.4vw,8px)!important;font-weight:600!important;line-height:1.05!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;padding-inline:0!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name{padding-right:2px!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-overflow:clip!important;line-height:1.1!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name button.pic-detail-trigger{width:100%!important;max-width:100%!important;min-width:0!important;font-size:8px!important;font-weight:400!important;line-height:1.1!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important}
+}
+@media(max-width:360px){
+  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th:is(.number-col,.open-col,.total-head){font-size:clamp(4px,1.4vw,4.5px)!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head small{font-size:4px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head,
+  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn,
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily,
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td:is(.open,.total){font-size:clamp(5px,1.4vw,5.4px)!important}
+}
+
+/* Compact, align, and normalize the four Monitoring SPK card headings. */
+body.app-shell #openSpkDetail .panel-title,
+body.app-shell .workflow-card .panel-title,
+body.app-shell .chart-panel h2{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  font-size:16px!important;
+  font-weight:600!important;
+  line-height:1.4!important;
+}
+body.app-shell #openSpkDetail .panel-title .lucide-heading-icon,
+body.app-shell .workflow-card .panel-title .lucide-heading-icon,
+body.app-shell .chart-panel h2 .lucide-heading-icon{
+  display:inline-flex!important;
+  flex:0 0 20px!important;
+  width:20px!important;
+  height:20px!important;
+  margin:0!important;
+}
+body.app-shell #openSpkDetail .panel-title .lucide-heading-icon svg,
+body.app-shell .workflow-card .panel-title .lucide-heading-icon svg,
+body.app-shell .chart-panel h2 .lucide-heading-icon svg{
+  width:20px!important;
+  height:20px!important;
+}
+body.app-shell #openSpkDetail .panel-title #openDetailCount{
+  display:inline-flex;
+  align-items:center;
+  margin-left:0!important;
+  font-size:12px!important;
+  line-height:1.4!important;
+}
+body.app-shell .paired-cards .panel-caption{font-size:12px!important;font-weight:400!important}
+
+/* Shared SIM-SPK typography tokens for every rendered page. */
+:root{
+  --font-family-ui:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-navbar-title:22px;
+  --font-page-title:26px;
+  --font-card-title:20px;
+  --font-card-subtitle:17px;
+  --font-stat:24px;
+  --font-body:14px;
+  --font-label:13px;
+  --font-button:14px;
+  --font-button-compact:11px;
+  --font-table:13px;
+  --font-table-compact:12px;
+  --font-badge:12px;
+  --font-caption:12px;
+  --font-chart:12px;
+  --font-chart-compact:11px;
+  --font-matrix-compact:10px;
+  --font-tooltip:13px;
+  --font-weight-regular:400;
+  --font-weight-medium:500;
+  --font-weight-semibold:600;
+  --font-weight-bold:700;
+  --line-height-navbar:1.3;
+  --line-height-page-title:1.3;
+  --line-height-card-title:1.3;
+  --line-height-card-subtitle:1.4;
+  --line-height-stat:1.2;
+  --line-height-body:1.5;
+  --line-height-label:1.4;
+  --line-height-button:1.4;
+  --line-height-table:1.4;
+  --line-height-table-compact:1.1;
+  --line-height-badge:1.3;
+  --line-height-caption:1.4;
+  --line-height-chart:1.4;
+  --line-height-tooltip:1.4;
+}
+
+/* Inter is the single UI family across the login and app-shell documents. */
+body,body *,body.login-page,body.login-page *,body.app-shell,body.app-shell *{font-family:var(--font-family-ui)}
+body,body.login-page,body.app-shell{font-size:var(--font-body);font-weight:var(--font-weight-regular);line-height:var(--line-height-body)}
+
+/* Shared heading hierarchy */
+body.app-shell .app-brand-title,body.app-shell .identity-title,body.login-page .brand-copy h1{font-size:var(--font-navbar-title)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-navbar)!important}
+body.app-shell .page-head h1,body.app-shell .page-heading h1,body.login-page .hero h2{font-size:var(--font-page-title)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-page-title)!important}
+body.app-shell .panel-title,body.app-shell .panel h5,body.app-shell .name-panel-head h2,body.app-shell .matrix-banner #matrixTitle,body.login-page .welcome h3,body.app-shell .spk-detail-modal h2{font-size:var(--font-card-title)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-card-title)!important}
+body.app-shell .chart-panel h2,body.app-shell .close-chart-heading h2,body.app-shell .upload-step :is(h2,h3,h4){font-size:var(--font-card-subtitle)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-card-subtitle)!important}
+body.app-shell #openSpkDetail .panel-title,body.app-shell .workflow-card .panel-title{font-size:var(--font-card-title)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-card-title)!important}
+body.app-shell .kpi-grid>.kpi .kpi-value{font-size:var(--font-stat)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-stat)!important}
+
+/* Body text, form labels, and supporting copy */
+body.app-shell .page-head p,body.app-shell .page-heading p,body.app-shell .panel p.small,body.app-shell .upload-info,body.login-page .brand-copy p,body.login-page .hero-desc,body.login-page .welcome p{font-size:var(--font-body)!important;font-weight:var(--font-weight-regular)!important;line-height:var(--line-height-body)!important}
+body.app-shell .form-label,body.app-shell .upload-step label,body.login-page .form-label{font-size:var(--font-label)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-label)!important}
+body.app-shell .panel-caption,body.app-shell .kpi-note,body.app-shell .form-text,body.login-page small{font-size:var(--font-caption)!important;font-weight:var(--font-weight-regular)!important;line-height:var(--line-height-caption)!important}
+body.app-shell .app-brand-subtitle{font-family:var(--font-family-ui)!important;font-size:var(--font-body)!important;font-weight:var(--font-weight-regular)!important;line-height:var(--line-height-body)!important}
+body.app-shell .name-panel-head p{font-size:var(--font-body)!important;font-weight:var(--font-weight-regular)!important;line-height:var(--line-height-body)!important}
+body.app-shell .table .readonly-value{font-size:var(--font-table)!important;font-weight:var(--font-weight-regular)!important;line-height:var(--line-height-table)!important}
+body.app-shell .side-nav-link,body.app-shell .sidebar-logout-button,body.app-shell .sidebar .nav-link{font-family:var(--font-family-ui)!important;font-size:var(--font-label)!important;font-weight:var(--font-weight-medium)!important;line-height:var(--line-height-label)!important}
+
+/* Standard tables use 13px; date-matrix cells keep their compact sizing below. */
+body.app-shell .table:not(.excel-table):not(.detail-table) thead th,body.login-page .table thead th{font-size:var(--font-table)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-table)!important}
+body.app-shell .table:not(.excel-table):not(.detail-table) tbody td,body.login-page .table tbody td{font-size:var(--font-table)!important;font-weight:var(--font-weight-regular)!important;line-height:var(--line-height-table)!important}
+body.app-shell .table .admin-code{font-size:var(--font-table)!important;font-weight:var(--font-weight-regular)!important}
+body.app-shell .detail-panel .detail-table thead th{font-size:var(--font-table-compact)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-table-compact)!important}
+body.app-shell .detail-panel .detail-table tbody td{font-size:var(--font-table-compact)!important;font-weight:var(--font-weight-regular)!important;line-height:var(--line-height-table-compact)!important}
+body.app-shell .detail-panel .detail-table tbody td:last-child .status-badge{font-size:var(--font-badge)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-badge)!important}
+body.app-shell .badge,body.app-shell .status-badge,body.login-page .badge{font-size:var(--font-badge)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-badge)!important}
+body.app-shell #openSpkDetail .panel-title #openDetailCount{font-size:var(--font-badge)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-badge)!important}
+body.app-shell .chart-summary,body.app-shell .close-month-controls,body.app-shell #closeMonthLabel{font-size:var(--font-chart)!important;font-weight:var(--font-weight-medium)!important;line-height:var(--line-height-chart)!important}
+
+/* Dense date matrix and chart canvas labels stay compact to prevent clipping/scrolling. */
+body.app-shell .activity-matrix .excel-table{font-family:var(--font-family-ui)}
+body.app-shell .matrix-wrap.activity-matrix .excel-table{font-size:var(--font-matrix-compact)}
+body.app-shell .spk-chart-tooltip{font-family:var(--font-family-ui);font-size:var(--font-tooltip);font-weight:var(--font-weight-regular);line-height:var(--line-height-tooltip)}
+body.app-shell .spk-chart-tooltip .spk-chart-tooltip-title{font-size:var(--font-tooltip);font-weight:var(--font-weight-semibold);line-height:var(--line-height-tooltip)}
+body.app-shell .spk-chart-tooltip .spk-chart-tooltip-period{font-size:var(--font-tooltip);font-weight:var(--font-weight-regular);line-height:var(--line-height-tooltip)}
+body.app-shell .spk-chart-tooltip .spk-chart-tooltip-value{font-size:var(--font-tooltip);font-weight:var(--font-weight-semibold);line-height:var(--line-height-tooltip)}
+body.app-shell .sidebar-tooltip .sidebar-tooltip-title{font-family:var(--font-family-ui);font-size:var(--font-tooltip);font-weight:var(--font-weight-semibold);line-height:var(--line-height-tooltip)}
+body.app-shell .sidebar-tooltip .sidebar-tooltip-description{font-family:var(--font-family-ui);font-size:var(--font-tooltip);font-weight:var(--font-weight-regular);line-height:var(--line-height-tooltip)}
+
+@media(min-width:768px) and (max-width:1023px){
+  :root{--font-navbar-title:20px;--font-page-title:24px}
+}
+@media(max-width:767px){
+  :root{--font-navbar-title:18px;--font-page-title:22px}
+}
+
+/* Keep every date column usable on compact screen widths. */
+@media(max-width:1199px){
+  body.app-shell .matrix-wrap.activity-matrix{overflow-x:auto!important;overflow-y:auto!important}
+  body.app-shell .matrix-wrap.activity-matrix::-webkit-scrollbar:horizontal{display:block!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table{width:max-content!important;min-width:0!important;max-width:none!important;table-layout:auto!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col.day-column,
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.day-head-cell,td.daily){width:34px!important;min-width:34px!important;max-width:34px!important}
+}
+@media(min-width:768px) and (max-width:1023px){
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:32px!important;min-width:32px!important;max-width:32px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:108px!important;min-width:108px!important;max-width:108px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:92px!important;min-width:92px!important;max-width:92px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:64px!important;min-width:64px!important;max-width:64px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:70px!important;min-width:70px!important;max-width:70px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){left:0!important;width:32px!important;min-width:32px!important;max-width:32px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:32px!important;width:108px!important;min-width:108px!important;max-width:108px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:140px!important;width:92px!important;min-width:92px!important;max-width:92px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:232px!important;width:64px!important;min-width:64px!important;max-width:64px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){right:0!important;width:70px!important;min-width:70px!important;max-width:70px!important}
+}
+@media(max-width:767px){
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:28px!important;min-width:28px!important;max-width:28px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:76px!important;min-width:76px!important;max-width:76px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:62px!important;min-width:62px!important;max-width:62px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:54px!important;min-width:54px!important;max-width:54px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:60px!important;min-width:60px!important;max-width:60px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){left:0!important;width:28px!important;min-width:28px!important;max-width:28px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:28px!important;width:76px!important;min-width:76px!important;max-width:76px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:104px!important;width:62px!important;min-width:62px!important;max-width:62px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:166px!important;width:54px!important;min-width:54px!important;max-width:54px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){right:0!important;width:60px!important;min-width:60px!important;max-width:60px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th,td){font-size:9px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.open-col,body.app-shell .matrix-wrap.activity-matrix .excel-table th.total-head{white-space:normal!important;overflow-wrap:anywhere!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td:is(.name,.part){white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-overflow:clip!important;line-height:1.1!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name{padding-right:2px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.part{padding-inline:2px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name button.pic-detail-trigger{font-size:9px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head{font-size:9px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head small{font-size:7px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{font-size:9px!important}
+}
+
+/* Final responsive pass for safe areas, touch use, and narrow layouts. */
+html{max-width:100%;overflow-x:clip;scroll-padding-top:96px}
+body.app-shell,body.login-page{min-height:100svh;min-width:320px;max-width:100%;overflow-x:clip}
+body.app-shell :is(.layout,.main,.app-header,.page-head,.page-heading,.panel,.panel-body,.chart-panel,.chart-grid,.upload-card-grid,.upload-step,.file-card,.name-panel,.name-panel-body),
+body.login-page :is(.brandbar,.login-main,.hero,.login-card){min-width:0;max-width:100%}
+body.app-shell :is(.table-responsive,.matrix-wrap,.open-detail-table-wrap,.spk-detail-scroll){overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+body.app-shell :is(.table-responsive,.open-detail-table-wrap,.spk-detail-scroll) table{width:max-content;min-width:100%}
+body.app-shell .matrix-wrap.activity-matrix .excel-table{min-width:0}
+body.login-page .brandbar{gap:clamp(8px,1.5vw,18px)}
+body.login-page .brand-copy{min-width:0}
+body.login-page .brand-copy h1,body.login-page .brand-copy p{overflow-wrap:anywhere}
+body.login-page .login-card :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){width:100%;min-width:0}
+body.app-shell :is(button,.btn,.app-action,.sidebar-toggle,.app-menu-toggle,.close-month-controls button),
+body.login-page :is(button,.btn,.app-action){touch-action:manipulation}
+
+@media (min-width:1440px){
+  body.app-shell .main{padding-inline:clamp(36px,3.2vw,72px)!important}
+  body.app-shell .chart-grid{column-gap:20px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  body.app-shell .app-header{gap:14px;padding-inline:18px}
+  body.app-shell .app-brand{gap:10px}
+  body.app-shell .app-brand-title{max-width:34vw;overflow-wrap:anywhere}
+  body.app-shell .app-actions{gap:6px}
+  body.app-shell .main{padding-inline:clamp(14px,2.2vw,24px)!important}
+  body.app-shell .add-pic-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  body.app-shell .add-pic-form>.btn-save{justify-self:end;min-width:120px}
+  body.login-page .login-main{gap:clamp(24px,5vw,56px);padding-inline:clamp(28px,6vw,72px)}
+}
+@media (max-width:767px){
+  html{scroll-padding-top:82px}
+  body.app-shell .app-header{left:0;right:0;min-height:68px;padding-top:max(8px,env(safe-area-inset-top));padding-right:max(10px,env(safe-area-inset-right));padding-left:max(10px,env(safe-area-inset-left))}
+  body.app-shell .app-brand{min-width:0;max-width:calc(100% - 86px)}
+  body.app-shell .app-brand-copy{min-width:0}
+  body.app-shell .app-brand-title,body.app-shell .app-brand-subtitle{overflow-wrap:anywhere}
+  body.app-shell .app-actions{min-width:0}
+  body.app-shell .main{padding-top:calc(84px + env(safe-area-inset-top))!important;padding-right:max(12px,env(safe-area-inset-right))!important;padding-left:max(12px,env(safe-area-inset-left))!important;padding-bottom:24px!important}
+  body.app-shell .page-head,body.app-shell .page-heading{align-items:flex-start;gap:8px;margin-bottom:14px}
+  body.app-shell .page-head h1,body.app-shell .page-heading h1{font-size:clamp(20px,6vw,24px)!important;overflow-wrap:anywhere}
+  body.app-shell .panel,body.app-shell .chart-panel,body.app-shell .name-panel{border-radius:14px}
+  body.app-shell .panel-body,body.app-shell .name-panel-body{padding:clamp(12px,4vw,18px)!important}
+  body.app-shell .matrix-wrap.activity-matrix{max-width:100%;overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:contain}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{width:30px;min-width:30px;max-width:30px;height:32px;min-height:32px;max-height:32px}
+  body.app-shell .chart-summary{flex-wrap:wrap;gap:7px}
+  body.app-shell .upload-info{align-items:flex-start;padding:14px;gap:11px}
+  body.app-shell .upload-footer{align-items:stretch;flex-direction:column;gap:12px}
+  body.app-shell .upload-footer .upload-submit{width:100%;justify-content:center}
+  body.app-shell .add-pic-form{grid-template-columns:minmax(0,1fr);gap:10px}
+  body.app-shell .add-pic-form>.btn-save{width:100%;justify-self:stretch}
+  body.app-shell .name-panel-head{padding:14px 16px}
+  body.app-shell .name-panel-head h2{overflow-wrap:anywhere}
+  body.app-shell .name-panel[aria-labelledby="adminNamesTitle"] .name-panel-body{padding:10px 12px!important}
+  body.app-shell .quick-menu-panel{right:0;max-width:calc(100vw - 20px)}
+  body.app-shell .spk-detail-backdrop{align-items:end;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+  body.app-shell .spk-detail-modal{width:100%;max-height:min(94dvh,900px);border-radius:16px 16px 12px 12px}
+  body.app-shell .spk-detail-modal>header{gap:10px;padding:14px}
+  body.app-shell .spk-detail-modal>header>div{min-width:0}
+  body.app-shell .spk-detail-modal h2{overflow-wrap:anywhere}
+  body.app-shell .spk-detail-controls{gap:8px;padding:10px 12px}
+  body.app-shell .spk-detail-controls :is(input,select){min-height:42px}
+  body.app-shell .spk-detail-modal>footer{align-items:flex-start;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+  body.app-shell .spk-detail-modal>footer>div{flex-wrap:wrap}
+  body.login-page .brandbar{padding-top:max(9px,env(safe-area-inset-top));padding-right:max(14px,env(safe-area-inset-right));padding-left:max(14px,env(safe-area-inset-left))}
+  body.login-page .login-main{min-height:calc(100svh - 80px);gap:24px;padding:clamp(24px,6vw,36px) max(14px,env(safe-area-inset-left))}
+  body.login-page .hero h2{font-size:clamp(32px,9vw,42px)!important;letter-spacing:-1.3px}
+  body.login-page .login-card{justify-self:stretch;width:100%;padding:clamp(20px,6vw,28px)}
+}
+@media (max-width:520px){
+  body.login-page .brand-copy h1{font-size:15px!important;line-height:1.2!important}
+  body.login-page .brand-copy p{font-size:10px!important;line-height:1.25!important}
+}
+@media (max-width:380px){
+  body.app-shell .app-header{gap:5px;padding-inline:7px}
+  body.app-shell .app-brand{max-width:calc(100% - 76px);gap:5px}
+  body.app-shell .app-brand-title{font-size:clamp(10px,3vw,11px)!important;line-height:1.15!important}
+  body.app-shell .app-brand-subtitle{display:none}
+  body.app-shell .app-actions{gap:3px}
+  body.app-shell .page-head,body.app-shell .page-heading{margin-bottom:12px}
+  body.app-shell .matrix-banner #matrixTitle{font-size:16px!important}
+  body.app-shell .chart-summary>span{font-size:10px}
+  body.login-page .brandbar{gap:7px;padding-inline:10px}
+  body.login-page .brand-symbol{flex-basis:54px;width:54px;margin-right:4px}
+  body.login-page .brand-copy h1{font-size:13px!important}
+  body.login-page .brand-copy p{font-size:9px!important}
+  body.login-page .app-actions{gap:4px}
+  body.login-page .login-card{padding-inline:16px}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:900px){
+  body.app-shell .main{padding-top:76px!important}
+  body.app-shell .app-header{min-height:62px}
+  body.app-shell .chart-box,body.app-shell .chart-box.close{height:280px}
+  body.app-shell .spk-detail-modal{max-height:94dvh}
+  body.login-page .login-main{min-height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px;padding-block:20px}
+  body.login-page .hero-logo{width:170px;max-height:88px;margin-bottom:14px}
+  body.login-page .hero-foot{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  body.app-shell :is(a,button,[role=button],summary),body.login-page :is(a,button,[role=button]){scroll-behavior:auto}
+}

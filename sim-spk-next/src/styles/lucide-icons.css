@@ -1,0 +1,200 @@
+.lucide-icon-slot {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  vertical-align: middle;
+  color: currentColor;
+}
+.lucide-icon-slot svg {
+  display: block;
+  flex: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lucide-field-icon {
+  margin-right: 8px;
+  color: #308562;
+}
+.lucide-button-icon {
+  margin-right: 8px;
+  color: inherit;
+  transition: color 0.16s ease;
+}
+.auth-action-icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.auth-action-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.9;
+}
+.lucide-kpi-icon {
+  margin-right: 0;
+  color: #fff;
+}
+.lucide-heading-icon {
+  margin-right: 8px;
+  color: #308562;
+}
+.lucide-alert-icon {
+  margin-right: 8px;
+  vertical-align: -4px;
+}
+.lucide-empty-icon {
+  display: flex;
+  margin: 0 auto 8px;
+  color: #7c998d;
+}
+.lucide-input-wrap,
+.lucide-select-wrap {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+.matrix-tools .lucide-input-wrap {
+  flex: 0 0 240px;
+  width: 240px;
+  max-width: 240px;
+}
+.matrix-tools .lucide-input-wrap input {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding-left: 36px;
+}
+.matrix-tools .lucide-select-wrap {
+  flex: 0 0 auto;
+  width: 180px;
+  max-width: 180px;
+}
+.matrix-tools .lucide-select-wrap.matrix-sort-select {
+  width: 200px;
+  max-width: 200px;
+}
+.matrix-tools .lucide-select-wrap select {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding-left: 35px;
+}
+.lucide-input-icon {
+  position: absolute;
+  z-index: 1;
+  left: 11px;
+  color: #308562;
+  pointer-events: none;
+}
+.kpi-label {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.chart-panel h2,
+.panel-title,
+.page-heading h1,
+.page-head h1,
+.name-panel-head h2,
+.welcome h3 {
+  align-items: center;
+}
+.chart-panel h2 .lucide-heading-icon,
+.panel-title .lucide-heading-icon,
+.page-heading h1 .lucide-heading-icon,
+.page-head h1 .lucide-heading-icon,
+.name-panel-head h2 .lucide-heading-icon,
+.welcome h3 .lucide-heading-icon {
+  vertical-align: middle;
+}
+.login-card .form-label {
+  display: inline-flex;
+  align-items: center;
+}
+.login-card button[type="submit"],
+.btn-save,
+.btn-edit,
+.btn-cancel,
+.delete-import-button,
+.pick-file,
+.reset-file,
+.sample-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+.period-form label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+@media (max-width: 760px) {
+  .matrix-tools .lucide-input-wrap {
+    flex: 0 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+  .matrix-tools .lucide-select-wrap {
+    flex: 0 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lucide-button-icon {
+    transition: none;
+  }
+}
+body.app-shell .side-nav-link .lucide-icon-slot svg {
+  width: 22px;
+  height: 22px;
+}
+body.app-shell .sidebar-toggle .lucide-icon-slot svg {
+  width: 22px;
+  height: 22px;
+}
+body.app-shell .app-action .lucide-icon-slot svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+body.app-shell .lucide-icon-slot svg.lucide-activity {
+  stroke-width: 1.75;
+}
+.lucide-kpi-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+.lucide-kpi-icon.lucide-kpi-total-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.8;
+}
+.lucide-heading-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.lucide-icon-slot svg.cloud-icon {
+  width: 40px;
+  height: 40px;
+}
+.step-file-icon .lucide-icon-slot svg {
+  width: 24px;
+  height: 24px;
+}
+.history-table .lucide-status-icon {
+  margin-right: 5px;
+}

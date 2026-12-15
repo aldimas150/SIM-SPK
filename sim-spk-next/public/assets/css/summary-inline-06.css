@@ -1,0 +1,15 @@
+
+/* Compact Summary sizing to match the scale used by the rest of the app. */
+.sidebar{min-height:84px!important;padding-top:9px!important;padding-bottom:9px!important}
+.brand-logo{width:68px;max-height:36px}.identity-copy{margin-left:12px}.identity-title{font-size:19px;line-height:1.2}.identity-subtitle{margin-top:3px;font-size:13px}
+.main{padding-top:16px!important;padding-bottom:20px!important}
+.page-head{gap:14px;margin-bottom:14px}.eyebrow{margin-bottom:4px;font-size:9px}.page-head h1{font-size:24px;letter-spacing:-.5px}.page-subtitle{margin-top:4px;font-size:11px}
+.toolbar{gap:7px}.toolbar .btn{padding:7px 10px;font-size:11px}
+
+.kpi-grid{gap:10px;margin-bottom:14px}.kpi{min-height:76px;padding:11px 13px}.kpi-label{font-size:10px}.kpi-value{margin-top:5px;font-size:19px}.kpi-note{margin-top:4px;font-size:9px}
+.activity-matrix .excel-table thead th.matrix-title{height:42px;font-size:14px}.activity-matrix .matrix-banner strong{font-size:14px}.activity-matrix .matrix-update,.activity-matrix .matrix-update time{font-size:10px}
+.activity-matrix .excel-table th,.activity-matrix .excel-table td{height:18px;padding:1px 3px}.activity-matrix .excel-table th.identity,.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table th.total-head,.activity-matrix .excel-table .day-head,.activity-matrix .excel-table td.daily .day-cell-btn,.activity-matrix .excel-table td.name,.activity-matrix .excel-table td.part,.activity-matrix .excel-table td.open,.activity-matrix .excel-table td.total{font-size:10px}
+.activity-matrix .excel-table td.daily .day-cell-btn{height:16px}
+.chart-grid{gap:12px}.chart-panel h2{padding:12px 14px 9px;font-size:12px}.chart-box{height:250px}.chart-box.close{height:280px}
+.panel-head{padding:12px 14px}.panel-title{font-size:13px}.panel-caption{font-size:10px}.panel-body{padding:12px 14px}
+@media(max-width:760px){.sidebar{min-height:74px!important}.brand-logo{width:58px;max-height:32px}.identity-title{font-size:16px}.identity-subtitle{font-size:11px}.main{padding-top:12px!important}.activity-matrix .excel-table th,.activity-matrix .excel-table td{height:17px}.activity-matrix .excel-table th.identity,.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table th.total-head,.activity-matrix .excel-table .day-head,.activity-matrix .excel-table td.daily .day-cell-btn,.activity-matrix .excel-table td.name,.activity-matrix .excel-table td.part,.activity-matrix .excel-table td.open,.activity-matrix .excel-table td.total{font-size:7px}.activity-matrix .excel-table td.daily .day-cell-btn{height:15px}}

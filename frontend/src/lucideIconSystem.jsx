@@ -182,7 +182,7 @@ export function mountLucideIcons(container){
   container.querySelectorAll('.kpi').forEach(card=>{
     const label=card.querySelector('.kpi-label');
     const isTotalSpk=label?.textContent.trim()==='Total SPK';
-    const name=card.classList.contains('open')?'LoaderCircle':card.classList.contains('closed')?'CircleCheckBig':card.classList.contains('percent')?'ChartNoAxesColumn':isTotalSpk?'Files':'LayoutList';
+    const name=card.classList.contains('open')?'LoaderCircle':card.classList.contains('closed')?'CircleCheckBig':card.classList.contains('percent')?'ChartNoAxesColumn':card.classList.contains('lead-time')?'Clock':isTotalSpk?'Files':'LayoutList';
     if(label)addBefore(label,name,isTotalSpk?24:22,isTotalSpk?'lucide-kpi-icon lucide-kpi-total-icon':'lucide-kpi-icon');
   });
   container.querySelectorAll('.chart-panel h2').forEach(heading=>{

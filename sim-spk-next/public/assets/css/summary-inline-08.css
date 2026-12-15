@@ -1,0 +1,16 @@
+
+/* Fit the 31 day columns inside a standard desktop viewport. */
+.main{width:100%;max-width:100%;min-width:0}
+.matrix-wrap.activity-matrix{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.activity-matrix .excel-table{width:100%;max-width:100%;min-width:0;table-layout:fixed}
+.activity-matrix .excel-table th,.activity-matrix .excel-table td{padding:2px;white-space:nowrap;vertical-align:middle}
+.activity-matrix .excel-table td.name,.activity-matrix .excel-table th.name-col{width:140px;min-width:140px;max-width:140px}
+.activity-matrix .excel-table td.part,.activity-matrix .excel-table th.part-col{width:150px;min-width:150px;max-width:150px}
+.activity-matrix .excel-table td.open,.activity-matrix .excel-table th.open-col{width:70px;min-width:70px;max-width:70px}
+.activity-matrix .excel-table td.total,.activity-matrix .excel-table th.total-head{width:70px;min-width:70px;max-width:70px}
+.activity-matrix .excel-table td.name,.activity-matrix .excel-table td.part{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;font-size:11px}
+.activity-matrix .excel-table td.open,.activity-matrix .excel-table td.total{font-size:11px}
+.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table td.daily{padding:2px}
+.activity-matrix .excel-table .day-head{height:20px;padding:0;font-size:11px}
+.activity-matrix .excel-table td.daily .day-cell-btn{height:20px;min-width:0;padding:0;font-size:11px;font-weight:600;line-height:1}
+@media(max-width:1200px){.activity-matrix .excel-table{min-width:1280px}}

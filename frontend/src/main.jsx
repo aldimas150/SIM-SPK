@@ -173,7 +173,7 @@ function App(){
       }
       document.head.append(element.cloneNode(true));
     }
-    const themeHref=new URL('/assets/css/ggf-theme.css?v=responsive-matrix-white-20261212',location.href).href;
+    const themeHref=new URL('/assets/css/ggf-theme.css?v=summary-total-white-sage-20261214',location.href).href;
     let themeLink=[...document.head.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href===themeHref);
     if(!themeLink){themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href=themeHref;}
     document.head.append(themeLink);

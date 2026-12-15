@@ -1,0 +1,23 @@
+
+/* Full-width Summary canvas with a consistent Inter type system. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body,button,input,select,textarea{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.layout{width:100%;max-width:100%;min-width:0}
+.sidebar{padding-left:16px!important;padding-right:16px!important}
+.main{width:100%;max-width:100%;min-width:0;padding:20px 0 24px!important}
+.panel:has(.activity-matrix){width:100%;max-width:100%;margin:0 0 18px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.panel:has(.activity-matrix)>.panel-head{display:none}
+.panel:has(.activity-matrix)>.panel-body{width:100%;max-width:100%;padding:0!important}
+.matrix-wrap.activity-matrix{width:100%;max-width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible}
+.activity-matrix .excel-table{width:100%;max-width:100%;min-width:0;margin:0;border-collapse:collapse;table-layout:fixed;font-family:inherit;font-variant-numeric:tabular-nums}
+.activity-matrix .excel-table th,.activity-matrix .excel-table td{vertical-align:middle;font-family:inherit;font-variant-numeric:tabular-nums}
+.activity-matrix .excel-table thead th.matrix-title{font-size:16px;font-weight:700}
+.activity-matrix .matrix-banner strong{font-family:inherit;font-size:16px;font-weight:700;text-align:center}
+.activity-matrix .matrix-update,.activity-matrix .matrix-update time{font-family:inherit;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.activity-matrix .excel-table th.identity,.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table th.total-head{font-size:11px;font-weight:600}
+.activity-matrix .excel-table .day-head{font-family:inherit;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.activity-matrix .excel-table tbody td,.activity-matrix .excel-table td.name,.activity-matrix .excel-table td.part,.activity-matrix .excel-table td.open,.activity-matrix .excel-table td.total{font-family:inherit;font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+.activity-matrix .excel-table td.name,.activity-matrix .excel-table td.part{overflow:visible;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.activity-matrix .excel-table td.daily .day-cell-btn{font-family:inherit;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;vertical-align:middle}
+.activity-matrix .excel-table thead th,.activity-matrix .excel-table tbody td,.activity-matrix .excel-table .day-head,.activity-matrix .excel-table .day-cell-btn,.activity-matrix .matrix-banner,.activity-matrix .matrix-banner *{font-weight:400!important}
+@media(max-width:760px){.main{padding-top:12px!important}.activity-matrix .excel-table{font-size:7px}.activity-matrix .excel-table th.identity,.activity-matrix .excel-table th.day-head-cell,.activity-matrix .excel-table th.total-head,.activity-matrix .excel-table .day-head,.activity-matrix .excel-table td.daily .day-cell-btn,.activity-matrix .excel-table td.name,.activity-matrix .excel-table td.part,.activity-matrix .excel-table td.open,.activity-matrix .excel-table td.total{font-size:7px}}

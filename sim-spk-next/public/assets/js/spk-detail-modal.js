@@ -1,0 +1,1 @@
+ const days=window.__spkCalendarData||{};

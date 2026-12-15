@@ -96,7 +96,7 @@ html body.app-shell .activity-matrix .excel-table th.day-head-cell.sunday,
 html body.app-shell .activity-matrix .excel-table th.day-head-cell.weekend .day-head,
 html body.app-shell .activity-matrix .excel-table th.day-head-cell.holiday .day-head,
 html body.app-shell .activity-matrix .excel-table th.day-head-cell.sunday .day-head{color:#c9575b!important}
-html body.app-shell .activity-matrix .excel-table th.total-head{background:var(--soft-yellow)!important;color:#4a4220!important}
+html body.app-shell .activity-matrix .excel-table th.total-head{background:#FFFFFF!important;color:#000000!important}
 
 /* Isi tabel: abu lembut, belang tipis */
 html body.app-shell .activity-matrix .excel-table tbody td,
@@ -135,7 +135,7 @@ html body.app-shell .activity-matrix .excel-table tfoot td.name,
 html body.app-shell .activity-matrix .excel-table tfoot td.part,
 html body.app-shell .activity-matrix .excel-table tfoot td.open,
 html body.app-shell .activity-matrix .excel-table tfoot td.daily,
-html body.app-shell .activity-matrix .excel-table tfoot td.total{background:var(--soft-yellow)!important;color:#4a4220;border-color:#efdca0!important}
+html body.app-shell .activity-matrix .excel-table tfoot td.total{background:#DCEBDD!important;color:#000000!important;border:none!important;box-shadow:none!important}
 
 /* Kolom hari ini: garis hijau lembut */
 html body.app-shell .activity-matrix .excel-table th.today{box-shadow:inset 0 0 0 2px #7fbfa5}
@@ -169,7 +169,7 @@ html body.app-shell .activity-matrix .excel-table th.day-head-cell.sunday,
 html body.app-shell .activity-matrix .excel-table th.day-head-cell.weekend .day-head,
 html body.app-shell .activity-matrix .excel-table th.day-head-cell.holiday .day-head,
 html body.app-shell .activity-matrix .excel-table th.day-head-cell.sunday .day-head{color:var(--soft-sunday)!important}
-html body.app-shell .activity-matrix .excel-table th.total-head{background:var(--soft-total)!important;color:#332c0d!important}
+html body.app-shell .activity-matrix .excel-table th.total-head{background:#FFFFFF!important;color:#000000!important}
 
 /* Baris: belang tipis, garis tabel lembut */
 html body.app-shell .activity-matrix .excel-table th,
@@ -200,7 +200,7 @@ html body.app-shell .activity-matrix .excel-table tfoot td.name,
 html body.app-shell .activity-matrix .excel-table tfoot td.part,
 html body.app-shell .activity-matrix .excel-table tfoot td.open,
 html body.app-shell .activity-matrix .excel-table tfoot td.daily,
-html body.app-shell .activity-matrix .excel-table tfoot td.total{background:var(--soft-total-row)!important;color:#332800}
+html body.app-shell .activity-matrix .excel-table tfoot td.total{background:#DCEBDD!important;color:#000000!important}
 
 /* Badge angka: warna pastel + sudut membulat */
 html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value{border-radius:7px;width:calc(100% - 4px);margin:0 auto;font-weight:700}

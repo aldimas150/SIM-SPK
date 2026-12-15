@@ -1,0 +1,216 @@
+/* ============================================================
+   Smooth layer - Monitoring SPK
+   Hanya menambah transisi & animasi. Tidak mengubah layout/warna.
+   ============================================================ */
+:root{--smooth-ease:cubic-bezier(.22,.61,.36,1)}
+
+/* 1. Masuk halaman: KPI dan panel muncul bertahap */
+@keyframes smooth-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.app-shell .kpi-grid>.kpi,
+body.app-shell main>.panel,
+body.app-shell main>.paired-cards{animation:smooth-rise .45s var(--smooth-ease) both}
+body.app-shell .kpi-grid>.kpi:nth-child(2){animation-delay:.05s}
+body.app-shell .kpi-grid>.kpi:nth-child(3){animation-delay:.1s}
+body.app-shell .kpi-grid>.kpi:nth-child(4){animation-delay:.15s}
+body.app-shell main>.panel:nth-of-type(1){animation-delay:.18s}
+body.app-shell main>.panel:nth-of-type(2){animation-delay:.24s}
+body.app-shell main>.paired-cards{animation-delay:.3s}
+
+/* 2. Kartu KPI: terangkat lembut saat di-hover */
+body.app-shell .kpi-grid>.kpi{transition:transform .25s var(--smooth-ease),box-shadow .25s var(--smooth-ease),border-color .25s var(--smooth-ease)}
+body.app-shell .kpi-grid>.kpi:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(24,65,48,.1)}
+
+/* 3. Tabel matrix: baris masuk bertahap (hanya saat pertama dimuat) */
+@keyframes smooth-row-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.activity-matrix.smooth-enter tbody tr{animation:smooth-row-in .4s var(--smooth-ease) both;animation-delay:calc(var(--row,0)*28ms + 280ms)}
+
+/* Baris yang muncul kembali setelah filter/pencarian */
+@keyframes smooth-reveal{from{opacity:0}to{opacity:1}}
+tr.smooth-reveal{animation:smooth-reveal .22s ease-out both}
+
+/* 4. Hover baris + sel angka */
+body.app-shell .activity-matrix .excel-table tbody tr td{transition:background-color .2s ease,color .2s ease}
+body.app-shell .activity-matrix .excel-table tbody tr:hover td.total,
+body.app-shell .activity-matrix .excel-table tbody tr:hover td.open{background-color:var(--soft-hover)}
+body.app-shell .activity-matrix .day-cell-btn{transition:transform .18s var(--smooth-ease),box-shadow .18s var(--smooth-ease),background-color .2s ease,filter .2s ease}
+body.app-shell .activity-matrix .day-cell-btn.has-value:hover{transform:scale(1.14);box-shadow:0 3px 8px rgba(0,0,0,.18);position:relative;z-index:2}
+body.app-shell .activity-matrix .day-cell-btn.has-value:active{transform:scale(.96)}
+
+/* 5. Nama petugas & sel SPK Open yang bisa diklik */
+body.app-shell .pic-detail-trigger{transition:color .18s ease,letter-spacing .18s ease}
+body.app-shell td.open[role=link]{transition:background-color .2s ease,transform .18s var(--smooth-ease)}
+body.app-shell td.open[role=link]:hover{background-color:var(--soft-hover)!important}
+
+/* 6. Filter & pencarian */
+body.app-shell .matrix-tools :is(input,select){transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+body.app-shell .matrix-count{transition:opacity .2s ease}
+body.app-shell .matrix-empty:not([hidden]){animation:smooth-reveal .25s ease-out both}
+
+/* 7. Panel detail SPK Open */
+body.app-shell .open-detail-table-wrap{scroll-behavior:smooth;overscroll-behavior:contain}
+body.app-shell .matrix-wrap{overscroll-behavior-x:contain}
+body.app-shell #openSpkDetail{scroll-margin-top:16px}
+
+/* 8. Tombol header: tekan terasa halus */
+body.app-shell .app-action{transition:background-color .2s ease,box-shadow .2s ease,transform .18s var(--smooth-ease),border-color .2s ease}
+body.app-shell .app-action:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(24,65,48,.12)}
+body.app-shell .app-action:active{transform:scale(.97)}
+
+/* Hormati pengguna yang mematikan animasi */
+@media(prefers-reduced-motion:reduce){
+  body.app-shell .kpi-grid>.kpi,body.app-shell main>.panel,body.app-shell main>.paired-cards,
+  .activity-matrix.smooth-enter tbody tr,tr.smooth-reveal,body.app-shell .matrix-empty:not([hidden]){animation:none!important}
+  body.app-shell .kpi-grid>.kpi:hover,body.app-shell .app-action:hover,
+  body.app-shell .activity-matrix .day-cell-btn.has-value:hover{transform:none}
+}
+
+/* ============================================================
+   Palet lembut - tabel matrix & banner
+   (selector diperkuat agar menang atas style inline halaman)
+   ============================================================ */
+:root{
+  --soft-green:#2f8a65;
+  --soft-green-head:#e4f0eb;
+  --soft-row:#f4f6f5;
+  --soft-row-alt:#edf0ef;
+  --soft-line:#e0e6e4;
+  --soft-hover:#e2eee9;
+  --soft-yellow:#f7e6a8;
+  --soft-red:#dc5f5f;
+  --soft-amber:#f3c556;
+  --soft-ok:#3f8f6e;
+}
+/* Banner & judul */
+html body.app-shell .matrix-banner,
+html body.app-shell .activity-matrix .excel-table thead th.matrix-title{background:var(--soft-green)!important;background-image:linear-gradient(180deg,#37946e,#2b815e)!important}
+
+/* Header kolom */
+html body.app-shell .activity-matrix .excel-table thead th{background:#fdf1e7!important;color:#3a4641!important;border-color:var(--soft-line)!important}
+html body.app-shell .activity-matrix .excel-table th.identity.name-col{background:#c4e6d8!important;color:#264035!important}
+html body.app-shell .activity-matrix .excel-table th.identity.part-col{background:#9ad1ba!important;color:#233d32!important}
+html body.app-shell .activity-matrix .excel-table th.identity.open-col{background:#ecdcec!important;color:#4c3a4b!important}
+html body.app-shell .activity-matrix .excel-table th.day-head-cell{background:#fdf1e7!important}
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.weekend,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.holiday,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.sunday,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.weekend .day-head,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.holiday .day-head,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.sunday .day-head{color:#c9575b!important}
+html body.app-shell .activity-matrix .excel-table th.total-head{background:#FFFFFF!important;color:#000000!important}
+
+/* Isi tabel: abu lembut, belang tipis */
+html body.app-shell .activity-matrix .excel-table tbody td,
+html body.app-shell .activity-matrix .excel-table tbody td.name,
+html body.app-shell .activity-matrix .excel-table tbody td.part,
+html body.app-shell .activity-matrix .excel-table tbody td.open,
+html body.app-shell .activity-matrix .excel-table tbody td.daily,
+html body.app-shell .activity-matrix .excel-table tbody td.total{background:var(--soft-row)!important;color:#34413c;border-color:var(--soft-line)!important}
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.name,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.part,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.open,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.daily,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.total{background:var(--soft-row-alt)!important}
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td,
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td.name,
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td.part,
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td.open,
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td.daily,
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td.total{background:var(--soft-hover)!important}
+
+/* Sel kosong ("-") ikut warna baris, tanda strip lebih pudar */
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn:not(.has-value){background:transparent!important;color:#aeb8b0}
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn:not(.has-value):hover{background:#d6e8e1!important;color:#315546}
+
+/* Badge angka: warna tidak menyilaukan */
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value{border-radius:5px;margin:0 auto;width:calc(100% - 4px)}
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-over_7_days{background:var(--soft-red)!important;color:#fff!important}
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-three_to_seven_days{background:var(--soft-amber)!important;color:#4a3a0c!important}
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-under_3_days,
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value:not([class*="category-"]){background:var(--soft-ok)!important;color:#fff!important}
+
+/* Baris total bawah */
+html body.app-shell .activity-matrix .excel-table tfoot td,
+html body.app-shell .activity-matrix .excel-table tfoot td.name,
+html body.app-shell .activity-matrix .excel-table tfoot td.part,
+html body.app-shell .activity-matrix .excel-table tfoot td.open,
+html body.app-shell .activity-matrix .excel-table tfoot td.daily,
+html body.app-shell .activity-matrix .excel-table tfoot td.total{background:#DCEBDD!important;color:#000000!important;border-color:#efdca0!important}
+
+/* Kolom hari ini: garis hijau lembut */
+html body.app-shell .activity-matrix .excel-table th.today{box-shadow:inset 0 0 0 2px #7fbfa5}
+html body.app-shell .activity-matrix .excel-table td.today{box-shadow:inset 1px 0 #a8d3c1,inset -1px 0 #a8d3c1}
+
+/* ============================================================
+   PALET ASLI TABEL - nilai warna dari styling sebelum smooth
+   ============================================================ */
+:root{
+  --soft-banner-a:#1d6b4b; --soft-banner-b:#2c8963;
+  --soft-head:#2f7d5d;
+  --soft-name:#8ed1b5;  --soft-part:#47ad83;  --soft-open:#e4b9dc;
+  --soft-day:#fce4d6;   --soft-sunday:#c62828; --soft-total:#f5cb12;
+  --soft-total-row:#ffd966;
+  --soft-row-a:#eceeec; --soft-row-b:#e2e5e2; --soft-hover:#f2f7f5;
+  --soft-line:#dce3e0;
+  --soft-red:#ee4548;   --soft-yellow:#f5c400; --soft-green:#308562;
+}
+html body.app-shell .matrix-banner,
+html body.app-shell .activity-matrix .excel-table thead th.matrix-title{
+  background:linear-gradient(135deg,var(--soft-banner-a),var(--soft-banner-b))!important}
+
+/* Header kolom */
+html body.app-shell .activity-matrix .excel-table th.identity.name-col{background:var(--soft-name)!important;color:#23352e!important}
+html body.app-shell .activity-matrix .excel-table th.identity.part-col{background:var(--soft-part)!important;color:#fff!important}
+html body.app-shell .activity-matrix .excel-table th.identity.open-col{background:var(--soft-open)!important;color:#553a54!important}
+html body.app-shell .activity-matrix .excel-table th.day-head-cell{background:var(--soft-day)!important;color:#2f433b!important}
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.weekend,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.holiday,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.sunday,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.weekend .day-head,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.holiday .day-head,
+html body.app-shell .activity-matrix .excel-table th.day-head-cell.sunday .day-head{color:var(--soft-sunday)!important}
+html body.app-shell .activity-matrix .excel-table th.total-head{background:#FFFFFF!important;color:#000000!important}
+
+/* Baris: belang tipis, garis tabel lembut */
+html body.app-shell .activity-matrix .excel-table th,
+html body.app-shell .activity-matrix .excel-table td{border-color:var(--soft-line)!important}
+html body.app-shell .activity-matrix .excel-table tbody td,
+html body.app-shell .activity-matrix .excel-table tbody td.name,
+html body.app-shell .activity-matrix .excel-table tbody td.part,
+html body.app-shell .activity-matrix .excel-table tbody td.open,
+html body.app-shell .activity-matrix .excel-table tbody td.total,
+html body.app-shell .activity-matrix .excel-table tbody td.daily .day-cell-btn:not(.has-value){background:var(--soft-row-a)!important}
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.name,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.part,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.open,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.total,
+html body.app-shell .activity-matrix .excel-table tbody tr:nth-child(even) td.daily .day-cell-btn:not(.has-value){background:var(--soft-row-b)!important}
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td,
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td.daily .day-cell-btn:not(.has-value){background:var(--soft-hover)!important}
+
+/* Kolom SPK Open mengikuti warna baris; hanya badge kolom tanggal yang berwarna. */
+html body.app-shell .activity-matrix .excel-table tbody tr:hover td.open{background:var(--soft-hover)!important}
+html body.app-shell .activity-matrix .excel-table tbody td.open{color:#303a36!important}
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn:not(.has-value){background:transparent!important;color:#52625b}
+
+/* Baris total (footer) */
+html body.app-shell .activity-matrix .excel-table tfoot td,
+html body.app-shell .activity-matrix .excel-table tfoot td.name,
+html body.app-shell .activity-matrix .excel-table tfoot td.part,
+html body.app-shell .activity-matrix .excel-table tfoot td.open,
+html body.app-shell .activity-matrix .excel-table tfoot td.daily,
+html body.app-shell .activity-matrix .excel-table tfoot td.total{background:#DCEBDD!important;color:#000000!important}
+
+/* Badge angka: warna pastel + sudut membulat */
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value{border-radius:7px;width:calc(100% - 4px);margin:0 auto;font-weight:700}
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-over_7_days{background:var(--soft-red)!important;color:#fff!important}
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-three_to_seven_days{background:var(--soft-yellow)!important;color:#4a3a0c!important}
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value.category-under_3_days,
+html body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn.has-value:not([class*="category-"]){background:var(--soft-green)!important;color:#fff!important}
+
+/* Kartu KPI: aksen ikon lebih lembut */
+html body.app-shell .kpi-grid>.kpi.total{--kpi-accent:#3a946f}
+html body.app-shell .kpi-grid>.kpi.open{--kpi-accent:#2f8562}
+html body.app-shell .kpi-grid>.kpi.closed{--kpi-accent:#7f9d91}
+html body.app-shell .kpi-grid>.kpi.percent{--kpi-accent:#bb9d57}
