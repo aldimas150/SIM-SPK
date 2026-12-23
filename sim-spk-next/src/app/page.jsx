@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 
 const pages = {
+  portal: '/portal',
   summary: '/summary',
   detail: '/summary#openSpkDetail',
   login: '/login',
@@ -10,7 +11,7 @@ const pages = {
 
 export default async function LegacyRoute({ searchParams }) {
   const query = await searchParams;
-  const legacyPage = query?.page || 'summary';
+  const legacyPage = query?.page || 'portal';
   const target = pages[legacyPage] || '/summary';
   const extras = new URLSearchParams();
   for (const [key, value] of Object.entries(query || {})) {

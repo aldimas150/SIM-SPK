@@ -264,136 +264,27 @@
 (() => {
   if (!window.Chart || !document.querySelector('.chart-scroll')) return;
 
-  const mobile = window.matchMedia('(max-width: 767px), (max-width: 900px) and (orientation: landscape) and (max-height: 500px)');
-  const chartIds = ['openChart', 'classChart'];
-  const labelPlugin = {
-    id: 'responsivePercentLabels',
-    afterDatasetsDraw(chart) {
-      if (!mobile.matches || !chartIds.includes(chart.canvas.id)) return;
-      const { ctx } = chart;
-      ctx.save();
-      ctx.font = '600 11px Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const isCloseChart = chart.canvas.id === 'classChart';
-      const closeChartArea = isCloseChart ? chart.chartArea : null;
-      chart.data.datasets.forEach((dataset, datasetIndex) => {
-        chart.getDatasetMeta(datasetIndex).data.forEach((bar, index) => {
-          const value = Number(dataset.data[index] || 0);
-          if (!Number.isFinite(value) || value <= 0) return;
-          const { x, y, base, width } = bar.getProps(['x', 'y', 'base', 'width'], true);
-          const segmentHeight = Math.abs(base - y);
-          const label = `${value.toFixed(1).replace('.', ',')}%`;
-          if (isCloseChart) {
-            if (!closeChartArea) return;
-            const segmentTop = Math.min(y, base);
-            const segmentBottom = Math.max(y, base);
-            const centerY = (y + base) / 2;
-            const color = datasetIndex === 1 ? '#000000' : '#fff';
-            ctx.font = '600 11px Inter, Arial, sans-serif';
-            const oneLineHeight = 19;
-            const oneLineTop = centerY - oneLineHeight / 2;
-            const oneLineBottom = centerY + oneLineHeight / 2;
-            const oneLineWidth = ctx.measureText(label).width;
-            const oneLineFits = segmentHeight >= oneLineHeight
-              && oneLineWidth <= width
-              && x - oneLineWidth / 2 >= closeChartArea.left
-              && x + oneLineWidth / 2 <= closeChartArea.right
-              && oneLineTop >= segmentTop
-              && oneLineBottom <= segmentBottom
-              && oneLineTop >= closeChartArea.top
-              && oneLineBottom <= closeChartArea.bottom;
-            ctx.fillStyle = color;
-            if (oneLineFits) {
-              ctx.fillText(label, x, centerY);
-              return;
-            }
-            const compactFontSize = 9;
-            const lineHeight = compactFontSize + 2;
-            const totalHeight = lineHeight * 2;
-            const numberLabel = label.slice(0, -1);
-            ctx.font = `600 ${compactFontSize}px Inter, Arial, sans-serif`;
-            const compactWidth = Math.max(ctx.measureText(numberLabel).width, ctx.measureText('%').width);
-            const compactFits = segmentHeight >= totalHeight
-              && compactWidth <= width
-              && x - compactWidth / 2 >= closeChartArea.left
-              && x + compactWidth / 2 <= closeChartArea.right
-              && centerY - totalHeight / 2 >= segmentTop
-              && centerY + totalHeight / 2 <= segmentBottom
-              && centerY - totalHeight / 2 >= closeChartArea.top
-              && centerY + totalHeight / 2 <= closeChartArea.bottom;
-            if (!compactFits) return;
-            ctx.fillText(numberLabel, x, centerY - lineHeight / 2);
-            ctx.fillText('%', x, centerY + lineHeight / 2);
-            return;
-          }
-          const labelWidth = ctx.measureText(label).width;
-          if (segmentHeight < 19 || width < labelWidth + 8) return;
-          ctx.fillStyle = chart.canvas.id === 'openChart' || datasetIndex !== 1 ? '#fff' : '#000000';
-          ctx.fillText(label, x, (y + base) / 2);
-        });
-      });
-      ctx.restore();
-    },
-  };
-  Chart.register(labelPlugin);
-
-  const charts = chartIds.map(id => {
-    const canvas = document.getElementById(id);
-    const chart = canvas && Chart.getChart(canvas);
-    if (!chart) return null;
-    chart.$responsiveLayout = {
-      box: canvas.closest('.chart-box'),
-      scroll: canvas.closest('.chart-scroll'),
-      originalTicks: { ...chart.options.scales.x.ticks },
-      originalInteraction: chart.options.interaction,
-      originalEvents: chart.options.events,
-      labelPluginId: id === 'openChart' ? 'openPercentLabels' : 'percentLabels',
-    };
-    return chart;
-  }).filter(Boolean);
-
-  let frame = 0;
+  // A no-argument Chart.js resize measures screen pixels, which applies the
+  // dashboard's CSS zoom twice. Use the unscaled content box instead.
+  const charts = ['openChart', 'classChart', 'emptyChart']
+    .map(id => Chart.getChart(id))
+    .filter(Boolean);
   const fitCharts = () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      charts.forEach(chart => {
-        const layout = chart.$responsiveLayout;
-        const labels = chart.data.labels || [];
-        const isMobile = mobile.matches;
-        if (isMobile && layout.box && layout.scroll) {
-          const longestLabel = Math.max(1, ...labels.map(label => String(label).length));
-          const slotWidth = Math.min(120, Math.max(62, longestLabel * 4.4));
-          layout.box.style.width = `${Math.max(layout.scroll.clientWidth, 112 + labels.length * slotWidth)}px`;
-          chart.options.scales.x.ticks = {
-            ...layout.originalTicks,
-            autoSkip: false,
-            minRotation: 45,
-            maxRotation: 45,
-            callback(value) { return this.getLabelForValue(value); },
-          };
-          chart.options.interaction = { mode: 'nearest', intersect: true };
-          chart.options.events = ['mousemove', 'mouseout', 'click', 'touchstart', 'touchmove'];
-          chart.options.plugins[layout.labelPluginId] = false;
-          chart.options.plugins.tooltip = {
-            ...chart.options.plugins.tooltip,
-            enabled: false,
-            intersect: true,
-          };
-        } else {
-          if (layout.box) layout.box.style.width = '';
-          chart.options.scales.x.ticks = layout.originalTicks;
-          chart.options.interaction = layout.originalInteraction;
-          chart.options.events = layout.originalEvents;
-          chart.options.plugins[layout.labelPluginId] = true;
-        }
-        chart.resize();
-        chart.update('none');
-      });
-    });
+    for (const chart of charts) {
+      const box = chart.canvas.parentElement;
+      const style = getComputedStyle(box);
+      const width = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const height = box.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      if (width > 0 && height > 0) chart.resize(width, height);
+    }
   };
 
-  fitCharts();
-  window.addEventListener('resize', fitCharts, { passive: true });
-  mobile.addEventListener?.('change', fitCharts);
+  requestAnimationFrame(fitCharts);
+  // Chart.js observes ordinary container changes (including the sidebar).
+  let pixelRatio = window.devicePixelRatio;
+  window.addEventListener('resize', () => {
+    if (pixelRatio === window.devicePixelRatio) return;
+    pixelRatio = window.devicePixelRatio;
+    requestAnimationFrame(fitCharts);
+  }, { passive: true });
 })();

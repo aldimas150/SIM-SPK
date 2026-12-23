@@ -23,6 +23,7 @@ function beginPageTransition(url,message,startLoading,{replace=false,startedAt=D
 }
 
 const pageMessage=target=>{
+  if(target==='portal')return {title:'Memuat Laman',description:'Membuka Portal Dashboard...'};
   if(target==='summary'||target==='detail')return {title:'Memuat Laman',description:'Membuka Summary Monitoring SPK...'};
   if(target==='import')return {title:'Memuat Laman',description:'Membuka halaman Upload Data...'};
   if(target==='section_admins')return {title:'Memuat Laman',description:'Membuka halaman PIC per Bagian...'};
@@ -30,9 +31,9 @@ const pageMessage=target=>{
   return {title:'Memuat Sistem',description:'Membuka Sistem Monitoring SPK...'};
 };
 
-const requestMessage=(target,body,method)=>{
+const requestMessage=(target,body,method,explicitMessage)=>{
   if(method==='GET'){
-    if(target==='session')return pageMessage(page);
+    if(target==='session')return explicitMessage??pageMessage('summary');
     if(target==='export')return {title:'Menyiapkan File',description:'Menyiapkan file untuk diunduh...'};
     return {title:'Memuat Data',description:'Mengambil data Monitoring SPK...'};
   }
@@ -47,7 +48,7 @@ const requestMessage=(target,body,method)=>{
 async function api(target,query={},body,startLoading,explicitMessage){
   const method=body?'POST':'GET';
   const minimumDurationMs=method==='POST'||target==='session'?450:0;
-  const stop=startLoading(requestMessage(target,body,method)??explicitMessage,{
+  const stop=startLoading(requestMessage(target,body,method,explicitMessage),{
     minimumDurationMs,
     ...(target==='session'?{immediate:true,priority:10}:{}),
   });
@@ -76,6 +77,7 @@ function App({page}){
   const ref=useRef(null);
   const pendingForms=useRef(new WeakSet());
   const navigationStop=useRef(null);
+  const initialStop=useRef(null);
   const [doc,setDoc]=useState(null);
   const [authStatus,setAuthStatus]=useState('checking');
   const [selectedUser,setSelectedUser]=useState(null);
@@ -84,8 +86,40 @@ function App({page}){
   const [error,setError]=useState('');
   const {startLoading,withLoading}=useLoading();
 
+  // Keep the Summary dashboard composition identical to the 1649px reference
+  // on desktops, laptops and tablets, rather than changing the KPI grid at
+  // each browser/device width. Phones keep the existing readable mobile view.
+  useLayoutEffect(()=>{
+    if(!['summary','login','import','section_admins'].includes(page))return;
+    const root=document.documentElement;
+    const syncReferenceScale=()=>{
+      const width=window.innerWidth;
+      const locked=width>=768;
+      root.classList.toggle('sim-spk-reference-locked',locked);
+      if(locked){
+        const scale=width/1649;
+        root.style.setProperty('--spk-reference-scale',String(scale));
+        root.style.setProperty('--spk-reference-screen-height',`${Math.ceil(window.innerHeight/scale)}px`);
+      }else{
+        root.style.removeProperty('--spk-reference-scale');
+        root.style.removeProperty('--spk-reference-screen-height');
+      }
+    };
+    syncReferenceScale();
+    window.addEventListener('resize',syncReferenceScale,{passive:true});
+    window.addEventListener('orientationchange',syncReferenceScale);
+    return()=>{
+      window.removeEventListener('resize',syncReferenceScale);
+      window.removeEventListener('orientationchange',syncReferenceScale);
+      root.classList.remove('sim-spk-reference-locked');
+      root.style.removeProperty('--spk-reference-scale');
+      root.style.removeProperty('--spk-reference-screen-height');
+    };
+  },[page]);
+
   useLayoutEffect(()=>{
     let active=true;
+    initialStop.current=startLoading(pageMessage(page),{immediate:true,priority:9});
     try{
       const saved=sessionStorage.getItem(navigationHandoffKey);
       if(saved){
@@ -155,15 +189,19 @@ function App({page}){
       }catch(requestError){
         if(active){setAuthStatus('error');setError(requestError.message||'Terjadi kesalahan saat memuat halaman.');}
         stopNavigation();
+        initialStop.current?.();initialStop.current=null;
       }
     })();
-    return()=>{active=false;};
+    return()=>{active=false;initialStop.current?.();initialStop.current=null;};
   },[startLoading]);
 
   useEffect(()=>{
     if(!doc)return;
     document.title=doc.title;
     document.body.className=doc.body.className;
+    if(page==='summary')document.body.classList.add('summary-dashboard');
+    if(page==='import')document.body.classList.add('reference-admin','reference-import');
+    if(page==='section_admins')document.body.classList.add('reference-admin','reference-pics');
     try{
       if(localStorage.getItem('monitoring-spk-sidebar-expanded')==='true')
         document.body.classList.add('sidebar-expanded');
@@ -175,13 +213,37 @@ function App({page}){
       }
       document.head.append(element.cloneNode(true));
     }
-    const themeHref=new URL('/assets/css/ggf-theme.css?v=summary-total-white-sage-20261214',location.href).href;
+    const themeHref=new URL('/assets/css/ggf-theme.css?v=20261220-dashboard-reference-16',location.href).href;
     let themeLink=[...document.head.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href===themeHref);
     if(!themeLink){themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href=themeHref;}
     document.head.append(themeLink);
+    // The responsive layer must load last so legacy fixed-width rules cannot
+    // overwrite tablet/mobile layouts. Keep it separate from visual tokens.
+    const responsiveHref=new URL('/assets/css/responsive-layout.css?v=20261223-2',location.href).href;
+    let responsiveLink=[...document.head.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href===responsiveHref);
+    if(!responsiveLink){responsiveLink=document.createElement('link');responsiveLink.rel='stylesheet';responsiveLink.href=responsiveHref;}
+    document.head.append(responsiveLink);
+    if(['summary','login','import','section_admins'].includes(page)){
+      const lockedHref=new URL('/assets/css/reference-desktop-scale.css?v=20261223-10',location.href).href;
+      let lockedLink=[...document.head.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href===lockedHref);
+      if(!lockedLink){lockedLink=document.createElement('link');lockedLink.rel='stylesheet';lockedLink.href=lockedHref;}
+      document.head.append(lockedLink);
+    }
     const host=ref.current;
+    // Do not expose legacy markup before all layout styles have arrived.
+    const stylesReady=Promise.all([...document.head.querySelectorAll('link[rel="stylesheet"]')].map(link=>new Promise((resolve,reject)=>{
+      if(link.sheet){resolve();return;}
+      const cleanup=()=>{clearTimeout(timer);link.removeEventListener('load',loaded);link.removeEventListener('error',failed);};
+      const loaded=()=>{cleanup();resolve();};
+      const failed=()=>{cleanup();reject(new Error('Gagal memuat stylesheet. Silakan muat ulang halaman.'));};
+      const timer=setTimeout(failed,15000);
+      link.addEventListener('load',loaded,{once:true});
+      link.addEventListener('error',failed,{once:true});
+      if(link.sheet)loaded();
+    })));
     const scripts=[...doc.querySelectorAll('script')];
     doc.body.querySelectorAll('script').forEach(script=>script.remove());
+    host.style.visibility='hidden';
     host.innerHTML=doc.body.innerHTML;
     const iconRoots=mountLucideIcons(host);
     const stopSmooth=page==='summary'?enhanceSummary(host):()=>{};
@@ -191,6 +253,8 @@ function App({page}){
     const initialize=async()=>{
       const stop=startLoading(pageMessage(page));
       try{
+        await stylesReady;
+        if(!active)return;
         for(const oldScript of scripts){
           if(!active)return;
           const script=document.createElement('script');
@@ -206,8 +270,12 @@ function App({page}){
             document.body.append(script);
           }
         }
+        if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2000))]);
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        if(!active)return;
+        host.style.visibility='visible';
         if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
-      }finally{stop();finishNavigation();}
+      }finally{stop();finishNavigation();initialStop.current?.();initialStop.current=null;}
     };
     initialize().catch(loadError=>{setError(loadError.message);finishNavigation();});
 
@@ -301,7 +369,7 @@ function App({page}){
     rows.forEach((row,index)=>{if(!row.hidden)row.querySelector('.no').textContent=String(visibleCount?rows.slice(0,index).filter(r=>!r.hidden).length+1:0)});
     count.textContent=new Intl.NumberFormat('id-ID').format(visibleCount);
     caption.textContent=hasOpenDetailFilter
-      ? `${selectedUser?.name||'Semua petugas'}${selectedDate?` Â· ${selectedDate}`:''} Â· ${new Intl.NumberFormat('id-ID').format(visibleCount)} SPK OPEN`
+      ? `${selectedUser?.name||'Semua petugas'}${selectedDate?` · ${selectedDate}`:''} · ${new Intl.NumberFormat('id-ID').format(visibleCount)} SPK OPEN`
       : 'Seluruh SPK OPEN dari periode import terpilih';
     if(reset){
       reset.hidden=!hasOpenDetailFilter;
@@ -324,8 +392,10 @@ function App({page}){
       {error} <button onClick={()=>setError('')}>Tutup</button>
     </div>}
     {!doc&&authStatus==='error'&&<p role="status" style={{padding:24}}>Halaman tidak dapat dimuat.</p>}
-    <div ref={ref} style={{display:'contents'}}/>
+    <div ref={ref} style={{display:'contents',visibility:'hidden'}}/>
   </>;
 }
 
 export default function LegacyClient({page='summary'}){return <LoadingProvider><App key={page} page={page}/></LoadingProvider>;}
+
+

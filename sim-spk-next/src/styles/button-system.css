@@ -192,17 +192,24 @@
   height: 12px !important;
 }
 
-#root .close-month-controls button {
-  width: 28px !important;
-  min-width: 28px !important;
-  height: 28px !important;
-  min-height: 28px !important;
+body.summary-dashboard .close-month-controls button {
+  --month-button-size: 28px;
+  width: var(--month-button-size) !important;
+  min-width: var(--month-button-size) !important;
+  height: var(--month-button-size) !important;
+  min-height: var(--month-button-size) !important;
   padding: 0 !important;
   gap: 0 !important;
 }
 
-#root .close-month-controls button .lucide-icon-slot,
-#root .close-month-controls button svg {
+@media (max-width: 767px) {
+  body.summary-dashboard .close-month-controls button {
+    --month-button-size: 44px;
+  }
+}
+
+body.summary-dashboard .close-month-controls button .lucide-icon-slot,
+body.summary-dashboard .close-month-controls button svg {
   flex: 0 0 16px !important;
   width: 16px !important;
   height: 16px !important;

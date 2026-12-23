@@ -247,8 +247,8 @@ export function mountLucideIcons(container){
   container.querySelectorAll('.pagination .page-link').forEach(link=>{
     if(link.querySelector('svg,.lucide-icon-slot'))return;
     const label=(link.getAttribute('aria-label')||link.title||link.textContent||'').toLowerCase();
-    if(/previous|prev|sebelumnya|back|â€¹|Â«/.test(label)){link.replaceChildren();mount(link,'ChevronLeft',16);link.setAttribute('aria-label','Halaman sebelumnya');link.title='Halaman sebelumnya';}
-    else if(/next|selanjutnya|lanjut|â€º|Â»/.test(label)){link.replaceChildren();mount(link,'ChevronRight',16);link.setAttribute('aria-label','Halaman berikutnya');link.title='Halaman berikutnya';}
+    if(/previous|prev|sebelumnya|back|‹|«/.test(label)){link.replaceChildren();mount(link,'ChevronLeft',16);link.setAttribute('aria-label','Halaman sebelumnya');link.title='Halaman sebelumnya';}
+    else if(/next|selanjutnya|lanjut|›|»/.test(label)){link.replaceChildren();mount(link,'ChevronRight',16);link.setAttribute('aria-label','Halaman berikutnya');link.title='Halaman berikutnya';}
   });
 
   container.querySelectorAll('button,a').forEach(control=>{

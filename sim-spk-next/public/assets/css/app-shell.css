@@ -193,9 +193,9 @@ body.app-shell .kpi-grid>.kpi .kpi-value .kpi-unit{font-size:14px}
 body.app-shell .kpi-grid>.kpi .kpi-note{margin-top:6px;color:#849188;font-size:10px;line-height:1.35}
 body.app-shell .kpi-grid>.kpi .lucide-kpi-icon{position:absolute;top:17px;right:17px;display:grid;width:44px;height:44px;margin:0;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--kpi-accent) 10%,#fff);color:var(--kpi-accent)}
 body.app-shell .kpi-grid>.kpi .lucide-kpi-icon svg{width:24px;height:24px;stroke-width:1.9}
-@media(max-width:1050px){body.app-shell .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media(max-width:760px){body.app-shell .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}body.app-shell .kpi-grid>.kpi{min-height:130px;padding:16px 16px 18px}body.app-shell .kpi-grid>.kpi .lucide-kpi-icon{top:16px;right:15px}}
-@media(max-width:380px){body.app-shell .kpi-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+
 @media(prefers-reduced-motion:reduce){body.app-shell .kpi-grid>.kpi{transition:none}}
 
 /* Compact horizontal dashboard statistics cards. */
@@ -212,8 +212,8 @@ body.app-shell .kpi-grid>.kpi .lucide-kpi-icon svg{width:22px;height:22px;stroke
 body.app-shell .kpi-grid>.kpi .kpi-value{flex:0 0 auto;margin:0;color:#173e2e;font-size:21px;font-weight:700;letter-spacing:-.35px;line-height:1;white-space:nowrap;text-align:right}
 body.app-shell .kpi-grid>.kpi .kpi-value span{font-size:12px!important}
 body.app-shell .kpi-grid>.kpi .kpi-note{display:none}
-@media(max-width:1050px){body.app-shell .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media(max-width:420px){body.app-shell .kpi-grid{grid-template-columns:minmax(0,1fr)}}
+
+
 
 /* Restrained interaction polish shared by the dashboard and admin pages. */
 html:has(body.app-shell){scroll-behavior:smooth}
@@ -243,154 +243,6 @@ body.app-shell .sidebar-tooltip[aria-hidden="false"]{animation:sidebar-tooltip-e
 @keyframes sidebar-tooltip-enter{from{opacity:0;transform:translateY(calc(-50% + 3px))}to{opacity:1;transform:translateY(-50%)}}
 @media(prefers-reduced-motion:reduce){html:has(body.app-shell){scroll-behavior:auto}body.app-shell :is(a,button,[role=button],summary,input,select,textarea,.dropbox,.file-card,.activity-matrix .excel-table tbody tr td){transition:none!important}body.app-shell .sidebar-tooltip[aria-hidden="false"]{animation:none}}
 
-/* Responsive layout safeguards shared by every generated page. */
-html,body{max-width:100%;min-width:0}
-:is(.layout,.main,.content,.panel,.panel-body,.card,.card-body,.chart-panel,.chart-scroll,.upload-step,.file-card){min-width:0;max-width:100%}
-:is(.table-responsive,.matrix-wrap,.activity-matrix,.open-detail-table-wrap,.spk-detail-scroll){width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-body.app-shell .open-detail-table-wrap{overflow-x:auto!important}
-:is(.table-responsive,.matrix-wrap,.activity-matrix,.open-detail-table-wrap,.spk-detail-scroll) table{max-width:none}
-:is(.chart-box,.workflow-chart){position:relative;min-width:0;max-width:100%}
-:is(.chart-box, .workflow-chart) canvas{display:block;max-width:100%}
-.chart-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#bdcfc8 transparent}
-.chart-scroll .chart-box{max-width:none}
-.app-menu-toggle{display:none}
-.chart-summary,.detail-head,.matrix-banner,.matrix-tools,.page-head,.page-heading,.toolbar{min-width:0;max-width:100%;flex-wrap:wrap}
-:is(.chart-summary,.detail-head .legend){flex-wrap:wrap;gap:6px}
-.overlay,.spk-detail-backdrop{padding:clamp(8px,3vw,20px)}
-.dialog,.spk-detail-modal{width:min(100%,1120px);max-width:100%;min-width:0}
-.spk-detail-controls{min-width:0;flex-wrap:wrap}
-.spk-detail-controls :is(input,select){min-width:0;max-width:100%}
-button,.button,.btn,.app-action,.sidebar-toggle,.close-month-controls button{min-height:42px;touch-action:manipulation}
-.close-month-controls button{width:42px}
-.quick-menu-panel{width:min(225px,calc(100vw - 24px))}
-
-@media (min-width:1920px){
-  body.app-shell .main{padding-inline:clamp(42px,3vw,72px)!important}
-  body.app-shell .kpi-grid{gap:16px}
-}
-@media (max-width:1050px){
-  body.app-shell .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.app-shell .chart-grid{grid-template-columns:minmax(0,1fr)}
-  .charts,.uploadgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (min-width:1024px){
-  body.app-shell .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-@media (max-width:900px){
-  body.app-shell .app-header{gap:12px}
-  body.app-shell .app-brand{min-width:0;flex:1 1 auto}
-  body.app-shell .main{min-width:0}
-  .content{padding:clamp(14px,3vw,24px)}
-}
-@media (max-width:767px){
-  body.app-shell,body.app-shell.sidebar-expanded{--shell-rail:0px}
-  body.app-shell .sidebar{position:fixed!important;inset:0 auto 0 -300px;z-index:1040;width:min(82vw,288px)!important;min-height:100dvh!important;height:100vh;padding:16px 14px!important;align-items:stretch;transform:none;visibility:hidden;transition:left .22s ease,visibility .22s ease;box-shadow:8px 0 28px rgba(19,47,35,.14)}
-  body.app-shell.sidebar-expanded::before{position:fixed;inset:0;z-index:1039;background:rgba(12,31,23,.42);content:""}
-  body.app-shell.sidebar-expanded .sidebar{left:0;width:min(82vw,288px)!important;visibility:visible}
-  body.app-shell .sidebar>.sidebar-toggle{display:grid;align-self:flex-end;margin-bottom:4px}
-  body.app-shell .side-nav{align-content:start}
-  body.app-shell .side-nav-link,body.app-shell .sidebar-logout-button{justify-content:flex-start;padding-left:14px}
-  body.app-shell .side-nav-label,body.app-shell .sidebar-logout-label{display:inline}
-  body.app-shell .app-header{inset:0 0 auto 0;min-height:72px;padding:8px 12px;gap:9px}
-  body.app-shell .app-menu-toggle{display:grid;flex:0 0 40px;place-items:center;width:40px;height:40px;padding:0;border:1px solid #e1eae6;border-radius:11px;background:#fff;color:#176b48}
-  body.app-shell .app-menu-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  body.app-shell .app-brand{flex:1 1 auto;gap:8px}
-  body.app-shell .app-brand-title{max-width:100%;white-space:normal;overflow-wrap:normal;font-size:clamp(11px,3.3vw,14px);line-height:1.2}
-  body.app-shell .app-brand-subtitle{max-width:100%;white-space:normal;font-size:clamp(8px,2.5vw,10px);line-height:1.2}
-  body.app-shell .app-brand-logo{flex-basis:39px;width:39px;height:36px}
-  body.app-shell .app-actions{flex:0 0 auto}
-  body.app-shell .main{width:100%!important;min-width:0;margin-left:0;padding:94px 12px 25px!important}
-  body.app-shell .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  body.app-shell .kpi-grid>.kpi{height:auto;min-height:68px;padding:10px;gap:7px}
-  body.app-shell .kpi-grid>.kpi .kpi-label{gap:6px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
-  body.app-shell .kpi-grid>.kpi .lucide-kpi-icon{flex-basis:30px;width:30px;height:30px}
-  body.app-shell .kpi-grid>.kpi .lucide-kpi-icon svg{width:18px;height:18px}
-  body.app-shell .kpi-grid>.kpi .kpi-value{font-size:clamp(16px,4vw,20px)}
-  body.app-shell .chart-box,body.app-shell .chart-box.close{height:350px;padding:4px 10px 34px}
-  body.app-shell .chart-scroll .chart-box{max-width:none}
-  body.app-shell .chart-panel h2{margin-inline:12px;padding-inline:10px;font-size:15px}
-  body.app-shell .close-chart-heading{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px 8px}
-  body.app-shell .close-chart-heading h2{margin:0;padding:0!important;border:0;font-size:clamp(12px,3.7vw,14px);line-height:1.25;white-space:nowrap}
-  body.app-shell .close-chart-heading h2:before{display:none}
-  body.app-shell .close-month-controls{align-self:flex-start;gap:8px}
-  body.app-shell .close-month-controls button{width:38px;height:38px;min-height:38px}
-  body.app-shell .chart-summary{gap:6px;padding:0 12px 12px}
-  body.app-shell .chart-summary span{white-space:nowrap}
-  body.app-shell .chart-grid,body.app-shell .paired-cards{min-width:0}
-  body.app-shell .panel,body.app-shell .chart-panel,body.app-shell .upload-step,body.app-shell .file-card{border-radius:15px}
-  body.app-shell .panel-body,body.app-shell .chart-panel .panel-body{padding:12px}
-  body.app-shell .upload-card-grid{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .charts,.uploadgrid,.fields{grid-template-columns:minmax(0,1fr)}
-  .matrix-tools,.toolbar{align-items:stretch}
-  body.app-shell .matrix-tools{width:100%;min-width:0;max-width:100%}
-  body.app-shell .matrix-filter-group{display:flex;width:100%;min-width:0;flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px}
-  body.app-shell .matrix-filter-group>.lucide-input-wrap,
-  body.app-shell .matrix-filter-group>.lucide-select-wrap{box-sizing:border-box;flex:0 1 auto;width:100%;min-width:0;max-width:100%}
-  .matrix-filter-group :is(input,select){flex:1 1 100%;width:100%;min-width:0;max-width:100%}
-  .spk-detail-modal>header,.spk-detail-modal>footer{gap:10px;padding:14px}
-  .spk-detail-modal>footer{align-items:flex-start}
-  .spk-detail-modal footer div{flex-wrap:wrap}
-  .upload-drop,.dropbox{min-width:0;overflow-wrap:anywhere}
-  .file-card{min-height:0}
-  .file-card-head{align-items:flex-start;gap:10px}
-  .file-card-head h3{overflow-wrap:anywhere}
-}
-@media (max-width:479px){
-  body.app-shell .app-header{gap:6px;padding-inline:8px}
-  body.app-shell .app-menu-toggle{flex-basis:36px;width:36px;height:38px}
-  body.app-shell .app-brand{gap:5px}
-  body.app-shell .app-brand-logo{flex-basis:32px;width:32px;height:32px}
-  body.app-shell .app-brand-title{font-size:clamp(10px,3vw,12px);line-height:1.15}
-  body.app-shell .app-brand-subtitle{font-size:8px;line-height:1.15}
-  body.app-shell .app-action{width:34px;min-width:34px;min-height:38px}
-  body.app-shell .main{padding-top:86px!important}
-  body.app-shell .kpi-grid{grid-template-columns:minmax(0,1fr)}
-  body.app-shell .kpi-grid>.kpi{min-height:62px}
-  body.app-shell .page-head h1,body.app-shell .page-heading h1{font-size:clamp(20px,7vw,24px)}
-  .login-main{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 14px}
-  .login-card{width:100%;max-width:100%;padding:22px 18px;border-radius:16px}
-  .brandbar{gap:8px;flex-wrap:wrap}
-  .brand-copy{min-width:0;flex:1 1 150px}
-  .brand-copy h1{overflow-wrap:anywhere}
-  .brandbar .app-actions{gap:5px}
-  .welcome{gap:10px;margin-bottom:22px}
-  .welcome h3{font-size:18px}
-  .spk-detail-controls select{flex:1 1 100%}
-}
-@media (max-width:360px){
-  body.app-shell .app-header{gap:5px;padding-inline:6px}
-  body.app-shell .app-menu-toggle{flex-basis:34px;width:34px;height:36px}
-  body.app-shell .app-brand-logo{flex-basis:28px;width:28px;height:30px}
-  body.app-shell .app-actions{gap:3px}
-  body.app-shell .app-action{width:32px;min-width:32px}
-  body.app-shell .kpi-grid{grid-template-columns:minmax(0,1fr)}
-  .login-card{padding-inline:15px}
-  .brand-symbol{flex-basis:54px;width:54px;margin-right:4px}
-  .brand-copy h1{font-size:13px}
-}
-@media (orientation:landscape) and (max-height:500px){
-  .overlay .dialog,.spk-detail-modal{max-height:94vh}
-  body.app-shell .chart-box,body.app-shell .chart-box.close{height:300px}
-}
-@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
-  body.app-shell,body.app-shell.sidebar-expanded{--shell-rail:0px}
-  body.app-shell .sidebar{position:fixed!important;inset:0 auto 0 -300px;z-index:1040;width:min(82vw,288px)!important;min-height:100dvh!important;height:100vh;padding:12px 14px!important;align-items:stretch;transform:none;visibility:hidden;transition:left .22s ease,visibility .22s ease;overflow-y:auto}
-  body.app-shell.sidebar-expanded::before{position:fixed;inset:0;z-index:1039;background:rgba(12,31,23,.42);content:""}
-  body.app-shell.sidebar-expanded .sidebar{left:0;width:min(82vw,288px)!important;visibility:visible}
-  body.app-shell .sidebar>.sidebar-toggle{display:grid;align-self:flex-end;margin-bottom:4px}
-  body.app-shell .side-nav-link,body.app-shell .sidebar-logout-button{justify-content:flex-start;padding-left:14px}
-  body.app-shell .side-nav-label,body.app-shell .sidebar-logout-label{display:inline}
-  body.app-shell .app-header{inset:0 0 auto 0;min-height:64px;padding:6px 12px;gap:9px}
-  body.app-shell .app-menu-toggle{display:grid;flex:0 0 40px;place-items:center;width:40px;height:40px}
-  body.app-shell .main{width:100%!important;margin-left:0;padding:78px 12px 20px!important}
-  body.app-shell .chart-box,body.app-shell .chart-box.close{height:300px;padding:4px 10px 30px}
-  body.app-shell .close-chart-heading{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 14px 7px}
-  body.app-shell .close-chart-heading h2{margin:0;padding:0!important;border:0;font-size:13px;line-height:1.2;white-space:nowrap}
-  body.app-shell .close-chart-heading h2:before{display:none}
-  body.app-shell .chart-summary{flex-wrap:wrap;gap:6px;padding:0 12px 10px}
-}
-
 /* Fit the paired cards to their contents while preserving the chart canvas size. */
 body.app-shell .paired-cards>.panel{height:auto}
 body.app-shell .paired-cards>.panel .panel-head{padding-top:8px;padding-bottom:8px}
@@ -398,23 +250,20 @@ body.app-shell .paired-cards>.panel .panel-body{min-height:0;flex:1 1 auto;overf
 body.app-shell .detail-panel .open-detail-table-wrap{max-height:300px}
 body.app-shell .detail-panel>.panel-body{padding-bottom:10px}
 body.app-shell .workflow-card>.panel-body{position:static;padding-bottom:0}
-body.app-shell .workflow-card .workflow-chart{position:relative!important;left:auto;right:auto;bottom:auto;transform:none;margin:0 0 -10px}
+body.app-shell .workflow-card .workflow-chart{position:relative!important;left:auto;right:auto;bottom:auto;transform:none;margin:0}
 @media (max-width:767px){
   body.app-shell .detail-panel .open-detail-table-wrap{max-height:316px}
-  body.app-shell .workflow-card .workflow-chart{margin-bottom:-24px}
+
 }
 @media (max-width:900px) and (orientation:landscape) and (max-height:500px){
   body.app-shell .detail-panel .open-detail-table-wrap{max-height:270px}
-  body.app-shell .workflow-card .workflow-chart{margin-bottom:-20px}
+
 }
 
-/* Lift and compact only the SPK Kosong chart while keeping the paired cards aligned. */
+/* Keep the paired chart cards aligned without negative offsets. */
 body.app-shell .paired-cards{align-items:stretch}
 body.app-shell .paired-cards>.panel{align-self:stretch;height:auto}
-body.app-shell .workflow-card>.panel-body{padding-top:10px!important}
-body.app-shell .workflow-card .workflow-chart{align-self:stretch;margin-top:-10px!important;padding-top:0!important;height:308px!important;min-height:248px!important}
-@media(max-width:767px){body.app-shell .workflow-card .workflow-chart{height:338px!important}}
-@media(orientation:landscape) and (max-height:500px){body.app-shell .workflow-card .workflow-chart{height:288px!important}}
+body.app-shell .workflow-card>.panel-body{padding-top:0!important}
 
 /* Keep the three SPK Close percentage badges consistently spaced. */
 body.app-shell .chart-summary{display:flex;align-items:center;gap:12px}
@@ -439,9 +288,5 @@ body.app-shell .chart-summary>span{display:inline-flex;align-items:center;gap:8p
 #spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-title,
 #spkChartTooltip.spk-chart-tooltip-close .spk-chart-tooltip-period{opacity:1!important}
 
-/* Five equal KPI cards on wide dashboards, with compact Grid layouts on smaller screens. */
-@media(min-width:1280px){body.app-shell .kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}body.app-shell .kpi-grid>.kpi{height:68px;min-height:68px;padding:8px}body.app-shell .kpi-grid>.kpi .kpi-label{gap:7px}body.app-shell .kpi-grid>.kpi .lucide-kpi-icon{flex-basis:36px;width:36px;height:36px}}
-@media(max-width:1279px){body.app-shell .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:479px){body.app-shell .kpi-grid{grid-template-columns:minmax(0,1fr)}}
 body.app-shell .kpi-grid>.kpi.lead-time{--kpi-accent:#308562}
 body.app-shell .kpi-grid>.kpi.lead-time .kpi-value{color:#173e2e}

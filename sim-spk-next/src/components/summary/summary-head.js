@@ -11,12 +11,13 @@ let out='';
     }
     out += "\n </nav>\n</aside>\n<main class=\"main\">\n<header class=\"app-header\"><a class=\"app-brand\" href=\"/?page=summary\" aria-label=\"Monitoring Surat Perintah Kerja - Dashboard\"><img class=\"app-brand-logo\" src=\"assets/logo-ggf.png\" alt=\"Logo Great Giant Foods\"><span class=\"app-brand-copy\"><span class=\"app-brand-title\">Monitoring Surat Perintah Kerja</span><span class=\"app-brand-subtitle\">Sistem Informasi Manajemen</span></span></a><nav class=\"app-actions\" aria-label=\"Akses cepat\">";
     if (isAdmin) {
-        out += "<a class=\"app-action\" href=\"/?page=summary\" title=\"Portal\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 10.5 12 4l8 6.5V20h-6v-6h-4v6H4z\"/></svg><span>Portal</span></a><form class=\"app-logout-form\" method=\"POST\" action=\"/?page=logout\">";
+        out += "<a class=\"app-action\" href=\"/?page=portal\" title=\"Portal\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 10.5 12 4l8 6.5V20h-6v-6h-4v6H4z\"/></svg><span>Portal</span></a><form class=\"app-logout-form\" method=\"POST\" action=\"/?page=logout\">";
         out += String("");
         out += logoutButton() + "</form>";
     } else {
+        out += "<a class=\"app-action\" href=\"/?page=portal\" title=\"Portal\"><span>Portal</span></a>";
         out += "<a class=\"app-action primary\" href=\"/?page=login\" title=\"Login Admin\">" + '<svg class="auth-action-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"></svg>' + "<span>Login Admin</span></a>";
     }
-    out += "</nav></header>\n <header class=\"page-head\"><div><div class=\"eyebrow\">Estate PG1 \u00b7 Dashboard operasional</div><h1>Monitoring SPK</h1></div></header>\n <section class=\"kpi-grid\" aria-label=\"Ringkasan SPK\"><article class=\"kpi\"><div class=\"kpi-label\">Total SPK</div><div class=\"kpi-value\">";
+    out += "</nav></header>\n <section class=\"kpi-grid\" aria-label=\"Ringkasan SPK\"><article class=\"kpi\"><div class=\"kpi-label\">Total SPK</div><div class=\"kpi-value\">";
 return out;
 }

@@ -1,0 +1,659 @@
+/*
+ * Summary dashboard: proportional screenshot-locked layout for laptop/PC/tablet.
+ * The 1649 CSS-pixel reference canvas matches the supplied desktop screenshot.
+ * Applied only when the document root has the .sim-spk-reference-locked class
+ * (viewport >= 768 CSS px); phones retain the responsive layout.
+ *
+ * Zoom is intentional: cards NEVER reflow on laptop/tablet, the 31-day grid
+ * remains complete, and the entire dashboard scales as one composition.
+ * Zoomed content is naturally smaller on narrow tablets. Browser zoom and
+ * display scaling are handled by recomputing --spk-reference-scale in JS.
+ */
+html.sim-spk-reference-locked:has(body.app-shell.summary-dashboard,body.login-page) {
+  box-sizing:border-box!important;
+  width:1649px!important;
+  min-width:1649px!important;
+  max-width:none!important;
+  overflow-x:clip!important;
+  zoom:var(--spk-reference-scale,1);
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard {
+  box-sizing:border-box!important;
+  width:1649px!important;
+  min-width:1649px!important;
+  max-width:none!important;
+  overflow-x:clip!important;
+  --shell-rail:80px!important;
+  --font-navbar-title:22px;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard.sidebar-expanded {
+  --shell-rail:226px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .layout {
+  box-sizing:border-box!important;
+  width:1649px!important;
+  min-width:1649px!important;
+  max-width:none!important;
+  min-height:var(--spk-reference-screen-height,900px)!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .sidebar {
+  width:var(--shell-rail)!important;
+  height:var(--spk-reference-screen-height,900px)!important;
+  min-height:var(--spk-reference-screen-height,900px)!important;
+  max-height:none!important;
+  padding:16px 10px!important;
+  gap:20px!important;
+  align-items:center!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .sidebar-toggle {
+  width:42px!important;min-width:42px!important;
+  height:42px!important;min-height:42px!important;
+  flex:0 0 42px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .sidebar-toggle>.lucide-icon-slot,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .sidebar-toggle>.lucide-icon-slot svg {
+  width:21px!important;height:21px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .side-nav-link {
+  height:44px!important;min-height:44px!important;
+  border-radius:10px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-menu-toggle {
+  display:none!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-header {
+  box-sizing:border-box!important;
+  left:var(--shell-rail)!important;
+  right:0!important;
+  display:flex!important;
+  min-height:98px!important;
+  height:98px!important;
+  gap:22px!important;
+  padding:14px 46px!important;
+  align-items:center!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand {
+  gap:15px!important;
+  min-width:0!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-logo {
+  flex:0 0 65px!important;
+  width:65px!important;
+  height:50px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-title {
+  max-width:none!important;
+  font-size:22px!important;
+  line-height:1.2!important;
+  letter-spacing:-.4px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-subtitle {
+  margin-top:5px!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-actions {
+  flex:0 0 auto!important;
+  gap:9px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] {
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  width:156px!important;min-width:156px!important;
+  height:44px!important;min-height:44px!important;
+  padding:0 12px!important;
+  gap:9px!important;
+  border-radius:10px!important;
+  font-size:14px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] .auth-action-icon,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] .auth-action-icon svg {
+  flex:0 0 24px!important;
+  width:24px!important;height:24px!important;
+  min-width:24px!important;min-height:24px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] span {
+  position:static!important;
+  width:auto!important;height:auto!important;
+  clip:auto!important;clip-path:none!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .main {
+  box-sizing:border-box!important;
+  width:calc(1649px - var(--shell-rail))!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin-left:var(--shell-rail)!important;
+  padding:116px 53px 40px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .page-head {
+  margin-bottom:23px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .eyebrow {
+  margin-bottom:4px!important;
+  font-size:10px!important;
+  letter-spacing:1px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .page-head h1 {
+  margin:0!important;
+  font-size:26px!important;
+  line-height:1.2!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .page-head h1 .lucide-heading-icon,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .page-head h1 .lucide-heading-icon svg {
+  width:24px!important;
+  height:24px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .kpi-grid {
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  grid-auto-columns:auto!important;
+  grid-auto-rows:auto!important;
+  overflow:visible!important;
+  scroll-snap-type:none!important;
+  gap:8px!important;
+  margin:0 0 19px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .kpi-grid>.kpi {
+  display:flex!important;
+  box-sizing:border-box!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:nowrap!important;
+  width:auto!important;
+  height:71px!important;
+  min-height:71px!important;
+  max-height:71px!important;
+  padding:8px 10px!important;
+  gap:9px!important;
+  border:1px solid #dce3e0!important;
+  border-radius:12px!important;
+  background:#fff!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .kpi-grid>.kpi .kpi-label {
+  display:flex!important;
+  align-items:center!important;
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .kpi-grid>.kpi .lucide-kpi-icon {
+  flex:0 0 36px!important;
+  width:36px!important;
+  height:36px!important;
+  border-radius:9px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .kpi-grid>.kpi .lucide-kpi-icon svg {
+  width:21px!important;
+  height:21px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .kpi-grid>.kpi .kpi-value {
+  flex:0 0 auto!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:26px!important;
+  line-height:1!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .kpi-grid>.kpi .kpi-value span {
+  font-size:13px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard section.panel[aria-labelledby="matrixTitle"] {
+  overflow:hidden!important;
+  border:1px solid #dce3e0!important;
+  border-radius:16px!important;
+  background:#fff!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-banner {
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  box-sizing:border-box!important;
+  height:52px!important;
+  min-height:52px!important;
+  max-height:52px!important;
+  padding:9px 20px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-banner #matrixTitle {
+  flex:0 1 auto!important;
+  font-size:22px!important;
+  line-height:1.2!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-banner .matrix-update {
+  position:absolute!important;
+  right:14px!important;
+  margin:0!important;
+  font-size:12px!important;
+  white-space:nowrap!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-banner .matrix-update time {
+  padding:6px 12px!important;
+  font-size:12px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-tools {
+  display:flex!important;
+  flex-direction:row!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:57px!important;
+  min-height:57px!important;
+  padding:9px 14px!important;
+  gap:9px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-filter-group {
+  display:flex!important;
+  flex-direction:row!important;
+  flex:0 1 auto!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  width:auto!important;
+  min-width:0!important;
+  gap:9px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-filter-group :is(.lucide-input-wrap,.lucide-select-wrap) {
+  position:relative!important;
+  box-sizing:border-box!important;
+  flex:0 0 auto!important;
+  max-width:none!important;
+  height:37px!important;
+  min-height:37px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-wrap {
+  width:246px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-filter-group .matrix-section-select {
+  width:187px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-filter-group .matrix-sort-select {
+  width:212px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-filter-group :is(input,select) {
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:37px!important;
+  min-height:37px!important;
+  padding-left:36px!important;
+  font-size:13px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .matrix-count {
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  font-size:13px!important;
+  white-space:nowrap!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard #activityMatrix {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  --matrix-cell-height:26.5px;
+  --matrix-cell-content-height:calc(var(--matrix-cell-height) - 2px);
+  height:auto!important;
+  min-height:0!important;
+  max-height:var(--matrix-visible-height, 353px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard #activityMatrix .excel-table tbody :is(tr, td) {
+  box-sizing:border-box;
+  height:var(--matrix-cell-height)!important;
+  min-height:0!important;
+  padding-block:0!important;
+  white-space:nowrap;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td :is(.day-cell-btn, .pic-detail-trigger) {
+  height:var(--matrix-cell-content-height)!important;
+  min-height:0!important;
+  max-height:var(--matrix-cell-content-height)!important;
+  padding-block:0!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard #activityMatrix .excel-table {
+  table-layout:fixed!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .paired-cards {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+  --detail-heading-height:65px;
+  --detail-row-height:31px;
+  --detail-table-height:calc(2px + 30px + 9 * var(--detail-row-height));
+  --font-card-title:20px;
+  --font-table-compact:12px;
+  --font-caption:12px;
+  --font-badge:12px;
+}
+html.sim-spk-reference-locked .paired-cards > .panel .panel-head {
+  box-sizing:border-box;
+  min-height:var(--detail-heading-height);
+  flex-direction:row;
+  align-items:center;
+  padding:8px 15px;
+}
+html.sim-spk-reference-locked .paired-cards #openSpkDetail > .panel-body {
+  padding:16px 15px 10px;
+}
+html.sim-spk-reference-locked .paired-cards #openDetailWrap {
+  box-sizing:border-box;
+  height:var(--detail-table-height);
+  min-height:0;
+  max-height:var(--detail-table-height);
+  overflow:auto;
+  scrollbar-gutter:stable;
+}
+html.sim-spk-reference-locked .paired-cards #openDetailWrap .open-detail-table {
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+  margin:0;
+  overflow:visible;
+}
+html.sim-spk-reference-locked .paired-cards #openDetailWrap :is(th,td) {
+  height:var(--detail-row-height);
+  padding-block:0;
+  text-align:center;
+  vertical-align:middle;
+}
+html.sim-spk-reference-locked .paired-cards #openDetailWrap th {
+  height:30px;
+}
+html.sim-spk-reference-locked body.app-shell .paired-cards .workflow-card > .panel-body {
+  padding:0 15px;
+}
+html.sim-spk-reference-locked body.app-shell .paired-cards .workflow-chart {
+  height:310px!important;
+  padding:6px 23px 12px 20px;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .chart-grid {
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:20px;
+}
+/* These panels already scale with the page. Keep the plot height independent
+ * of the viewport so a short laptop window still shows all percentage ticks. */
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .chart-grid .chart-box {
+  height:330px!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .chart-summary {
+  gap:12px;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .close-month-controls {
+  --font-chart:12px;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard :is(.paired-cards,.chart-grid) > * {
+  min-width:0!important;
+}
+/* Restore the reference's visible green Login button and soft card lines even
+ * when the previous theme contains alternate tablet-only action styles. */
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] {
+  background:#187a42!important;
+  border-color:#187a42!important;
+  color:#fff!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"]:hover {
+  background:#0c7040!important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .paired-cards>.panel {
+  border:1px solid #e0e9e5!important;
+  border-radius:16px!important;
+}
+
+/* Login reference: same proportional canvas as Summary. */
+html.sim-spk-reference-locked body.login-page {width:1649px!important;max-width:none!important;min-height:var(--spk-reference-screen-height,754px)!important;}
+html.sim-spk-reference-locked body.login-page .brandbar {height:107px!important;min-height:107px!important;padding:12px 42px!important;gap:18px!important;flex-wrap:nowrap!important;}
+html.sim-spk-reference-locked body.login-page .brand-symbol {width:84px!important;flex-basis:84px!important;max-height:50px!important;margin-right:18px!important;}
+html.sim-spk-reference-locked body.login-page .brand-copy h1 {font-size:23px!important;line-height:1.2!important;}
+html.sim-spk-reference-locked body.login-page .brand-copy p {font-size:14px!important;}
+html.sim-spk-reference-locked body.login-page .brandbar .app-action {width:106px!important;height:45px!important;min-height:45px!important;display:flex!important;justify-content:center!important;}
+html.sim-spk-reference-locked body.login-page .login-main {min-height:calc(var(--spk-reference-screen-height,754px) - 107px)!important;grid-template-columns:minmax(0,1fr) 556px!important;gap:80px!important;padding:48px 148px!important;align-items:center!important;}
+html.sim-spk-reference-locked body.login-page .hero-logo {width:280px!important;max-height:150px!important;margin-bottom:34px!important;}
+html.sim-spk-reference-locked body.login-page .hero h2 {font-size:27px!important;line-height:1.3!important;letter-spacing:-1px!important;margin-bottom:18px!important;}
+html.sim-spk-reference-locked body.login-page .hero-desc {font-size:14px!important;max-width:560px!important;}
+html.sim-spk-reference-locked body.login-page .hero-foot {font-size:14px!important;margin-top:30px!important;}
+html.sim-spk-reference-locked body.login-page .login-card {width:556px!important;max-width:none!important;min-height:506px!important;margin:0!important;padding:40px 43px!important;border-radius:24px!important;justify-self:end!important;}
+html.sim-spk-reference-locked body.login-page .welcome {gap:17px!important;margin-bottom:32px!important;}
+html.sim-spk-reference-locked body.login-page .welcome h3 {font-size:20px!important;}
+html.sim-spk-reference-locked body.login-page .welcome p {font-size:14px!important;}
+html.sim-spk-reference-locked body.login-page .login-card .form-control {height:56px!important;border-radius:13px!important;margin-top:8px!important;}
+html.sim-spk-reference-locked body.login-page .login-card .form-check {margin:26px 0 36px!important;}
+html.sim-spk-reference-locked body.login-page .login-card .btn {height:46px!important;border-radius:11px!important;font-size:14px!important;}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard #activityMatrix {max-height:var(--matrix-visible-height, 353px)!important;}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .chart-grid .chart-box {height:330px!important;}
+
+/* Keep the final visible data row fully above the sticky totals. */
+html.sim-spk-reference-locked body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td {
+  min-height:var(--matrix-cell-height)!important;
+  max-height:var(--matrix-cell-height)!important;
+  vertical-align:middle!important;
+  line-height:1.15!important;
+}
+
+/* Opaque sticky totals prevent the next scrolling row from bleeding through. */
+html.sim-spk-reference-locked body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td {
+  background: #deebdc !important;
+  background-clip: border-box !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 12 !important;
+  box-shadow: 0 -1px 0 #deebdc;
+}
+
+html.sim-spk-reference-locked:has(body.app-shell.reference-admin) {
+  box-sizing:border-box!important;
+  width:1649px!important;
+  min-width:1649px!important;
+  max-width:none!important;
+  overflow-x:clip!important;
+  zoom:var(--spk-reference-scale,1);
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin {
+  box-sizing:border-box!important;
+  width:1649px!important;
+  min-width:1649px!important;
+  max-width:none!important;
+  overflow-x:clip!important;
+  --shell-rail:80px!important;
+  --font-navbar-title:22px;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin.sidebar-expanded {
+  --shell-rail:226px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .layout {
+  box-sizing:border-box!important;
+  width:1649px!important;
+  min-width:1649px!important;
+  max-width:none!important;
+  min-height:var(--spk-reference-screen-height,900px)!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .sidebar {
+  width:var(--shell-rail)!important;
+  height:var(--spk-reference-screen-height,900px)!important;
+  min-height:var(--spk-reference-screen-height,900px)!important;
+  max-height:none!important;
+  padding:16px 10px!important;
+  gap:20px!important;
+  align-items:center!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .sidebar-toggle {
+  width:42px!important;min-width:42px!important;
+  height:42px!important;min-height:42px!important;
+  flex:0 0 42px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .sidebar-toggle>.lucide-icon-slot,
+html.sim-spk-reference-locked body.app-shell.reference-admin .sidebar-toggle>.lucide-icon-slot svg {
+  width:21px!important;height:21px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .side-nav-link {
+  height:44px!important;min-height:44px!important;
+  border-radius:10px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-menu-toggle {
+  display:none!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-header {
+  box-sizing:border-box!important;
+  left:var(--shell-rail)!important;
+  right:0!important;
+  display:flex!important;
+  min-height:98px!important;
+  height:98px!important;
+  gap:22px!important;
+  padding:14px 46px!important;
+  align-items:center!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand {
+  gap:15px!important;
+  min-width:0!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-logo {
+  flex:0 0 65px!important;
+  width:65px!important;
+  height:50px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-title {
+  max-width:none!important;
+  font-size:22px!important;
+  line-height:1.2!important;
+  letter-spacing:-.4px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-subtitle {
+  margin-top:5px!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-actions {
+  flex:0 0 auto!important;
+  gap:9px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-action {
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  width:auto!important;min-width:104px!important;
+  height:44px!important;min-height:44px!important;
+  padding:0 12px!important;
+  gap:9px!important;
+  border-radius:10px!important;
+  font-size:14px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-action .auth-action-icon,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-action .auth-action-icon svg {
+  flex:0 0 24px!important;
+  width:24px!important;height:24px!important;
+  min-width:24px!important;min-height:24px!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-action span {
+  position:static!important;
+  width:auto!important;height:auto!important;
+  clip:auto!important;clip-path:none!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .main {
+  box-sizing:border-box!important;
+  width:calc(1649px - var(--shell-rail))!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin-left:var(--shell-rail)!important;
+  padding:122px 72px 40px 53px!important;
+}
+
+
+/* Reference admin pages only. All data handlers remain unchanged. */
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-header{padding-right:67px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-action span:not(.lucide-icon-slot):not(.auth-action-icon){position:static!important;clip:auto!important;clip-path:none!important;width:auto!important;height:auto!important;overflow:visible!important;}
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading{margin:0 0 21px!important;display:block!important;}
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading h1{font-size:26px!important;line-height:32px!important;color:#000!important;font-weight:750!important;}
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading p{font-size:14px!important;line-height:20px!important;margin:5px 0 0!important;color:#000!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .upload-card-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:50px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .upload-step{box-sizing:border-box!important;min-height:418px!important;padding:23px 20px!important;border-radius:18px!important;background:#fff!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .step-head{min-height:40px!important;gap:12px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .step-title h2{font-size:17px!important;line-height:22px!important;color:#000!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .step-title>span{font-size:12px!important;color:#000!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .step-description{font-size:12px!important;margin:10px 0 8px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .file-picker{flex:0 0 155px!important;height:155px!important;min-height:155px!important;background:#f3f7ee!important;border:2px dashed #bdcdb7!important;border-radius:12px!important;gap:12px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .file-picker .cloud-icon{width:40px!important;height:40px!important;color:#197b40!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .file-picker strong{font-size:12px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .file-status{min-height:32px!important;font-size:11px!important;margin-top:8px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .sample-link{height:42px!important;min-height:42px!important;font-size:14px!important;border-radius:8px!important;background:#f2faf7!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .step-actions{border:0!important;gap:36px!important;padding-top:12px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .step-actions button{font-size:14px!important;min-height:32px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .process-footer{margin-top:21px!important;padding-top:13px!important;min-height:60px!important;display:flex!important;flex-direction:row!important;align-items:center!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .process-button{height:46px!important;min-height:46px!important;background:#197b40!important;font-size:14px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .upload-form{margin-bottom:25px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .panel{border-radius:18px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .panel .card-body{padding:25px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .panel h5{font-size:21px!important;line-height:28px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .history-table{width:100%!important;table-layout:fixed!important;margin:0!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .history-table th{height:45px!important;background:#e8f3e6!important;font-size:13px!important;padding:12px 16px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .history-table td{height:63px!important;font-size:13px!important;padding:10px 16px!important;vertical-align:middle!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .history-actions{display:flex!important;gap:12px!important;flex-wrap:nowrap!important;align-items:center!important;}
+html.sim-spk-reference-locked body.app-shell.reference-import .history-action{min-height:37px!important;font-size:13px!important;white-space:nowrap!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .name-panel{border-radius:18px!important;background:#fff!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .name-panel-head{padding:18px 20px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .name-panel-head h2{font-size:21px!important;line-height:27px!important;color:#000!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .name-panel-head p{font-size:14px!important;line-height:20px!important;margin-top:5px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .name-panel-body{padding:18px 20px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .add-pic-form{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.3fr) 118px!important;gap:12px!important;align-items:end!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .add-pic-form .form-label{font-size:13px!important;margin-bottom:8px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .add-pic-form .form-control{height:46px!important;min-height:46px!important;font-size:12px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .add-pic-form>.btn-save{height:46px!important;min-height:46px!important;background:#197b40!important;font-size:14px!important;width:118px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics section.name-panel[aria-labelledby="adminNamesTitle"] .name-panel-body{padding:14px 18px 16px!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics section.name-panel[aria-labelledby="adminNamesTitle"] .table{width:100%!important;min-width:0!important;table-layout:fixed!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .table thead th{height:42px!important;background:#e8f3e6!important;font-size:13px!important;color:#000!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .table tbody td{height:55px!important;padding-block:8px!important;font-size:13px!important;color:#000!important;vertical-align:middle!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .table .readonly-value{font-size:13px!important;color:#000!important;}
+html.sim-spk-reference-locked body.app-shell.reference-pics .row-actions .btn{min-height:37px!important;font-size:14px!important;padding:6px 13px!important;white-space:nowrap!important;}
+
+/* Shared typography on the reference canvas. Dense matrix dimensions are untouched. */
+html.sim-spk-reference-locked body:is(.app-shell,.login-page){
+ --font-navbar-title:22px!important;--font-page-title:26px!important;--font-card-title:20px!important;--font-card-subtitle:17px!important;
+ --font-body:14px!important;--font-label:13px!important;--font-button:14px!important;--font-table:13px!important;--font-table-compact:12px!important;--font-caption:12px!important;--font-badge:12px!important;--font-chart:12px!important;
+}
+html.sim-spk-reference-locked body.login-page .brand-copy h1{font-size:22px!important}
+html.sim-spk-reference-locked body.login-page .hero h2{font-size:26px!important}
+html.sim-spk-reference-locked body.app-shell.reference-admin :is(.name-panel-head h2,.panel h5){font-size:20px!important;font-weight:700!important}
+html.sim-spk-reference-locked body.app-shell.reference-import :is(.file-status,.step-description,.step-title>span){font-size:12px!important;line-height:1.4!important}
+html.sim-spk-reference-locked body.app-shell.reference-import .history-action{font-size:14px!important}
+html.sim-spk-reference-locked body.app-shell.reference-pics .add-pic-form .form-control{font-size:13px!important}
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading h1{font-weight:700!important}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard :is(.chart-panel h2,.close-chart-heading h2){font-size:17px!important;font-weight:600!important}
+
+/* Shared expanded navigation: consistent left alignment on every page. */
+html body.app-shell.sidebar-expanded .sidebar :is(.side-nav-link,.sidebar-logout-button) {
+  display:flex!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  text-align:left!important;
+  gap:12px!important;
+  padding-inline:16px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+html body.app-shell.sidebar-expanded .sidebar :is(.side-nav-link,.sidebar-logout-button) > .lucide-icon-slot {
+  flex:0 0 21px!important;
+  width:21px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+}
+html body.app-shell.sidebar-expanded .sidebar :is(.side-nav-label,.sidebar-logout-label) {
+  margin:0!important;
+  text-align:left!important;
+}

@@ -219,62 +219,10 @@ body.app-shell .activity-matrix .excel-table tfoot tr,body.app-shell .activity-m
 body.app-shell .activity-matrix .excel-table td.daily{width:34px!important;min-width:34px!important;max-width:34px!important;padding:1px!important;text-align:center!important;vertical-align:middle!important}
 body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn{width:24px!important;min-width:24px!important;max-width:24px!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;text-align:center!important}
 body.app-shell .panel-body:has(>.activity-matrix){padding-bottom:0}
-body.app-shell .matrix-wrap.activity-matrix{height:340px!important;max-height:340px!important;overflow:auto!important;overscroll-behavior:contain}
-@media(max-width:1050px){body.app-shell .matrix-wrap.activity-matrix{height:320px!important;max-height:320px!important}}
-@media(max-width:767px){body.app-shell .matrix-wrap.activity-matrix{height:280px!important;max-height:280px!important}}
-@media(max-width:767px){body.app-shell .matrix-wrap.activity-matrix{scrollbar-width:thin}body.app-shell .matrix-wrap.activity-matrix::-webkit-scrollbar:horizontal{display:none}}
+body.app-shell .matrix-wrap.activity-matrix{overflow:auto!important;overscroll-behavior:contain}
 
-/* Keep the four identity columns aligned when the table is scrolled horizontally. */
-body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:38px!important;min-width:38px!important;max-width:38px!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:120px!important;min-width:120px!important;max-width:120px!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:100px!important;min-width:100px!important;max-width:100px!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:76px!important;min-width:76px!important;max-width:76px!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:78px!important;min-width:78px!important;max-width:78px!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){position:sticky!important;left:0!important;width:38px!important;min-width:38px!important;max-width:38px!important;text-align:center!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table th.number-col{z-index:8!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table td.row-number{z-index:4!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:38px!important;width:120px!important;min-width:120px!important;max-width:120px!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:158px!important;width:100px!important;min-width:100px!important;max-width:100px!important}
-body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:258px!important;width:76px!important;min-width:76px!important;max-width:76px!important}
 
-/* Compress the identity columns and share the remaining desktop/tablet width across all dates. */
-@media(min-width:768px) and (max-width:1279px){
-  body.app-shell .matrix-wrap.activity-matrix{overflow-x:hidden!important;overflow-y:auto!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:32px!important;min-width:32px!important;max-width:32px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:108px!important;min-width:108px!important;max-width:108px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:92px!important;min-width:92px!important;max-width:92px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:64px!important;min-width:64px!important;max-width:64px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col.day-column{width:calc((100% - 366px) / var(--day-count))!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:70px!important;min-width:70px!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){left:0!important;width:32px!important;min-width:32px!important;max-width:32px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:32px!important;width:108px!important;min-width:108px!important;max-width:108px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:140px!important;width:92px!important;min-width:92px!important;max-width:92px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:232px!important;width:64px!important;min-width:64px!important;max-width:64px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th.day-head-cell,
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily,
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{width:calc((100% - 366px) / var(--day-count))!important;min-width:0!important;max-width:none!important;padding:0!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{width:100%!important;min-width:0!important;max-width:none!important;padding:0!important;font-size:8px!important;letter-spacing:0!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{font-size:8px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:232px!important}
-}
 
-/* Fit all 31 dates inside the available desktop width without hiding columns. */
-@media(min-width:1280px){
-  body.app-shell .matrix-wrap.activity-matrix{overflow-x:hidden!important;overflow-y:auto!important}
-  body.app-shell .activity-matrix .excel-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
-  body.app-shell .activity-matrix .excel-table colgroup col:first-child{width:38px!important;min-width:38px!important;max-width:38px!important}
-  body.app-shell .activity-matrix .excel-table colgroup col:nth-child(2){width:120px!important;min-width:120px!important;max-width:120px!important}
-  body.app-shell .activity-matrix .excel-table colgroup col:nth-child(3){width:100px!important;min-width:100px!important;max-width:100px!important}
-  body.app-shell .activity-matrix .excel-table colgroup col:nth-child(4){width:76px!important;min-width:76px!important;max-width:76px!important}
-  body.app-shell .activity-matrix .excel-table colgroup col.day-column{width:calc((100% - 412px) / var(--day-count))!important;min-width:0!important;max-width:none!important}
-  body.app-shell .activity-matrix .excel-table colgroup col:last-child{width:78px!important;min-width:78px!important;max-width:none!important}
-  body.app-shell .activity-matrix .excel-table thead th.day-head-cell,
-  body.app-shell .activity-matrix .excel-table tbody td.daily,
-  body.app-shell .activity-matrix .excel-table tfoot td.daily{width:calc((100% - 412px) / var(--day-count))!important;min-width:0!important;max-width:none!important;padding:0!important}
-  body.app-shell .activity-matrix .excel-table tbody td.daily{width:calc((100% - 412px) / var(--day-count))!important;min-width:0!important;max-width:none!important;padding:0!important}
-  body.app-shell .activity-matrix .excel-table td.daily .day-cell-btn{width:calc(100% - 2px)!important;min-width:0!important;max-width:none!important;padding:0!important;font-size:9px!important;letter-spacing:0!important}
-}
 
 /* Join the sticky yellow total row directly to the last visible data row. */
 body.app-shell .matrix-wrap.activity-matrix .excel-table{border-spacing:0!important}
@@ -289,7 +237,7 @@ body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{position:stick
 body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{font-weight:800!important}
 body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.matrix-total-label{left:0!important;text-align:center!important;background:#DCEBDD!important;color:#000000!important}
 body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:258px!important;background:#DCEBDD!important;color:#000000!important}
-@media(min-width:768px) and (max-width:1279px){body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:232px!important}}
+
 body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.open:focus:not(:focus-visible),
 body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily .day-cell-btn:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.open:focus-visible{outline:2px solid #328865!important;outline-offset:-4px!important;box-shadow:none!important}
@@ -339,49 +287,6 @@ body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{font-size:12px
 body.app-shell .matrix-update time,body.app-shell .chart-summary,body.app-shell #closeMonthLabel{font-variant-numeric:tabular-nums}
 body.app-shell .chart-summary{font-size:11px!important;font-weight:500!important;line-height:1.3!important}
 body.app-shell .sidebar-tooltip{font-family:Inter,Arial,sans-serif}
-
-/* Compact matrix typography that keeps every date column visible on narrow screens. */
-@media(max-width:767px){
-  body.app-shell .matrix-wrap.activity-matrix{width:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:4%!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:16%!important;min-width:0!important;max-width:none!important;display:table-column!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:10%!important;min-width:0!important;max-width:none!important;display:table-column!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:5%!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col.day-column{width:calc(60% / var(--day-count))!important;min-width:0!important;max-width:none!important;display:table-column!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:5%!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th,td){font-size:8px!important;line-height:1.1!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th{font-size:8px!important;font-weight:600!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td{font-size:8px!important;font-weight:400!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{font-size:8px!important;font-weight:700!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){left:0!important;width:4%!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:4%!important;width:16%!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:20%!important;width:10%!important;min-width:0!important;max-width:none!important;display:table-cell!important;white-space:normal!important;overflow-wrap:anywhere!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:30%!important;width:5%!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.day-head-cell,td.daily){width:calc(60% / var(--day-count))!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th.day-head-cell,
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.daily,
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{width:calc(60% / var(--day-count))!important;min-width:0!important;max-width:none!important;padding:0!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){right:0!important;width:5%!important;min-width:0!important;max-width:none!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.part{left:20%!important;width:10%!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:30%!important;width:5%!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head{width:100%!important;max-width:100%!important;flex-direction:column!important;gap:0!important;font-size:clamp(5px,1.4vw,8px)!important;font-weight:600!important;line-height:1!important;font-variant-numeric:tabular-nums;white-space:normal!important;overflow:hidden!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head small{display:block!important;max-width:100%!important;font-size:clamp(4px,1.2vw,5px)!important;font-weight:500!important;line-height:1!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{width:100%!important;min-width:0!important;max-width:100%!important;font-size:clamp(5px,1.4vw,8px)!important;font-weight:500!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{font-size:clamp(5px,1.4vw,8px)!important;font-weight:700!important;font-variant-numeric:tabular-nums}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td:is(.open,.total){font-size:clamp(5px,1.4vw,8px)!important;font-weight:700!important;line-height:1.1!important;font-variant-numeric:tabular-nums}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th:is(.number-col,.open-col,.total-head){font-size:clamp(4.5px,1.4vw,8px)!important;font-weight:600!important;line-height:1.05!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;padding-inline:0!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name{padding-right:2px!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-overflow:clip!important;line-height:1.1!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name button.pic-detail-trigger{width:100%!important;max-width:100%!important;min-width:0!important;font-size:8px!important;font-weight:400!important;line-height:1.1!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important}
-}
-@media(max-width:360px){
-  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th:is(.number-col,.open-col,.total-head){font-size:clamp(4px,1.4vw,4.5px)!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head small{font-size:4px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head,
-  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn,
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily,
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td:is(.open,.total){font-size:clamp(5px,1.4vw,5.4px)!important}
-}
 
 /* Compact, align, and normalize the four Monitoring SPK card headings. */
 body.app-shell #openSpkDetail .panel-title,
@@ -507,92 +412,269 @@ body.app-shell .sidebar-tooltip .sidebar-tooltip-description{font-family:var(--f
   :root{--font-navbar-title:18px;--font-page-title:22px}
 }
 
-/* Keep every date column usable on compact screen widths. */
-@media(max-width:1199px){
-  body.app-shell .matrix-wrap.activity-matrix{overflow-x:auto!important;overflow-y:auto!important}
-  body.app-shell .matrix-wrap.activity-matrix::-webkit-scrollbar:horizontal{display:block!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table{width:max-content!important;min-width:0!important;max-width:none!important;table-layout:auto!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col.day-column,
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.day-head-cell,td.daily){width:34px!important;min-width:34px!important;max-width:34px!important}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  body.app-shell :is(a,button,[role=button],summary),body.login-page :is(a,button,[role=button]){scroll-behavior:auto}
 }
-@media(min-width:768px) and (max-width:1023px){
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:32px!important;min-width:32px!important;max-width:32px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:108px!important;min-width:108px!important;max-width:108px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:92px!important;min-width:92px!important;max-width:92px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:64px!important;min-width:64px!important;max-width:64px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:70px!important;min-width:70px!important;max-width:70px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){left:0!important;width:32px!important;min-width:32px!important;max-width:32px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:32px!important;width:108px!important;min-width:108px!important;max-width:108px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:140px!important;width:92px!important;min-width:92px!important;max-width:92px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:232px!important;width:64px!important;min-width:64px!important;max-width:64px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){right:0!important;width:70px!important;min-width:70px!important;max-width:70px!important}
+
+/* Responsive layout rules based on available CSS viewport and container width. */
+html,body{width:100%;max-width:100%;min-width:0;overflow-x:visible}
+body.app-shell,body.login-page{min-width:0;max-width:100%;overflow-x:visible}
+body.app-shell :is(.layout,.main,.app-header,.page-head,.page-heading,.panel,.panel-body,.chart-grid,.chart-panel,.chart-box,.paired-cards,.upload-card-grid,.upload-step,.file-card,.name-panel,.name-panel-body),
+body.login-page :is(.brandbar,.login-main,.hero,.login-card){box-sizing:border-box;min-width:0;max-width:100%}
+body.app-shell .main{container-type:inline-size;container-name:main-content;width:calc(100% - var(--shell-rail))!important;max-width:100%;min-width:0;margin-left:var(--shell-rail);padding-inline:clamp(18px,2.8vw,44px)!important}
+body.app-shell .app-header{right:0;min-width:0;max-width:none}
+body.app-shell .page-head,body.app-shell .page-heading{flex-wrap:wrap;min-width:0}
+body.app-shell :is(.page-head h1,.page-heading h1,.app-brand-title,.panel-title,.panel-caption){min-width:0;overflow-wrap:anywhere}
+body.app-shell :is(.panel-body,.chart-panel,.chart-box,.workflow-chart){min-width:0;max-width:100%}
+body.app-shell :is(.table-responsive,.matrix-wrap,.open-detail-table-wrap,.spk-detail-scroll){width:100%;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+body.app-shell :is(.table-responsive,.open-detail-table-wrap,.spk-detail-scroll) table{width:max-content;min-width:100%;max-width:none}
+body.app-shell :is(.chart-box,.workflow-chart){position:relative;width:100%;max-width:100%;min-width:0}
+body.app-shell :is(.chart-box,.workflow-chart) canvas{display:block;max-width:100%}
+body.app-shell .chart-scroll{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+body.app-shell .chart-summary,body.app-shell .detail-head,body.app-shell .matrix-banner,body.app-shell .matrix-tools,body.app-shell .toolbar{min-width:0;max-width:100%;flex-wrap:wrap}
+body.app-shell :is(button,.button,.btn,.app-action,.sidebar-toggle,.close-month-controls button){min-height:42px;touch-action:manipulation}
+body.app-shell .close-month-controls button{width:42px}
+body.app-shell .quick-menu-panel{width:min(225px,calc(100vw - 24px))}
+body.app-shell .paired-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);min-width:0;align-items:stretch}
+body.app-shell .paired-cards>.panel{box-sizing:border-box;min-width:0;max-width:100%;height:auto}
+body.app-shell .detail-panel .open-detail-table-wrap{width:100%;max-width:100%;max-height:min(300px,48svh);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.app-shell .detail-panel .open-detail-table{min-width:620px;max-width:none}
+body.app-shell .workflow-card .workflow-chart{box-sizing:border-box;width:100%;max-width:100%;height:clamp(240px,42svh,320px)!important;min-height:240px}
+body.app-shell .chart-grid{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+body.app-shell .chart-panel{overflow:hidden}
+body.app-shell .chart-box,body.app-shell .chart-box.close{height:clamp(280px,45svh,380px)!important;min-height:260px}
+@media(min-width:901px){
+  body.app-shell:where(.summary-dashboard){
+    --shell-rail:clamp(58px,5vw,90px);
+    --font-navbar-title:clamp(15px,1.45vw,22px);
+    --font-page-title:clamp(18px,1.7vw,26px);
+    --font-card-title:clamp(15px,1.3vw,20px);
+    --font-stat:clamp(17px,1.56vw,24px);
+    --font-body:clamp(10px,.92vw,14px);
+    --font-label:clamp(9px,.85vw,13px);
+    --font-table:clamp(10px,.85vw,13px);
+    --font-table-compact:clamp(9px,.78vw,12px);
+    --font-badge:clamp(9px,.78vw,12px);
+    --font-caption:clamp(9px,.78vw,12px);
+    --font-chart:clamp(9px,.78vw,12px);
+    --font-chart-compact:clamp(9px,.72vw,11px);
+    --font-matrix-compact:clamp(9px,.75vw,12px);
+    --font-tooltip:clamp(10px,.85vw,13px);
+  }
+  body.app-shell:where(.summary-dashboard).sidebar-expanded{--shell-rail:226px}
+  body.app-shell:where(.summary-dashboard) .sidebar{padding:clamp(10px,1vw,16px) clamp(6px,.65vw,10px)!important}
+  body.app-shell:where(.summary-dashboard) .sidebar-toggle{width:clamp(34px,2.85vw,44px)!important;min-width:clamp(34px,2.85vw,44px)!important;height:clamp(34px,2.85vw,44px)!important;min-height:clamp(34px,2.85vw,44px)!important;flex-basis:clamp(34px,2.85vw,44px)!important;border-radius:clamp(8px,.65vw,12px)!important}
+  body.app-shell:where(.summary-dashboard) .sidebar-toggle svg{width:clamp(15px,1.25vw,21px)!important;height:clamp(15px,1.25vw,21px)!important}
+  body.app-shell:where(.summary-dashboard) .side-nav{gap:clamp(5px,.55vw,8px)}
+  body.app-shell:where(.summary-dashboard) .side-nav-link,body.app-shell:where(.summary-dashboard) .sidebar-logout-button{min-height:clamp(34px,2.8vw,48px);padding-inline:clamp(6px,.75vw,12px)}
+  body.app-shell:where(.summary-dashboard) .side-nav-link svg,body.app-shell:where(.summary-dashboard) .sidebar-logout-button svg{width:clamp(15px,1.25vw,21px);height:clamp(15px,1.25vw,21px);flex-basis:clamp(15px,1.25vw,21px)}
+  body.app-shell:where(.summary-dashboard) .app-header{min-height:clamp(60px,5.95vw,114px);gap:1.45vw;padding:clamp(8px,.75vw,14px) clamp(14px,2.7vw,52px)}
+  body.app-shell:where(.summary-dashboard) .app-header>.app-menu-toggle{display:none!important}
+  body.app-shell:where(.summary-dashboard) .app-brand{gap:1vw}
+  body.app-shell:where(.summary-dashboard) .app-brand-logo{flex:0 0 clamp(36px,4vw,72px);width:clamp(36px,4vw,72px);height:clamp(30px,3.2vw,48px)}
+  body.app-shell:where(.summary-dashboard) .app-brand-title{font-size:var(--font-navbar-title)!important}
+  body.app-shell:where(.summary-dashboard) .app-brand-subtitle{margin-top:.3vw;font-size:clamp(10px,.9vw,14px)!important}
+  body.app-shell:where(.summary-dashboard) .app-action{height:clamp(34px,2.8vw,48px);min-height:clamp(34px,2.8vw,48px);padding-inline:clamp(8px,1vw,16px);font-size:clamp(11px,.9vw,14px)!important}
+  body.app-shell:where(.summary-dashboard) .app-action svg{width:clamp(16px,1.25vw,24px)!important;height:clamp(16px,1.25vw,24px)!important;flex-basis:clamp(16px,1.25vw,24px)!important}
+  body.app-shell:where(.summary-dashboard) .app-action svg.auth-action-icon{width:clamp(16px,1.25vw,24px)!important;height:clamp(16px,1.25vw,24px)!important;min-width:clamp(16px,1.25vw,24px);max-width:clamp(16px,1.25vw,24px);min-height:clamp(16px,1.25vw,24px);max-height:clamp(16px,1.25vw,24px);flex-basis:clamp(16px,1.25vw,24px)!important}
+  body.app-shell:where(.summary-dashboard) .main{padding-top:clamp(82px,7.6vw,146px)!important;padding-inline:clamp(18px,2.8vw,54px)!important}
+  body.app-shell:where(.summary-dashboard) .page-head,body.app-shell:where(.summary-dashboard) .page-heading{margin-bottom:1.3vw}
 }
+@media(min-width:768px){body.app-shell:where(.summary-dashboard) .app-menu-toggle{display:none!important}}
 @media(max-width:767px){
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:28px!important;min-width:28px!important;max-width:28px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:76px!important;min-width:76px!important;max-width:76px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:62px!important;min-width:62px!important;max-width:62px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:54px!important;min-width:54px!important;max-width:54px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:60px!important;min-width:60px!important;max-width:60px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){left:0!important;width:28px!important;min-width:28px!important;max-width:28px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:28px!important;width:76px!important;min-width:76px!important;max-width:76px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){left:104px!important;width:62px!important;min-width:62px!important;max-width:62px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){left:166px!important;width:54px!important;min-width:54px!important;max-width:54px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){right:0!important;width:60px!important;min-width:60px!important;max-width:60px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th,td){font-size:9px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table th.open-col,body.app-shell .matrix-wrap.activity-matrix .excel-table th.total-head{white-space:normal!important;overflow-wrap:anywhere!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td:is(.name,.part){white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;text-overflow:clip!important;line-height:1.1!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name{padding-right:2px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.part{padding-inline:2px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name button.pic-detail-trigger{font-size:9px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head{font-size:9px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head small{font-size:7px!important}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td{font-size:9px!important}
+  body.app-shell:where(.summary-dashboard) .app-menu-toggle{display:grid!important}
+  body.app-shell:where(.summary-dashboard).sidebar-expanded .app-menu-toggle{visibility:hidden}
+}
+body.app-shell:where(.summary-dashboard) .kpi-grid{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:clamp(6px,.55vw,12px)!important;width:100%;min-width:0;margin:0 0 16px!important;align-items:stretch;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#bdcfc8 transparent;-webkit-overflow-scrolling:touch}
+ body.app-shell:where(.summary-dashboard) .kpi-grid>.kpi{box-sizing:border-box;min-width:0;min-height:clamp(54px,4.25vw,82px);height:auto;padding:clamp(4px,.45vw,8px) clamp(6px,.8vw,14px);gap:clamp(5px,.6vw,10px);scroll-snap-align:start}
+body.app-shell:where(.summary-dashboard) .kpi-grid>.kpi .kpi-label{min-width:0;white-space:nowrap;overflow-wrap:normal;text-overflow:clip;font-size:clamp(9px,.78vw,12px)!important;gap:clamp(5px,.6vw,10px)}
+body.app-shell:where(.summary-dashboard) .kpi-grid>.kpi .lucide-kpi-icon{flex-basis:clamp(24px,2.25vw,36px);width:clamp(24px,2.25vw,36px);height:clamp(24px,2.25vw,36px)}
+body.app-shell:where(.summary-dashboard) .kpi-grid>.kpi .lucide-kpi-icon svg{width:clamp(14px,1.25vw,22px);height:clamp(14px,1.25vw,22px)}
+body.app-shell:where(.summary-dashboard) .kpi-grid>.kpi .kpi-value{min-width:0;max-width:100%;font-size:clamp(17px,1.56vw,24px)!important;white-space:nowrap}
+ @container main-content (min-width:840px){body.app-shell:where(.summary-dashboard) .kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row;grid-auto-columns:auto;overflow-x:visible;overflow-y:visible;scroll-snap-type:none}}
+body.app-shell .upload-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+body.app-shell .upload-card-grid>*{min-width:0}
+body.app-shell .add-pic-form{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+body.app-shell .add-pic-form>*{min-width:0;max-width:100%}
+body.app-shell .add-pic-form :is(input,select,button){max-width:100%}
+body.login-page .brandbar{display:flex;flex-wrap:wrap;gap:clamp(8px,1.5vw,18px)}
+body.login-page .brand-copy{flex:1 1 220px;min-width:0}
+body.login-page .brand-copy :is(h1,p){overflow-wrap:anywhere}
+body.login-page .brandbar .app-actions{flex:0 0 auto;max-width:100%;flex-wrap:wrap}
+body.login-page .login-main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+body.login-page .login-main>*{min-width:0;max-width:100%}
+body.login-page .login-card :is(input:not([type=checkbox]):not([type=radio]),select,textarea){width:100%;min-width:0;max-width:100%}
+body.login-page .login-card{justify-self:stretch}
+body.login-page .hero :is(h2,p){overflow-wrap:anywhere}
+
+/* The matrix panel becomes its own width container. Keep every date readable;
+   use an internal horizontal scroll region whenever 31 columns cannot fit. */
+body.app-shell:where(.summary-dashboard) section.panel[aria-labelledby="matrixTitle"]{container-type:inline-size;min-width:0}
+ body.app-shell:where(.summary-dashboard) .matrix-banner{display:flex;align-items:center;justify-content:center;gap:clamp(8px,.8vw,12px);flex-wrap:wrap;min-width:0;padding:clamp(8px,.7vw,14px) clamp(12px,1.2vw,22px)}
+body.app-shell:where(.summary-dashboard) .matrix-banner #matrixTitle{min-width:0;overflow-wrap:anywhere;text-align:center}
+body.app-shell:where(.summary-dashboard) .matrix-update{display:flex;align-items:center;gap:8px;white-space:nowrap}
+ body.app-shell:where(.summary-dashboard) .matrix-tools{display:flex;align-items:center;justify-content:flex-start;gap:clamp(7px,.65vw,10px);flex-wrap:wrap;min-width:0;padding:clamp(7px,.57vw,11px) clamp(10px,.9vw,16px)}
+ body.app-shell:where(.summary-dashboard) .matrix-filter-group{display:flex;align-items:center;gap:clamp(7px,.65vw,10px);flex:0 1 auto;min-width:0;flex-wrap:wrap}
+body.app-shell:where(.summary-dashboard) .matrix-filter-group>*{box-sizing:border-box;min-width:0;max-width:100%}
+  body.app-shell:where(.summary-dashboard) .matrix-filter-group :is(input,select){box-sizing:border-box;min-height:clamp(28px,2.2vw,42px);max-width:100%;padding-inline:clamp(7px,.75vw,12px);font-size:clamp(10px,.78vw,13px)!important}
+ body.app-shell:where(.summary-dashboard) .matrix-filter-group>input,body.app-shell:where(.summary-dashboard) .matrix-filter-group>.lucide-input-wrap{flex:0 1 clamp(150px,15vw,230px)}
+ body.app-shell:where(.summary-dashboard) .matrix-filter-group>select,body.app-shell:where(.summary-dashboard) .matrix-filter-group>.lucide-select-wrap{flex:0 1 clamp(130px,11.25vw,180px)}
+body.app-shell:where(.summary-dashboard) .matrix-count{flex:0 0 auto;min-width:0;margin-left:auto;text-align:right}
+ body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix{--matrix-data-row-height:clamp(18px,1.82cqi,24px);--matrix-head-row-height:clamp(22px,2.2cqi,30px);--matrix-cell-height:var(--matrix-data-row-height);box-sizing:border-box;width:100%;max-width:100%;height:clamp(270px,46svh,420px)!important;min-height:270px;max-height:420px;overflow:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#bdcfc8 transparent;touch-action:pan-x pan-y}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table{width:max-content!important;min-width:0!important;max-width:none!important;table-layout:fixed!important;border-spacing:0!important;font-variant-numeric:tabular-nums}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:38px!important;min-width:38px!important;max-width:38px!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:120px!important;min-width:120px!important;max-width:120px!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:100px!important;min-width:100px!important;max-width:100px!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:76px!important;min-width:76px!important;max-width:76px!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col.day-column{width:clamp(22px,2vw,32px)!important;min-width:clamp(22px,2vw,32px)!important;max-width:none!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:78px!important;min-width:78px!important;max-width:78px!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table thead th{position:sticky!important;top:0!important;z-index:8!important;white-space:nowrap}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){position:sticky!important;left:0!important;width:38px!important;min-width:38px!important;max-width:38px!important;text-align:center!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){position:sticky!important;left:38px!important;width:120px!important;min-width:120px!important;max-width:120px!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){position:sticky!important;right:0!important;width:78px!important;min-width:78px!important;max-width:78px!important;z-index:7!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table thead th.number-col{z-index:14!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table thead th.name-col{z-index:13!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tbody td.row-number{z-index:5!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tbody td.name{z-index:4!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table th.day-head-cell{width:clamp(22px,2vw,32px)!important;min-width:clamp(22px,2vw,32px)!important;max-width:none!important;padding-inline:1px!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table td.daily,body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tfoot td.daily{width:clamp(22px,2vw,32px)!important;min-width:clamp(22px,2vw,32px)!important;max-width:none!important;padding:0!important;text-align:center!important}
+ body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{display:flex!important;align-items:center!important;justify-content:center!important;width:calc(100% - 2px)!important;min-width:0!important;max-width:none!important;margin:0 auto!important;padding:0!important;font-size:clamp(10px,.85vw,12px)!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tfoot td{position:sticky!important;bottom:0!important;z-index:10!important;font-weight:700!important;background:#DCEBDD!important;color:#000!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tfoot td.matrix-total-label{left:0!important;text-align:center!important;z-index:12!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:auto!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tfoot td.total{right:0!important;z-index:13!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tbody tr,
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tbody td{height:var(--matrix-cell-height,30px)!important;min-height:var(--matrix-cell-height,30px)!important;max-height:var(--matrix-cell-height,30px)!important;line-height:1.15!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tbody td{padding-top:0!important;padding-bottom:0!important;vertical-align:middle!important}
+ body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tfoot td{height:var(--matrix-head-row-height)!important;min-height:var(--matrix-head-row-height)!important;padding-block:1px!important;line-height:1.1!important}
+body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tbody td.name button.pic-detail-trigger{display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;max-width:100%!important;height:calc(var(--matrix-cell-height,30px) - 1px)!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px!important;line-height:1.1!important;text-align:left!important}
+body.app-shell:where(.summary-dashboard) .chart-grid{grid-template-columns:minmax(0,1fr)!important;gap:clamp(12px,1.5vw,18px)}
+body.app-shell:where(.summary-dashboard) :is(.chart-panel,.chart-box,.chart-box canvas,.workflow-chart){min-width:0;max-width:100%}
+body.app-shell:where(.summary-dashboard) .chart-summary{flex-wrap:wrap;gap:7px}
+
+/* Use the space available in the matrix before switching to internal horizontal scroll. */
+@container (min-width:1020px){
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix{overflow-x:hidden!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table{width:100%!important;min-width:100%!important;max-width:100%!important;table-layout:fixed!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:clamp(26px,2.8cqi,46px)!important;min-width:clamp(26px,2.8cqi,46px)!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:clamp(78px,8.7cqi,144px)!important;min-width:clamp(78px,8.7cqi,144px)!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:clamp(68px,7.2cqi,120px)!important;min-width:clamp(68px,7.2cqi,120px)!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:clamp(58px,5.5cqi,92px)!important;min-width:clamp(58px,5.5cqi,92px)!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col.day-column{width:calc((100% - 29.8cqi)/var(--day-count))!important;min-width:22px!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:clamp(62px,5.7cqi,94px)!important;min-width:clamp(62px,5.7cqi,94px)!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){width:clamp(26px,2.8cqi,46px)!important;min-width:clamp(26px,2.8cqi,46px)!important;max-width:none!important;left:0!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){width:clamp(78px,8.7cqi,144px)!important;min-width:clamp(78px,8.7cqi,144px)!important;max-width:none!important;left:clamp(26px,2.8cqi,46px)!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){width:clamp(68px,7.2cqi,120px)!important;min-width:clamp(68px,7.2cqi,120px)!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){width:clamp(58px,5.5cqi,92px)!important;min-width:clamp(58px,5.5cqi,92px)!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){width:clamp(62px,5.7cqi,94px)!important;min-width:clamp(62px,5.7cqi,94px)!important;max-width:none!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table thead th{height:var(--matrix-head-row-height)!important;min-height:var(--matrix-head-row-height)!important;padding-block:1px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.day-head-cell,td.daily,tfoot td.daily){width:calc((100% - 29.8cqi)/var(--day-count))!important;min-width:22px!important;max-width:none!important;padding:0!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head{height:var(--matrix-head-row-height)!important;min-height:var(--matrix-head-row-height)!important;max-height:none!important;font-size:clamp(9px,.78cqi,12px)!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{width:calc(100% - 2px)!important;min-width:0!important;max-width:none!important;font-size:clamp(9px,.82cqi,14px)!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tbody td.name button.pic-detail-trigger{font-size:clamp(9px,.82cqi,14px)!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th,td){font-size:clamp(9px,.82cqi,14px)!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head{font-size:clamp(9px,.82cqi,14px)!important}
+}
+@container (min-width:1350px){
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:46px!important;min-width:46px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:144px!important;min-width:144px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:120px!important;min-width:120px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:92px!important;min-width:92px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col.day-column{width:calc((100% - 496px)/var(--day-count))!important;min-width:26px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:94px!important;min-width:94px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){width:46px!important;min-width:46px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:46px!important;width:144px!important;min-width:144px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){width:120px!important;min-width:120px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){width:92px!important;min-width:92px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){width:94px!important;min-width:94px!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.day-head-cell,td.daily,tfoot td.daily){width:calc((100% - 496px)/var(--day-count))!important;min-width:26px!important}
+}
+@container (max-width:1019px){
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table :is(th.total-head,tbody td.total){position:static!important;left:auto!important;right:auto!important;z-index:auto!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tfoot td.matrix-total-label{left:auto!important}
+  body.app-shell:where(.summary-dashboard) .matrix-wrap.activity-matrix .excel-table tfoot td.total{position:sticky!important;right:auto!important;bottom:0!important}
 }
 
-/* Final responsive pass for safe areas, touch use, and narrow layouts. */
-html{max-width:100%;overflow-x:clip;scroll-padding-top:96px}
-body.app-shell,body.login-page{min-height:100svh;min-width:320px;max-width:100%;overflow-x:clip}
-body.app-shell :is(.layout,.main,.app-header,.page-head,.page-heading,.panel,.panel-body,.chart-panel,.chart-grid,.upload-card-grid,.upload-step,.file-card,.name-panel,.name-panel-body),
-body.login-page :is(.brandbar,.login-main,.hero,.login-card){min-width:0;max-width:100%}
-body.app-shell :is(.table-responsive,.matrix-wrap,.open-detail-table-wrap,.spk-detail-scroll){overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-body.app-shell :is(.table-responsive,.open-detail-table-wrap,.spk-detail-scroll) table{width:max-content;min-width:100%}
-body.app-shell .matrix-wrap.activity-matrix .excel-table{min-width:0}
-body.login-page .brandbar{gap:clamp(8px,1.5vw,18px)}
-body.login-page .brand-copy{min-width:0}
-body.login-page .brand-copy h1,body.login-page .brand-copy p{overflow-wrap:anywhere}
-body.login-page .login-card :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){width:100%;min-width:0}
-body.app-shell :is(button,.btn,.app-action,.sidebar-toggle,.app-menu-toggle,.close-month-controls button),
-body.login-page :is(button,.btn,.app-action){touch-action:manipulation}
-
-@media (min-width:1440px){
-  body.app-shell .main{padding-inline:clamp(36px,3.2vw,72px)!important}
-  body.app-shell .chart-grid{column-gap:20px}
+@media (min-width:768px) and (max-width:1199px){
+  body.app-shell:where(.summary-dashboard) .matrix-banner{justify-content:space-between}
 }
-@media (min-width:768px) and (max-width:1023px){
-  body.app-shell .app-header{gap:14px;padding-inline:18px}
-  body.app-shell .app-brand{gap:10px}
-  body.app-shell .app-brand-title{max-width:34vw;overflow-wrap:anywhere}
-  body.app-shell .app-actions{gap:6px}
-  body.app-shell .main{padding-inline:clamp(14px,2.2vw,24px)!important}
-  body.app-shell .add-pic-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  body.app-shell .add-pic-form>.btn-save{justify-self:end;min-width:120px}
-  body.login-page .login-main{gap:clamp(24px,5vw,56px);padding-inline:clamp(28px,6vw,72px)}
+@media (max-width:900px){
+  body.app-shell .paired-cards{grid-template-columns:minmax(0,1fr)}
+  body.login-page .login-main{grid-template-columns:minmax(0,1fr);gap:clamp(24px,5vh,40px);padding-inline:clamp(20px,7vw,56px)}
+  body.login-page .login-card{justify-self:stretch;width:100%;max-width:620px;margin-inline:auto}
 }
 @media (max-width:767px){
-  html{scroll-padding-top:82px}
-  body.app-shell .app-header{left:0;right:0;min-height:68px;padding-top:max(8px,env(safe-area-inset-top));padding-right:max(10px,env(safe-area-inset-right));padding-left:max(10px,env(safe-area-inset-left))}
-  body.app-shell .app-brand{min-width:0;max-width:calc(100% - 86px)}
-  body.app-shell .app-brand-copy{min-width:0}
-  body.app-shell .app-brand-title,body.app-shell .app-brand-subtitle{overflow-wrap:anywhere}
-  body.app-shell .app-actions{min-width:0}
-  body.app-shell .main{padding-top:calc(84px + env(safe-area-inset-top))!important;padding-right:max(12px,env(safe-area-inset-right))!important;padding-left:max(12px,env(safe-area-inset-left))!important;padding-bottom:24px!important}
+  body.app-shell,body.app-shell.sidebar-expanded{--shell-rail:0px}
+  body.app-shell.sidebar-expanded{overflow-x:visible;overflow-y:auto}
+  body.app-shell .sidebar{position:fixed!important;inset:0 auto 0 -300px;z-index:1040;width:min(84vw,300px)!important;min-height:100dvh!important;height:100dvh;padding:16px 14px max(16px,env(safe-area-inset-bottom))!important;align-items:stretch;visibility:hidden;transform:none;overflow-y:auto}
+  body.app-shell.sidebar-expanded .sidebar{left:0;visibility:visible}
+  body.app-shell .sidebar>.sidebar-toggle{display:grid;align-self:flex-end;margin-bottom:4px}
+  body.app-shell .side-nav{align-content:start}
+  body.app-shell .side-nav-link,body.app-shell .sidebar-logout-button{justify-content:flex-start;padding-left:14px}
+  body.app-shell .side-nav-label,body.app-shell .sidebar-logout-label{display:inline}
+  body.app-shell .app-header{inset:0 0 auto 0;min-height:68px;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));gap:8px}
+  body.app-shell .app-menu-toggle{display:grid;flex:0 0 42px;place-items:center;width:42px;height:42px;min-height:42px;padding:0}
+  body.app-shell .app-brand{flex:1 1 0;min-width:0;max-width:none;gap:7px}
+  body.app-shell .app-brand-copy{flex:1 1 0;min-width:0}
+  body.app-shell .app-brand-logo{flex:0 0 36px;width:36px;height:36px}
+  body.app-shell .app-brand-title{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:clamp(11px,3.4vw,15px)!important;line-height:1.15!important}
+  body.app-shell .app-brand-subtitle{max-width:100%;white-space:normal;font-size:clamp(8px,2.5vw,10px)!important;line-height:1.2!important}
+  body.app-shell .app-actions{flex:0 0 auto;min-width:0;gap:4px}
+  body.app-shell .app-action{box-sizing:border-box;width:auto;min-width:42px;min-height:42px;height:42px;padding-inline:8px;font-size:11px}
+  body.app-shell .main{width:100%!important;min-width:0;margin:0;padding:calc(84px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left))!important}
   body.app-shell .page-head,body.app-shell .page-heading{align-items:flex-start;gap:8px;margin-bottom:14px}
-  body.app-shell .page-head h1,body.app-shell .page-heading h1{font-size:clamp(20px,6vw,24px)!important;overflow-wrap:anywhere}
-  body.app-shell .panel,body.app-shell .chart-panel,body.app-shell .name-panel{border-radius:14px}
-  body.app-shell .panel-body,body.app-shell .name-panel-body{padding:clamp(12px,4vw,18px)!important}
-  body.app-shell .matrix-wrap.activity-matrix{max-width:100%;overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:contain}
-  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{width:30px;min-width:30px;max-width:30px;height:32px;min-height:32px;max-height:32px}
-  body.app-shell .chart-summary{flex-wrap:wrap;gap:7px}
+  body.app-shell .page-head h1,body.app-shell .page-heading h1{font-size:clamp(21px,6vw,28px)!important;line-height:1.15!important}
+  body.app-shell .kpi-grid{gap:8px!important;margin-bottom:14px!important}
+  body.app-shell .kpi-grid>.kpi{min-width:0;min-height:72px;padding:9px;gap:6px}
+  body.app-shell .kpi-grid>.kpi .kpi-label{font-size:clamp(10px,2.8vw,12px)!important;line-height:1.15!important}
+  body.app-shell .kpi-grid>.kpi .lucide-kpi-icon{flex:0 0 28px;width:28px;height:28px}
+  body.app-shell .kpi-grid>.kpi .lucide-kpi-icon svg{width:17px;height:17px}
+  body.app-shell .kpi-grid>.kpi .kpi-value{font-size:clamp(16px,4.3vw,21px)!important;line-height:1!important}
+  body.app-shell .matrix-banner{justify-content:space-between;gap:8px;padding:12px 14px}
+  body.app-shell .matrix-banner #matrixTitle{flex:1 1 170px;text-align:left;font-size:clamp(15px,4.2vw,19px)!important;line-height:1.2!important}
+  body.app-shell .matrix-update{font-size:11px;gap:6px}
+  body.app-shell .matrix-update time{padding:7px 9px;border-radius:8px;background:#fff}
+  body.app-shell .matrix-tools{width:100%;align-items:stretch;flex-direction:column;gap:10px;padding:12px}
+  body.app-shell .matrix-filter-group{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.app-shell .matrix-filter-group>:first-child{grid-column:1/-1;width:100%}
+  body.app-shell .matrix-filter-group :is(input,select){width:100%;min-width:0;min-height:44px;font-size:12px!important}
+  body.app-shell .matrix-count{width:100%;font-size:12px;text-align:right}
+  body.app-shell .matrix-wrap.activity-matrix{height:clamp(320px,58svh,520px)!important;min-height:300px;max-height:520px}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table{width:max-content!important;min-width:0!important;max-width:none!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:first-child{width:34px!important;min-width:34px!important;max-width:34px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(2){width:112px!important;min-width:112px!important;max-width:112px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(3){width:94px!important;min-width:94px!important;max-width:94px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:nth-child(4){width:70px!important;min-width:70px!important;max-width:70px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col.day-column{width:44px!important;min-width:44px!important;max-width:44px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table colgroup col:last-child{width:76px!important;min-width:76px!important;max-width:76px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th,td){font-size:11px!important;line-height:1.15!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){width:34px!important;min-width:34px!important;max-width:34px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){left:34px!important;width:112px!important;min-width:112px!important;max-width:112px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part){width:94px!important;min-width:94px!important;max-width:94px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.open-col,td.open){width:70px!important;min-width:70px!important;max-width:70px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){width:76px!important;min-width:76px!important;max-width:76px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table thead th.day-head-cell{width:44px!important;min-width:44px!important;max-width:44px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head{display:flex!important;width:44px!important;min-width:44px!important;min-height:44px!important;align-items:center;justify-content:center;gap:1px;font-size:10px!important;line-height:1!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table th.day-head-cell .day-head small{font-size:8px!important;line-height:1!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily,body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.daily{width:44px!important;min-width:44px!important;max-width:44px!important;padding:0!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody tr,body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td{height:44px!important;min-height:44px!important;max-height:none!important;line-height:1.15!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table td.daily .day-cell-btn{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;font-size:11px!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.number-col,td.row-number){position:sticky!important;left:0!important;z-index:12!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.name-col,td.name){position:sticky!important;left:34px!important;z-index:11!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.part-col,td.part,th.open-col,td.open){position:static!important;left:auto!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table :is(th.total-head,td.total){position:sticky!important;right:0!important;z-index:12!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.matrix-total-label{position:sticky!important;left:0!important;z-index:14!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.open{left:auto!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tfoot td.total{right:0!important;z-index:15!important}
+  body.app-shell .matrix-wrap.activity-matrix .excel-table tbody td.name button.pic-detail-trigger{min-height:44px!important;font-size:11px!important}
+  body.app-shell .paired-cards{grid-template-columns:minmax(0,1fr)}
+  body.app-shell .paired-cards>.panel{min-height:0}
+  body.app-shell .detail-panel .open-detail-table-wrap{max-height:min(48svh,360px)}
+  body.app-shell .chart-box,body.app-shell .chart-box.close{height:clamp(280px,45svh,380px)!important;padding-inline:10px}
+  body.app-shell .chart-summary{gap:6px;padding-inline:12px}
+  body.app-shell .chart-summary>span{white-space:normal}
+  body.app-shell .upload-card-grid{grid-template-columns:minmax(0,1fr);row-gap:14px}
   body.app-shell .upload-info{align-items:flex-start;padding:14px;gap:11px}
   body.app-shell .upload-footer{align-items:stretch;flex-direction:column;gap:12px}
   body.app-shell .upload-footer .upload-submit{width:100%;justify-content:center}
@@ -600,7 +682,6 @@ body.login-page :is(button,.btn,.app-action){touch-action:manipulation}
   body.app-shell .add-pic-form>.btn-save{width:100%;justify-self:stretch}
   body.app-shell .name-panel-head{padding:14px 16px}
   body.app-shell .name-panel-head h2{overflow-wrap:anywhere}
-  body.app-shell .name-panel[aria-labelledby="adminNamesTitle"] .name-panel-body{padding:10px 12px!important}
   body.app-shell .quick-menu-panel{right:0;max-width:calc(100vw - 20px)}
   body.app-shell .spk-detail-backdrop{align-items:end;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
   body.app-shell .spk-detail-modal{width:100%;max-height:min(94dvh,900px);border-radius:16px 16px 12px 12px}
@@ -611,41 +692,408 @@ body.login-page :is(button,.btn,.app-action){touch-action:manipulation}
   body.app-shell .spk-detail-controls :is(input,select){min-height:42px}
   body.app-shell .spk-detail-modal>footer{align-items:flex-start;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
   body.app-shell .spk-detail-modal>footer>div{flex-wrap:wrap}
+  body.app-shell .upload-drop,body.app-shell .dropbox{min-width:0;overflow-wrap:anywhere}
+  body.app-shell .file-card{min-height:0}
+  body.app-shell .file-card-head{align-items:flex-start;gap:10px}
+  body.app-shell .file-card-head h3{overflow-wrap:anywhere}
   body.login-page .brandbar{padding-top:max(9px,env(safe-area-inset-top));padding-right:max(14px,env(safe-area-inset-right));padding-left:max(14px,env(safe-area-inset-left))}
-  body.login-page .login-main{min-height:calc(100svh - 80px);gap:24px;padding:clamp(24px,6vw,36px) max(14px,env(safe-area-inset-left))}
+  body.login-page .login-main{min-height:calc(100svh - 80px);padding:clamp(24px,6vw,36px) max(14px,env(safe-area-inset-left))}
   body.login-page .hero h2{font-size:clamp(32px,9vw,42px)!important;letter-spacing:-1.3px}
-  body.login-page .login-card{justify-self:stretch;width:100%;padding:clamp(20px,6vw,28px)}
+  body.login-page .login-card{width:100%;padding:clamp(20px,6vw,28px)}
 }
-@media (max-width:520px){
+@media (max-width:479px){
+  body.app-shell .app-header{gap:6px;padding-inline:8px}
+  body.app-shell .app-menu-toggle{flex-basis:38px;width:38px;height:40px}
+  body.app-shell .app-brand{gap:5px}
+  body.app-shell .app-brand-logo{flex-basis:32px;width:32px;height:32px}
+  body.app-shell .app-brand-title{font-size:clamp(10px,3.2vw,13px)!important}
+  body.app-shell .app-brand-subtitle{font-size:8px!important}
+  body.app-shell .app-action{padding-inline:6px;font-size:10px}
+  body.app-shell .main{padding-top:calc(82px + env(safe-area-inset-top))!important}
+  body.app-shell .matrix-banner{padding-inline:12px}
+  body.app-shell .matrix-tools{padding:10px}
+  body.app-shell .matrix-filter-group{grid-template-columns:minmax(0,1fr)}
+  body.app-shell .matrix-filter-group>:first-child{grid-column:auto}
   body.login-page .brand-copy h1{font-size:15px!important;line-height:1.2!important}
   body.login-page .brand-copy p{font-size:10px!important;line-height:1.25!important}
 }
-@media (max-width:380px){
-  body.app-shell .app-header{gap:5px;padding-inline:7px}
-  body.app-shell .app-brand{max-width:calc(100% - 76px);gap:5px}
-  body.app-shell .app-brand-title{font-size:clamp(10px,3vw,11px)!important;line-height:1.15!important}
+@media (max-width:359px){
+  body.app-shell .kpi-grid>.kpi{min-height:62px}
   body.app-shell .app-brand-subtitle{display:none}
-  body.app-shell .app-actions{gap:3px}
-  body.app-shell .page-head,body.app-shell .page-heading{margin-bottom:12px}
-  body.app-shell .matrix-banner #matrixTitle{font-size:16px!important}
-  body.app-shell .chart-summary>span{font-size:10px}
-  body.login-page .brandbar{gap:7px;padding-inline:10px}
-  body.login-page .brand-symbol{flex-basis:54px;width:54px;margin-right:4px}
-  body.login-page .brand-copy h1{font-size:13px!important}
-  body.login-page .brand-copy p{font-size:9px!important}
-  body.login-page .app-actions{gap:4px}
-  body.login-page .login-card{padding-inline:16px}
+  body.app-shell .app-action.primary[title="Login Admin"] span{display:none}
+  body.app-shell .app-action.primary[title="Login Admin"]{width:44px;min-width:44px;padding:0}
+  body.login-page .login-card{padding-inline:15px}
 }
 @media (orientation:landscape) and (max-height:500px) and (max-width:900px){
   body.app-shell .main{padding-top:76px!important}
   body.app-shell .app-header{min-height:62px}
-  body.app-shell .chart-box,body.app-shell .chart-box.close{height:280px}
+  body.app-shell .matrix-wrap.activity-matrix{height:min(62svh,360px)!important;min-height:250px}
+  body.app-shell .chart-box,body.app-shell .chart-box.close{height:280px!important}
   body.app-shell .spk-detail-modal{max-height:94dvh}
-  body.login-page .login-main{min-height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px;padding-block:20px}
+  body.login-page .login-main{min-height:auto;grid-template-columns:minmax(0,1fr);padding-block:20px}
   body.login-page .hero-logo{width:170px;max-height:88px;margin-bottom:14px}
   body.login-page .hero-foot{margin-top:12px}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  body.app-shell :is(a,button,[role=button],summary),body.login-page :is(a,button,[role=button]){scroll-behavior:auto}
+
+/* Summary dashboard: keep KPI cards compact and let the matrix scroll only
+   when the available panel width cannot fit every date column. */
+body.app-shell.summary-dashboard .kpi-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  grid-auto-columns:auto!important;
+  overflow:visible!important;
+  overflow-x:visible!important;
+  overflow-y:visible!important;
+  scroll-snap-type:none!important;
+  gap:8px!important;
+  margin-bottom:12px!important;
 }
+body.app-shell.summary-dashboard .kpi-grid>.kpi{
+  box-sizing:border-box;
+  height:clamp(54px,4.25vw,82px)!important;
+  min-height:clamp(54px,4.25vw,82px)!important;
+  max-height:clamp(54px,4.25vw,82px)!important;
+  min-width:0;
+  padding:clamp(5px,.42vw,8px) clamp(7px,.52vw,10px)!important;
+  gap:clamp(5px,.4vw,8px)!important;
+}
+body.app-shell.summary-dashboard .matrix-banner{
+  box-sizing:border-box;
+  height:clamp(40px,3.1vw,60px)!important;
+  min-height:clamp(40px,3.1vw,60px)!important;
+  max-height:clamp(40px,3.1vw,60px)!important;
+  padding-block:0!important;
+}
+body.app-shell.summary-dashboard .matrix-banner #matrixTitle{
+  font-size:clamp(16px,.95vw,18px)!important;
+}
+body.app-shell.summary-dashboard .matrix-filter-group :is(input,select){
+  box-sizing:border-box;
+  width:100%!important;
+  max-width:100%!important;
+  height:clamp(27px,2.6cqi,41px)!important;
+  min-height:clamp(27px,2.6cqi,41px)!important;
+  padding-left:clamp(28px,2.3cqi,38px)!important;
+}
+body.app-shell.summary-dashboard .matrix-filter-group select{
+  padding-right:clamp(22px,2cqi,34px)!important;
+}
+body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-wrap,
+body.app-shell.summary-dashboard .matrix-filter-group .lucide-select-wrap{
+  position:relative;
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:clamp(27px,2.6cqi,41px)!important;
+}
+body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-wrap>.lucide-icon-slot,
+body.app-shell.summary-dashboard .matrix-filter-group .lucide-select-wrap>.lucide-icon-slot{
+  position:absolute;
+  z-index:2;
+  top:50%;
+  left:11px;
+  display:grid;
+  width:18px;
+  height:18px;
+  place-items:center;
+  color:#308562;
+  pointer-events:none;
+  transform:translateY(-50%);
+}
+body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-wrap>.lucide-icon-slot svg,
+body.app-shell.summary-dashboard .matrix-filter-group .lucide-select-wrap>.lucide-icon-slot svg{
+  display:block;
+  width:18px;
+  height:18px;
+}
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix{
+  height:clamp(280px,46svh,410px)!important;
+  min-height:260px;
+  max-height:410px;
+  --matrix-data-row-height:clamp(22px,1.8cqi,30px);
+  --matrix-head-row-height:clamp(22px,1.7cqi,28px);
+  --matrix-cell-height:var(--matrix-data-row-height);
+}
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table tbody td:nth-child(3),
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table tbody td.part,
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table tbody td.open{
+  position:static!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  z-index:auto!important;
+  box-shadow:none!important;
+}
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table thead th.part-col,
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table thead th.open-col{
+  position:sticky!important;
+  top:0!important;
+  left:auto!important;
+  right:auto!important;
+  z-index:9!important;
+}
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table tfoot td.part,
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table tfoot td.open{
+  position:sticky!important;
+  bottom:0!important;
+  left:auto!important;
+  right:auto!important;
+  z-index:10!important;
+}
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table thead th.total-head{
+  position:sticky!important;
+  top:0!important;
+  right:0!important;
+  z-index:24!important;
+}
+body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table tfoot td{
+  border-color:#DDE7DE!important;
+}
+
+@container (min-width:1020px) and (max-width:1099px){
+  body.app-shell.summary-dashboard .matrix-wrap.activity-matrix{overflow-x:auto!important}
+  body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table{
+    width:max-content!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+}
+
+@media(max-width:767px){
+  body.app-shell.summary-dashboard .matrix-banner .matrix-update{
+    position:static!important;
+    inset:auto!important;
+    flex:0 0 auto!important;
+    margin-left:auto!important;
+  }
+  body.app-shell.summary-dashboard .matrix-banner #matrixTitle{
+    flex:1 1 170px!important;
+  }
+}
+
+body.app-shell.summary-dashboard .kpi-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+@container main-content (min-width:960px){
+  body.app-shell.summary-dashboard .kpi-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    
+  }
+}
+@container main-content (max-width:599px){
+  body.app-shell.summary-dashboard .kpi-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:767px){
+  body.app-shell.summary-dashboard .kpi-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    margin-bottom:14px!important;
+  }
+  body.app-shell.summary-dashboard .kpi-grid>.kpi{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto;
+    align-content:center;
+    gap:5px!important;
+    height:76px!important;
+    min-height:76px!important;
+    max-height:76px!important;
+    padding:9px!important;
+  }
+  body.app-shell.summary-dashboard .kpi-grid>.kpi .kpi-label{
+    width:100%;
+    white-space:normal;
+    overflow:visible;
+  }
+  body.app-shell.summary-dashboard .matrix-banner{
+    height:auto!important;
+    min-height:48px!important;
+    max-height:none!important;
+    padding:10px 12px!important;
+  }
+  body.app-shell.summary-dashboard .matrix-banner #matrixTitle{
+    font-size:clamp(15px,4vw,18px)!important;
+  }
+  body.app-shell.summary-dashboard .matrix-tools{
+    padding:10px!important;
+  }
+  body.app-shell.summary-dashboard .matrix-filter-group :is(input,select){
+    height:44px!important;
+    min-height:44px!important;
+  }
+  body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-wrap,
+  body.app-shell.summary-dashboard .matrix-filter-group .lucide-select-wrap{
+    height:44px!important;
+  }
+  body.app-shell.summary-dashboard .matrix-wrap.activity-matrix{
+    height:clamp(320px,58svh,480px)!important;
+    min-height:320px;
+    max-height:480px;
+  }
+}
+
+/* Keep the controls on one line when the matrix panel can fit their text. */
+@container (min-width:760px){
+  body.app-shell.summary-dashboard .matrix-tools{
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+  }
+  body.app-shell.summary-dashboard .matrix-filter-group{
+    display:flex!important;
+    flex:0 1 auto!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    gap:clamp(7px,.6cqi,9px)!important;
+    width:auto!important;
+    min-width:0;
+  }
+  body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-wrap{
+    flex:0 1 clamp(190px,18.4cqi,288px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:clamp(190px,18.4cqi,288px)!important;
+  }
+  body.app-shell.summary-dashboard .matrix-filter-group .matrix-section-select{
+    flex:0 1 clamp(144px,13.8cqi,216px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:clamp(144px,13.8cqi,216px)!important;
+  }
+  body.app-shell.summary-dashboard .matrix-filter-group .matrix-sort-select{
+    flex:0 1 clamp(160px,15.3cqi,240px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:clamp(160px,15.3cqi,240px)!important;
+  }
+  body.app-shell.summary-dashboard .matrix-filter-group :is(input,select){
+    font-size:clamp(9px,.84cqi,14px)!important;
+  }
+  body.app-shell.summary-dashboard .matrix-count{
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:max-content!important;
+    margin-left:auto!important;
+    white-space:nowrap!important;
+    font-size:clamp(9px,.84cqi,14px)!important;
+  }
+}
+
+/* Keep the Total SPK header, body, and footer aligned in the narrow scrollable table. */
+@container (max-width:1019px){
+  body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table :is(th.total-head,tbody td.total){
+    position:static!important;
+    left:auto!important;
+    right:auto!important;
+    z-index:auto!important;
+  }
+  body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table thead th.total-head{
+    position:sticky!important;
+    top:0!important;
+    left:auto!important;
+    right:auto!important;
+    z-index:8!important;
+  }
+  body.app-shell.summary-dashboard .matrix-wrap.activity-matrix .excel-table tfoot td.total{
+    position:sticky!important;
+    bottom:0!important;
+    left:auto!important;
+    right:auto!important;
+    z-index:15!important;
+  }
+}
+
+/* Calibrated Summary dashboard sizing and reference matrix palette. */
+body.app-shell.summary-dashboard{
+  --soft-red:#ee4548;
+  --soft-day:#fce4d6;
+  --soft-line:#dce3e0;
+  --soft-row-a:#eceeec;
+  --soft-row-b:#e2e5e2;
+}
+@media(min-width:901px){
+  body.app-shell.summary-dashboard{--shell-rail:clamp(58px,4.9vw,90px);--font-navbar-title:clamp(15px,1.375vw,22px)}
+  body.app-shell.summary-dashboard.sidebar-expanded{--shell-rail:226px}
+  body.app-shell.summary-dashboard .sidebar{gap:1.45vw!important;padding:clamp(10px,1vw,16px) clamp(6px,.65vw,10px)!important}
+  body.app-shell.summary-dashboard .sidebar-toggle{box-sizing:border-box!important;width:clamp(32px,2.75vw,42px)!important;min-width:clamp(32px,2.75vw,42px)!important;height:clamp(32px,2.75vw,42px)!important;min-height:clamp(32px,2.75vw,42px)!important;flex:0 0 clamp(32px,2.75vw,42px)!important;padding:0!important}
+  body.app-shell.summary-dashboard .sidebar-toggle>.lucide-icon-slot,
+  body.app-shell.summary-dashboard .sidebar-toggle>.lucide-icon-slot svg{width:clamp(15px,1.25vw,22px)!important;height:clamp(15px,1.25vw,22px)!important;flex-basis:clamp(15px,1.25vw,22px)!important}
+  body.app-shell.summary-dashboard .side-nav-link{box-sizing:border-box!important;width:100%!important;height:clamp(32px,2.7vw,44px)!important;min-height:clamp(32px,2.7vw,44px)!important;padding:0!important;gap:0!important;border-radius:clamp(8px,.65vw,12px)!important}
+  body.app-shell.summary-dashboard .side-nav-link>.lucide-icon-slot,
+  body.app-shell.summary-dashboard .side-nav-link>.lucide-icon-slot svg{width:clamp(15px,1.5vw,22px)!important;height:clamp(15px,1.5vw,22px)!important;flex-basis:clamp(15px,1.5vw,22px)!important}
+  body.app-shell.summary-dashboard .app-header{min-height:clamp(60px,5.95vw,114px);padding:clamp(8px,.75vw,14px) clamp(14px,2.7vw,52px)}
+  body.app-shell.summary-dashboard .app-brand{gap:1vw}
+  body.app-shell.summary-dashboard .app-brand-logo{flex-basis:clamp(36px,4vw,72px);width:clamp(36px,4vw,72px);height:clamp(30px,3.2vw,48px)}
+  body.app-shell.summary-dashboard .app-brand-title{font-size:var(--font-navbar-title)!important;color:#090d0b!important}
+  body.app-shell.summary-dashboard .app-brand-subtitle{font-size:clamp(10px,.875vw,14px)!important;color:#111!important}
+  body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"]{box-sizing:border-box!important;width:clamp(112px,9.4vw,160px)!important;min-width:clamp(112px,9.4vw,160px)!important;height:clamp(32px,2.7vw,44px)!important;min-height:clamp(32px,2.7vw,44px)!important;padding:0 clamp(8px,.7vw,14px)!important;gap:clamp(5px,.55vw,9px)!important;border-radius:clamp(8px,.7vw,12px)!important;font-size:clamp(10px,.875vw,14px)!important}
+  body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] .auth-action-icon,
+  body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] .auth-action-icon svg{box-sizing:border-box!important;width:clamp(16px,1.5vw,24px)!important;min-width:clamp(16px,1.5vw,24px)!important;height:clamp(16px,1.5vw,24px)!important;min-height:clamp(16px,1.5vw,24px)!important;flex:0 0 clamp(16px,1.5vw,24px)!important}
+  body.app-shell.summary-dashboard .main{padding:7.2vw 3.2vw 40px!important}
+  body.app-shell.summary-dashboard .page-head{margin-bottom:1.45vw}
+  body.app-shell.summary-dashboard .eyebrow{margin-bottom:.25vw;color:#308562!important;font-size:clamp(8px,.625vw,12px)!important;font-weight:700!important;letter-spacing:.07vw;text-transform:uppercase}
+  body.app-shell.summary-dashboard .page-head h1{margin:0;color:#090d0b!important;font-size:clamp(18px,1.625vw,26px)!important;line-height:1.2!important;letter-spacing:-.4px}
+  body.app-shell.summary-dashboard .page-head h1 .lucide-heading-icon{width:clamp(16px,1.5vw,24px);height:clamp(16px,1.5vw,24px);margin-right:.5vw;color:#308562}
+  body.app-shell.summary-dashboard .page-head h1 .lucide-heading-icon svg{width:clamp(16px,1.5vw,24px);height:clamp(16px,1.5vw,24px)}
+  body.app-shell.summary-dashboard .kpi-grid{gap:.5vw!important;margin:0 0 1.15vw!important}
+  body.app-shell.summary-dashboard .kpi-grid>.kpi{display:flex!important;height:auto!important;min-height:clamp(54px,4.25vw,82px)!important;padding:clamp(4px,.45vw,8px) clamp(6px,.8vw,14px)!important;gap:clamp(5px,.6vw,10px)!important;border:1px solid var(--soft-line)!important;border-radius:clamp(8px,.7vw,13px)!important;background:#fff!important;box-shadow:0 2px 8px rgba(24,65,48,.035)}
+  body.app-shell.summary-dashboard .kpi-grid>.kpi .kpi-label{display:flex!important;flex:1 1 auto;min-width:0;gap:clamp(5px,.6vw,10px);overflow:hidden;color:#111!important;font-size:clamp(9px,.82vw,12px)!important;font-weight:500!important;white-space:nowrap}
+  body.app-shell.summary-dashboard .kpi-grid>.kpi .lucide-kpi-icon{flex:0 0 clamp(24px,2.25vw,36px)!important;width:clamp(24px,2.25vw,36px)!important;height:clamp(24px,2.25vw,36px)!important;border-radius:clamp(7px,.65vw,12px);background:color-mix(in srgb,var(--kpi-accent) 12%,#fff);color:var(--kpi-accent)}
+  body.app-shell.summary-dashboard .kpi-grid>.kpi .lucide-kpi-icon svg{width:clamp(14px,1.35vw,22px)!important;height:clamp(14px,1.35vw,22px)!important}
+  body.app-shell.summary-dashboard .kpi-grid>.kpi .kpi-value{flex:0 0 auto;margin:0;color:#145f34!important;font-size:clamp(17px,1.56vw,24px)!important;font-weight:750!important;line-height:1!important;white-space:nowrap}
+  body.app-shell.summary-dashboard .kpi-grid>.kpi.lead-time .kpi-value{color:#173e2e!important}
+  body.app-shell.summary-dashboard .kpi-grid>.kpi .kpi-value span{font-size:clamp(10px,.75vw,14px)!important}
+  body.app-shell.summary-dashboard section.panel[aria-labelledby="matrixTitle"]{overflow:hidden;border:1px solid var(--soft-line);border-radius:clamp(8px,.94vw,18px)!important;background:#fff;box-shadow:0 4px 14px rgba(26,57,44,.045)}
+  body.app-shell.summary-dashboard .matrix-banner{min-height:clamp(36px,3.125vw,52px);padding:clamp(8px,.7vw,14px) clamp(12px,1.2vw,22px)}
+  body.app-shell.summary-dashboard .matrix-banner #matrixTitle{font-size:clamp(13px,1.25vw,22px)!important}
+  body.app-shell.summary-dashboard .matrix-update{font-size:clamp(9px,.75vw,12px)!important}
+  body.app-shell.summary-dashboard .matrix-update time{padding:clamp(3px,.35vw,6px) clamp(7px,.95vw,14px);font-size:clamp(9px,.75vw,12px)}
+  body.app-shell.summary-dashboard .matrix-tools{padding:clamp(7px,.57vw,11px) clamp(10px,.9vw,16px)}
+  body.app-shell.summary-dashboard .matrix-filter-group :is(input,select){min-height:clamp(28px,2.2vw,42px);padding-inline:clamp(7px,.75vw,12px);border-color:#d1ded2!important;font-size:clamp(10px,.82vw,13px)!important}
+  body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-wrap{flex:0 0 clamp(150px,15vw,230px)!important;width:clamp(150px,15vw,230px)!important;max-width:clamp(150px,15vw,230px)!important}
+  body.app-shell.summary-dashboard .matrix-filter-group .matrix-section-select{flex:0 0 clamp(130px,11.25vw,180px)!important;width:clamp(130px,11.25vw,180px)!important;max-width:clamp(130px,11.25vw,180px)!important}
+  body.app-shell.summary-dashboard .matrix-filter-group .matrix-sort-select{flex:0 0 clamp(160px,12.5vw,220px)!important;width:clamp(160px,12.5vw,220px)!important;max-width:clamp(160px,12.5vw,220px)!important}
+  body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-icon{left:clamp(6px,.68vw,11px)!important;width:clamp(14px,1.125vw,18px)!important;height:clamp(14px,1.125vw,18px)!important}
+  body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-icon svg{width:clamp(14px,1.125vw,18px)!important;height:clamp(14px,1.125vw,18px)!important}
+  body.app-shell.summary-dashboard .matrix-filter-group .lucide-input-wrap input{padding-left:2.25vw!important}
+  body.app-shell.summary-dashboard .matrix-filter-group .lucide-select-wrap select{padding-left:2.25vw!important;padding-right:clamp(16px,1.2vw,24px)!important}
+  body.app-shell.summary-dashboard .matrix-count{font-size:clamp(9px,.84cqi,14px)!important}
+  body.app-shell.summary-dashboard .matrix-wrap.activity-matrix{height:clamp(270px,46.6svh,420px)!important;min-height:270px;max-height:420px;scrollbar-color:#c6d8c4 transparent}
+  body.app-shell.summary-dashboard #activityMatrix .excel-table thead th{height:clamp(22px,2.2cqi,30px)!important;min-height:clamp(22px,2.2cqi,30px)!important;font-size:clamp(9px,.86cqi,14px)!important}
+  body.app-shell.summary-dashboard #activityMatrix .excel-table th.day-head-cell .day-head{height:clamp(22px,2.2cqi,30px)!important;min-height:clamp(22px,2.2cqi,30px)!important;font-size:clamp(9px,.86cqi,14px)!important}
+  body.app-shell.summary-dashboard #activityMatrix .excel-table th.day-head-cell .day-head small{display:none!important}
+  body.app-shell.summary-dashboard #activityMatrix .excel-table :is(tfoot tr,tfoot td){height:clamp(22.5px,1.82cqi,28px)!important;min-height:clamp(22.5px,1.82cqi,28px)!important;max-height:clamp(22.5px,1.82cqi,28px)!important}
+  body.app-shell.summary-dashboard #activityMatrix .excel-table :is(th,td,.day-head,.day-cell-btn,.pic-detail-trigger){font-size:clamp(9px,.86cqi,14px)!important}
+}
+
+@container main-content (min-width:840px){
+  body.app-shell.summary-dashboard .kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:auto!important;overflow:visible;scroll-snap-type:none;margin-bottom:1.15vw!important}
+}
+
+body.app-shell.summary-dashboard #activityMatrix .excel-table :is(th,td){border-color:var(--soft-line)!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.identity,
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.identity.name-col,
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.identity.part-col,
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.identity.open-col,
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.total-head{background:#fff!important;color:#000!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.day-head-cell{background:var(--soft-day)!important;color:#000!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.day-head-cell.weekend,
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.day-head-cell.holiday{background:#fff0d8!important;color:#c62828!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.day-head-cell.weekend .day-head,
+body.app-shell.summary-dashboard #activityMatrix .excel-table thead th.day-head-cell.holiday .day-head{color:#c62828!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table tbody tr td{background:var(--soft-row-a)!important;color:#000!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table tbody tr:nth-child(even) td{background:var(--soft-row-b)!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td.daily .day-cell-btn:not(.has-value){background:var(--soft-row-a)!important;color:#26332d!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table tbody tr:nth-child(even) td.daily .day-cell-btn:not(.has-value){background:var(--soft-row-b)!important;color:#26332d!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td.daily .day-cell-btn.has-value,
+body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td.daily .day-cell-btn.has-value[class*="category-"]{background:var(--soft-red)!important;color:#fff!important;font-weight:700!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td,
+body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td.open,
+body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td.total{background:#dcebdd!important;color:#000!important;border-color:var(--soft-line)!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table th.today{box-shadow:inset 0 0 0 2px #7fbfa5!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table td.today{box-shadow:inset 1px 0 #a8d3c1,inset -1px 0 #a8d3c1!important}
