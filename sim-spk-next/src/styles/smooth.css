@@ -214,3 +214,13 @@ html body.app-shell .kpi-grid>.kpi.total{--kpi-accent:#3a946f}
 html body.app-shell .kpi-grid>.kpi.open{--kpi-accent:#2f8562}
 html body.app-shell .kpi-grid>.kpi.closed{--kpi-accent:#7f9d91}
 html body.app-shell .kpi-grid>.kpi.percent{--kpi-accent:#bb9d57}
+html.sim-spk-reference-locked #activityMatrix {
+  overflow-anchor: none;
+  scroll-padding-top: var(--matrix-header-height, 30px);
+}
+html.sim-spk-reference-locked #activityMatrix.matrix-ranked:not(.smooth-enter) {
+  scroll-snap-type: y proximity;
+}
+html.sim-spk-reference-locked #activityMatrix tbody tr[data-created-by] {
+  scroll-snap-align: start;
+}

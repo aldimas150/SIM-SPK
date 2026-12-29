@@ -3,7 +3,7 @@ export function renderOpenDetails(model){
 const { d, user, success, error, edit, isAdmin, msg, imports, total, per, pg, rows, totals, monthDays, calendarDays, monthLabel, importId, previousImportId, currentImport, detailRows, chartOpen, chartClasses, chartEmpty, spkRecordsByDate, pics, sectionOptions, sectionAdminCatalog, editingPicCode, chartIdentities, calendarPayload, today } = model;
 let out='';
     out += String(fmt_num(detailRows.length));
-    out += "</span></h2><div class=\"panel-caption\" id=\"openDetailCaption\">Seluruh SPK OPEN dari periode import terpilih</div></div><button class=\"btn btn-outline-success reset-open-detail\" type=\"button\" id=\"resetOpenDetail\" hidden disabled aria-hidden=\"true\" tabindex=\"-1\">Reset Filter</button></div><div class=\"panel-body\"><div class=\"matrix-wrap open-detail-table-wrap\" id=\"openDetailWrap\">";
+    out += "</span></h2><div class=\"panel-caption\" id=\"openDetailCaption\" hidden>Seluruh SPK OPEN dari periode import terpilih</div></div><button class=\"btn btn-outline-success reset-open-detail\" type=\"button\" id=\"resetOpenDetail\" hidden disabled aria-hidden=\"true\" tabindex=\"-1\">Reset Filter</button></div><div class=\"panel-body\"><div class=\"matrix-wrap open-detail-table-wrap\" id=\"openDetailWrap\">";
     out += "<div class=\"day-empty\" id=\"openDetailEmpty\" hidden>Tidak ada SPK OPEN pada tanggal yang dipilih</div><table class=\"detail-table open-detail-table\"><thead><tr><th>No</th><th>No. SPK</th><th>Tanggal SPK</th><th>Durasi</th><th>Status</th></tr></thead><tbody>";
         for (const [i, item] of detailRows.entries()) {
             out += "<tr data-spk-date=\"";

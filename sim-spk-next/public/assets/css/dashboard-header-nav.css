@@ -1,0 +1,373 @@
+/*
+ * SIM-SPK / shared header and navigation dimensions
+ * Reference: Dashboard Kesiapan Irigasi, 25 Dec 2026.
+ * Only affects shell/header/sidebar appearance; no data, routing, or business logic.
+ * Loaded after per-page stylesheets for the legacy Summary/Import/PIC templates.
+ */
+:root {
+  --spk-nav-width: 82px;
+  --spk-nav-header-height: 98px;
+  --spk-nav-green: #008447;
+  --spk-nav-dark: #173c2c;
+  --spk-nav-muted: #949ca2;
+  --spk-nav-border: #e2e8e4;
+}
+
+/* Consistent 82px rail and 98px app header on dashboard routes. */
+html body.app-shell {
+  --shell-rail: var(--spk-nav-width);
+}
+html body.app-shell .sidebar {
+  box-sizing: border-box !important;
+  width: var(--shell-rail) !important;
+  padding: 30px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 20px !important;
+  background: #fff !important;
+  border-right: 1px solid var(--spk-nav-border) !important;
+  box-shadow: none !important;
+}
+html body.app-shell .sidebar-toggle,
+html.sim-spk-reference-locked body.app-shell .sidebar-toggle {
+  box-sizing: border-box !important;
+  flex: 0 0 50px !important;
+  width: 50px !important;
+  min-width: 50px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid var(--spk-nav-border) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  color: var(--spk-nav-green) !important;
+  box-shadow: 0 1px 3px rgba(17,51,34,.035) !important;
+}
+html body.app-shell .sidebar-toggle :is(svg,.lucide-icon-slot svg) {
+  box-sizing: border-box;
+  flex: 0 0 23px !important;
+  width: 23px !important;
+  height: 23px !important;
+  color: inherit !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+}
+html body.app-shell .sidebar .side-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+html body.app-shell .sidebar .side-nav::before {
+  box-sizing: border-box;
+  width: 44px;
+  height: 1px;
+  flex: 0 0 1px;
+  margin: 0 auto 6px;
+  background: #e5eae7;
+  content: "";
+}
+html body.app-shell .sidebar .side-nav-link {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex: 0 0 54px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 54px !important;
+  min-width: 54px !important;
+  max-width: 100% !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--spk-nav-muted) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+html body.app-shell .sidebar .side-nav-link :is(svg,.lucide-icon-slot svg),
+html body.app-shell .sidebar .side-nav-link > .lucide-icon-slot {
+  flex: 0 0 23px !important;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  min-height: 23px !important;
+  color: inherit !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+}
+html body.app-shell .sidebar .side-nav-link:hover:not(.active) {
+  background: #eef7f1 !important;
+  color: var(--spk-nav-green) !important;
+}
+html body.app-shell .sidebar .side-nav-link.active,
+html.sim-spk-reference-locked body.app-shell .sidebar .side-nav-link.active {
+  background: var(--spk-nav-green) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 7px rgba(0,132,71,.12) !important;
+}
+@layer spk-typography {
+  html body.app-shell .sidebar .side-nav-link.active .side-nav-label { color: #fff !important; }
+}
+html body.app-shell .sidebar .side-nav-link.active::before {
+  position: absolute !important;
+  inset: 10px auto 10px -13px !important;
+  width: 4px !important;
+  border-radius: 0 4px 4px 0 !important;
+  background: var(--spk-nav-green) !important;
+  content: "" !important;
+}
+html body.app-shell .sidebar .side-nav-link.active :is(svg,.lucide-icon-slot svg) {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+/* Expanded rail: same icon sizing, with enough room for readable labels. */
+html body.app-shell.sidebar-expanded {
+  --shell-rail: 226px;
+}
+html body.app-shell.sidebar-expanded .sidebar .side-nav-link {
+  flex-basis: 54px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: flex-start !important;
+  gap: 13px !important;
+  padding: 0 15px !important;
+}
+html body.app-shell.sidebar-expanded .sidebar .side-nav-label {
+  display: inline !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body.app-shell.sidebar-expanded .sidebar .side-nav-link.active::before {
+  left: -10px !important;
+}
+html body.app-shell.sidebar-expanded .sidebar-toggle {
+  align-self: center !important;
+}
+
+/* Reference-sized two-sided header: brand left, actions right. */
+html body.app-shell .app-header,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-header,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-header {
+  box-sizing: border-box !important;
+  left: var(--shell-rail) !important;
+  right: 0 !important;
+  min-height: var(--spk-nav-header-height) !important;
+  height: var(--spk-nav-header-height) !important;
+  padding: 12px clamp(22px, 2.65vw, 44px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  background: #fff !important;
+  border-bottom: 1px solid var(--spk-nav-border) !important;
+  box-shadow: none !important;
+}
+html body.app-shell .app-header > .app-brand,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-header > .app-brand,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-header > .app-brand {
+  display: flex !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  gap: 17px !important;
+  text-decoration: none !important;
+}
+html body.app-shell .app-brand-logo,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-logo,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-logo {
+  box-sizing: border-box !important;
+  display: block !important;
+  flex: 0 0 86px !important;
+  width: 86px !important;
+  height: 56px !important;
+  max-width: 86px !important;
+  object-fit: contain !important;
+}
+html body.app-shell .app-brand-copy {
+  min-width: 0 !important;
+  display: block !important;
+}
+html body.app-shell .app-brand-title,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-title,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-title {
+  color: var(--spk-nav-dark) !important;
+  font-family: Inter, ui-sans-serif, system-ui, Arial, sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.35px !important;
+  line-height: 1.25 !important;
+}
+html body.app-shell .app-brand-subtitle,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-subtitle,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-subtitle {
+  color: #000 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  margin-top: 3px !important;
+}
+html body.app-shell .app-header > .app-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+}
+html body.app-shell .app-logout-form { margin: 0 !important; }
+html body.app-shell .app-header .app-action,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-header .app-action,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-header .app-action {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  min-height: 43px !important;
+  height: 43px !important;
+  padding: 0 17px !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border-radius: 8px !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html body.app-shell .app-header .app-action:not(.primary) {
+  background: #fff !important;
+  color: var(--spk-nav-green) !important;
+  border: 1px solid var(--spk-nav-green) !important;
+}
+html body.app-shell .app-header .app-action.primary {
+  background: var(--spk-nav-green) !important;
+  border: 1px solid var(--spk-nav-green) !important;
+  color: #fff !important;
+}
+html body.app-shell .app-header .app-action.primary:hover {
+  background: #006d3c !important;
+}
+html body.app-shell .app-header .app-action :is(svg,.lucide-icon-slot svg),
+html body.app-shell .app-header .app-action > .lucide-icon-slot {
+  box-sizing: border-box !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  color: inherit !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+}
+html body.app-shell .main {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  width: calc(100% - var(--shell-rail)) !important;
+  margin-left: var(--shell-rail) !important;
+}
+html body.app-shell .main:not(.login-main) {
+  padding-top: calc(var(--spk-nav-header-height) + 20px) !important;
+}
+
+/* The legacy Login header uses a different template but the same proportions. */
+html body.login-page .brandbar {
+  box-sizing: border-box !important;
+  min-height: 98px !important;
+  height: 98px !important;
+  padding: 12px clamp(20px, 3vw, 44px) !important;
+  background: #fff !important;
+  border-bottom: 1px solid var(--spk-nav-border) !important;
+}
+html body.login-page .brand-symbol {
+  box-sizing: border-box !important;
+  width: 86px !important;
+  flex: 0 0 86px !important;
+  height: 56px !important;
+  max-height: 56px !important;
+  object-fit: contain !important;
+}
+html body.login-page .brand-copy h1 {
+  color: var(--spk-nav-dark) !important;
+  font-size: 19px !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+}
+html body.login-page .brand-copy p { color: #000 !important; font-size: 14px !important; }
+html body.login-page .brandbar .app-action {
+  box-sizing: border-box !important;
+  height: 43px !important;
+  min-height: 43px !important;
+  padding-inline: 17px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+}
+
+/* Tablet and mobile: keep readable header without horizontal overflow. */
+@media (max-width: 900px) {
+  html body.app-shell:not(.sidebar-expanded) { --shell-rail: 68px; }
+  html body.app-shell .sidebar { padding-inline: 7px !important; }
+  html body.app-shell .sidebar .side-nav-link { width: 52px !important; min-width: 52px !important; height: 52px !important; min-height: 52px !important; flex-basis: 52px !important; }
+  html body.app-shell .app-header,
+  html.sim-spk-reference-locked body.app-shell.reference-admin .app-header,
+  html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-header {
+    padding-inline: 17px !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 767px) {
+  :root { --spk-nav-header-height: 76px; }
+  html body.app-shell, html body.app-shell.sidebar-expanded { --shell-rail: 60px; }
+  html body.app-shell .sidebar { padding: 10px 7px !important; }
+  html body.app-shell .sidebar .side-nav::before { display: none; }
+  html body.app-shell .sidebar-toggle { width: 44px !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important; flex-basis: 44px !important; border-radius: 12px !important; }
+  html body.app-shell .sidebar .side-nav { gap: 7px !important; }
+  html body.app-shell .sidebar .side-nav-link { width: 44px !important; min-width: 44px !important; height: 46px !important; min-height: 46px !important; flex-basis: 46px !important; border-radius: 12px !important; }
+  html body.app-shell .sidebar .side-nav-link.active::before { left: -8px !important; }
+  html body.app-shell.sidebar-expanded .sidebar { width: 210px !important; align-items: stretch !important; }
+  html body.app-shell.sidebar-expanded .sidebar .side-nav-link { width: 100% !important; min-width: 0 !important; height: 46px !important; }
+  html body.app-shell .app-header,
+  html.sim-spk-reference-locked body.app-shell.reference-admin .app-header,
+  html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-header {
+    height: 76px !important; min-height: 76px !important; padding: 8px 12px !important; gap: 8px !important;
+  }
+  html body.app-shell .app-header > .app-brand { gap: 9px !important; }
+  html body.app-shell .app-brand-logo { width: 51px !important; max-width: 51px !important; height: 43px !important; flex-basis: 51px !important; }
+  html body.app-shell .app-brand-title { font-size: 14px !important; line-height: 1.2 !important; }
+  html body.app-shell .app-brand-subtitle { font-size: 10px !important; line-height: 1.25 !important; }
+  html body.app-shell .app-header > .app-actions { gap: 5px !important; }
+  html body.app-shell .app-header .app-action {
+    padding: 0 !important; min-width: 38px !important; width: 38px !important; height: 38px !important; min-height: 38px !important;
+    border-radius: 9px !important;
+  }
+  html body.app-shell .app-header .app-action span:not(.lucide-icon-slot) {
+    position: absolute !important;
+    height: 1px !important; width: 1px !important; overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    white-space: nowrap !important;
+  }
+  html body.app-shell .app-header .app-action :is(svg,.lucide-icon-slot svg) { flex-basis: 18px !important; width: 18px !important; height: 18px !important; }
+  html body.app-shell .main:not(.login-main) { padding-top: 90px !important; }
+}
+@media (max-width: 420px) {
+  html body.app-shell .app-brand-logo { width: 42px !important; max-width: 42px !important; height: 39px !important; flex-basis: 42px !important; }
+  html body.app-shell .app-brand-title { font-size: 12px !important; }
+  html body.app-shell .app-brand-subtitle { font-size: 9px !important; }
+  html body.app-shell .app-header .app-action { width: 34px !important; min-width: 34px !important; }
+}

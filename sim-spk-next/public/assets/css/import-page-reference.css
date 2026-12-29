@@ -1,0 +1,550 @@
+/*
+ * Import Data SPK: visual reference provided 25 Dec 2026.
+ * Scoped exclusively to /import. No changes to business logic, navigation,
+ * upload targets, accessibility or import history actions.
+ * Loaded last after the legacy, reference-scale, theme and polish layers.
+ */
+:root {
+  --spk-import-ink: #202923;
+  --spk-import-muted: #000000;
+  --spk-import-green: #178257;
+  --spk-import-line: #e5eae7;
+  --spk-import-bg: #f7f8f7;
+  --spk-import-radius: 16px;
+  --spk-import-space: 22px;
+}
+
+/* Center the three functional sections at the same width as the example. */
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .main {
+  background: var(--spk-import-bg) !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .main > :is(.page-heading, .upload-form, .panel, .alert) {
+  box-sizing: border-box !important;
+  width: min(100%, 1360px) !important;
+  max-width: 1360px !important;
+  margin-inline: auto !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .page-heading {
+  display: flex !important;
+  align-items: center !important;
+  margin-bottom: 25px !important;
+  min-height: 49px !important;
+}
+/* Align the subtitle with the heading text, not below the icon. */
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .page-heading > div {
+  position: relative !important;
+  padding-left: 52px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .page-heading h1 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  color: var(--spk-import-ink) !important;
+  font-size: 22px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.4px !important;
+  line-height: 1.25 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .page-heading h1 .lucide-heading-icon,
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .page-heading h1 > svg {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+  color: #168158 !important;
+  background: #e9f5ef !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .page-heading p {
+  margin: 3px 0 0 !important;
+  color: var(--spk-import-muted) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+
+/* Pair of upload cards: equal, narrow, with a single common vertical rhythm. */
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .upload-form {
+  margin-bottom: 24px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .upload-layout-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .upload-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 22px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .upload-step {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  min-height: 442px !important;
+  height: 100% !important;
+  padding: 22px 24px 18px !important;
+  background: #fff !important;
+  border: 1px solid var(--spk-import-line) !important;
+  border-radius: var(--spk-import-radius) !important;
+  box-shadow: 0 1px 2px rgba(19,48,34,.02) !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-height: 40px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-file-icon {
+  box-sizing: border-box !important;
+  flex: 0 0 39px !important;
+  width: 39px !important;
+  height: 39px !important;
+  border-radius: 11px !important;
+  background: #f1f4f2 !important;
+  color: #000000 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-file-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-title h2 {
+  margin: 0 !important;
+  color: var(--spk-import-ink) !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.2px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-title > span {
+  display: block !important;
+  margin-top: 3px !important;
+  color: #000000 !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-description {
+  margin: 12px 0 16px !important;
+  min-height: auto !important;
+  color: #000000 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .file-picker {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 154px !important;
+  width: 100% !important;
+  height: 154px !important;
+  min-height: 154px !important;
+  gap: 8px !important;
+  padding: 16px !important;
+  background: #f5fbf7 !important;
+  border: 1.5px dashed #c4ddd0 !important;
+  border-radius: 13px !important;
+  cursor: pointer !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .file-picker:hover,
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .file-picker:is(:focus-within, .is-dragging) {
+  background: #ecf7f0 !important;
+  border-color: #6ebc95 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .file-picker .cloud-icon {
+  box-sizing: border-box !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 10px !important;
+  margin-bottom: 2px !important;
+  border-radius: 50% !important;
+  background: #e7f5ec !important;
+  color: #148356 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .file-picker strong {
+  color: #1e3026 !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .selected-name {
+  color: #000000 !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Amber upload status, neutral download and small text actions. */
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .file-status {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 34px !important;
+  margin-top: 16px !important;
+  padding: 7px 12px !important;
+  gap: 8px !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: #fff8ec !important;
+  color: #b78019 !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .file-status .status-symbol {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  border: 1px solid currentColor !important;
+  border-radius: 50% !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .file-status.has-file {
+  background: #ecf8f0 !important;
+  color: #14784c !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .sample-link {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  height: 40px !important;
+  gap: 8px !important;
+  margin-top: 15px !important;
+  padding: 0 14px !important;
+  border: 1px solid #e4e8e5 !important;
+  border-radius: 10px !important;
+  background: #fbfbfb !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .sample-link:hover {
+  border-color: #b9d9c8 !important;
+  background: #f3faf6 !important;
+  color: var(--spk-import-green) !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .sample-link .action-icon {
+  width: 15px !important;
+  height: 15px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  min-height: 37px !important;
+  margin-top: auto !important;
+  padding: 14px 0 0 !important;
+  border: 0 !important;
+  gap: 10px 28px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 28px !important;
+  gap: 6px !important;
+  padding: 2px 5px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  font-weight: 650 !important;
+  white-space: nowrap !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-actions .pick-file {
+  color: #168158 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-actions .reset-file {
+  color: #c84f52 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-actions :is(img,.action-icon) {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* Separate full-width instruction panel, aligned with both card edges. */
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 81px !important;
+  margin-top: 26px !important;
+  padding: 17px 24px !important;
+  gap: 20px !important;
+  border: 1px solid var(--spk-import-line) !important;
+  border-radius: var(--spk-import-radius) !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(19,48,34,.02) !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer > div {
+  display: grid !important;
+  min-width: 0 !important;
+  gap: 3px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer strong {
+  color: #263129 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer span {
+  color: #000000 !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer .process-button {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 0 20px !important;
+  gap: 9px !important;
+  border: 1px solid #168158 !important;
+  border-radius: 10px !important;
+  background: #188255 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer .process-button:hover {
+  background: #126f48 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer .process-button span,
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer .process-button :is(svg,img) {
+  color: #fff !important;
+}
+
+/* History: card title strip, grey table header, small status pill and actions. */
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .main > .panel {
+  overflow: hidden !important;
+  border: 1px solid var(--spk-import-line) !important;
+  border-radius: var(--spk-import-radius) !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(19,48,34,.02) !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .main > .panel > .card-body {
+  padding: 0 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .panel .card-body > .d-flex:first-child {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 63px !important;
+  margin: 0 !important;
+  padding: 18px 24px !important;
+  border-bottom: 1px solid #eff1ef !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .panel h5 {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  color: #252d28 !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  line-height: 1.35 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .panel h5 .lucide-heading-icon {
+  width: 18px !important;
+  height: 18px !important;
+  color: #35473b !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .panel .table-responsive {
+  width: 100% !important;
+  overflow-x: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table {
+  width: 100% !important;
+  margin: 0 !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table th {
+  box-sizing: border-box !important;
+  height: 48px !important;
+  padding: 12px 16px !important;
+  border-bottom: 0 !important;
+  background: #fafafa !important;
+  color: #000000 !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  line-height: 1.35 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .15px !important;
+  white-space: nowrap !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table td {
+  box-sizing: border-box !important;
+  height: 54px !important;
+  padding: 9px 16px !important;
+  border-bottom: 1px solid #edf1ee !important;
+  color: #000000 !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  vertical-align: middle !important;
+  overflow-wrap: anywhere !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table tr > :first-child { padding-left: 22px !important; }
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table tr > :nth-child(n+4) { text-align:center !important; padding-inline:6px !important; font-variant-numeric:tabular-nums; }
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table .badge.text-bg-success {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-height: 25px !important;
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  background: #e8f6ee !important;
+  color: #147c4d !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table .history-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table .history-action {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 33px !important;
+  height: 33px !important;
+  padding: 0 10px !important;
+  border: 1px solid #e5e9e6 !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  color: #3d4840 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table .history-action.delete-import-button {
+  border-color: #f4dcdd !important;
+  background: #fff8f8 !important;
+  color: #c64d52 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table .history-action:hover {
+  border-color: #b9d9c8 !important;
+  background: #f5faf7 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table .history-action.delete-import-button:hover {
+  background: #ffeff0 !important;
+  border-color: #eabec1 !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table .history-action :is(svg, img) {
+  width: 15px !important;
+  height: 15px !important;
+}
+:is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .panel .pagination {
+  margin: 14px 20px !important;
+}
+
+/* Tablet / phone: two cards become one, preserving usable hit targets. */
+@media (max-width: 767px) {
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .main > :is(.page-heading, .upload-form, .panel, .alert) {
+    width: 100% !important;
+  }
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .page-heading {
+    margin-bottom: 18px !important;
+  }
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .page-heading h1 {
+    font-size: 20px !important;
+  }
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .upload-card-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .upload-step {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 18px !important;
+  }
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .step-actions {
+    margin-top: 8px !important;
+  }
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer {
+    margin-top: 16px !important;
+    padding: 16px 18px !important;
+    flex-wrap: wrap !important;
+  }
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer .process-button {
+    margin-left: auto !important;
+  }
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .history-table {
+    min-width: 820px !important;
+  }
+}
+@media (max-width: 420px) {
+  :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-import .process-footer .process-button {
+    width: 100% !important;
+  }
+}
+
+/* Align Import title, both Excel upload cards, the Process Data panel,
+   and Import History at one centered width. Visual change only. */
+:is(html, html.sim-spk-reference-locked)
+body.app-shell.reference-admin.reference-import
+.main > :is(.upload-form, .panel, .alert) {
+  box-sizing: border-box !important;
+  width: min(100%, 1360px) !important;
+  max-width: 1360px !important;
+  margin-inline: auto !important;
+}
+:is(html, html.sim-spk-reference-locked)
+body.app-shell.reference-admin.reference-import
+.main > .page-heading {
+  width: min(100%, 1360px) !important;
+  max-width: 1360px !important;
+  margin-inline: auto !important;
+}
+:is(html, html.sim-spk-reference-locked)
+body.app-shell.reference-admin.reference-import
+.upload-card-grid {
+  width: min(100%, 1360px) !important;
+  max-width: 1360px !important;
+  margin-inline: auto !important;
+}
+@media (max-width: 767px) {
+  :is(html, html.sim-spk-reference-locked)
+  body.app-shell.reference-admin.reference-import
+  .main > :is(.upload-form, .panel, .alert, .page-heading) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

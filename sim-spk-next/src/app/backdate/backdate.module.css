@@ -1,0 +1,1101 @@
+@layer spk-typography {
+  .root .statsGrid .statLabel {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+  }
+  .root .distributionFooter .legendItem :is(.legendLabel, small) {
+    font-weight: 700 !important;
+  }
+  .root .recapCard .scroll th > button.recapLink {
+    display: block !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font: inherit !important;
+    letter-spacing: inherit !important;
+    text-align: left !important;
+    text-wrap: inherit !important;
+    white-space: normal !important;
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  .root .recapCard .scroll th > button.recapLink:is(:hover, :focus-visible) {
+    color: #126743 !important;
+  }
+  .root .tableCard .scroll thead th { font-size: 10.5px !important; }
+  .root .tableCard .scroll tbody :is(th, td),
+  .root .tableCard .scroll :is(.percentBadge, .dayBadge) { font-size: 12px !important; }
+  .root { font-family: var(--font-family-ui) !important; font-size: var(--font-body) !important; }
+  .headingWrap h1, .recapHeading h2 {
+    font-size: var(--font-page-title) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+  .card h2, .chartHeader h3, .recapCardHeader h3, .summaryHeading, .chartSectionHeading h2 {
+    font-size: var(--font-card-title) !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+  }
+  .root .statsGrid .statValue {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    color: #166534 !important;
+  }
+  .root .statsGrid .statUnit { color: inherit !important; }
+  .statLabel, .statNote, .sourceText, .chartHeader p, .chartFootnote,
+  .chartEmpty, .legendItem, .legendItem small, .recapCount, .recapHeading p,
+  .percentBadge, .dayBadge, .loadingCompact {
+    font-size: var(--font-caption) !important;
+    line-height: 1.5 !important;
+  }
+  .legendItem strong { font-size: var(--font-caption) !important; font-weight: 600 !important; }
+  .chartHeader h3 { font-size: 16px !important; line-height: 1.4 !important; }
+}
+
+/* Backdate content styling. The surrounding shell is shared with Summary,
+   Upload Data and Admin per Bagian through app-shell.css. */
+.root {
+  min-height: 100vh;
+  color: #17251f;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.root * { box-sizing: border-box; }
+.content {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.headingWrap {
+  margin-bottom: 0 !important;
+  display: block;
+}
+.headingWrap h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -.5px;
+  line-height: 1.25;
+  color: #173e2e;
+}
+.headingWrap p { margin: 5px 0 0; }
+.card {
+  min-width: 0;
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #e0e9e5;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(26,57,44,.045);
+}
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.3;
+  color: #173e2e;
+}
+.card p { margin-bottom: 0; }
+.card input {
+  display: block;
+  width: min(100%, 370px);
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #d2e1db;
+  border-radius: 10px;
+  background: #fff;
+  color: #17251f;
+  font-size: 13px;
+}
+.card input:focus-visible { outline: 2px solid #71b79a; outline-offset: 1px; }
+.scroll {
+  width: 100%;
+  max-width: 100%;
+  max-height: 460px;
+  margin-top: 10px;
+  overflow: auto;
+  border: 1px solid #e2eae7;
+  border-radius: 12px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+  white-space: nowrap;
+  text-align: left;
+}
+.scroll th, .scroll td {
+  padding: 10px 13px;
+  border-bottom: 1px solid #e8efec;
+  color: #314a40;
+  text-align: left;
+  vertical-align: middle;
+}
+.scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #edf5f2;
+  color: #315546;
+  font-size: 12.5px;
+  font-weight: 750;
+}
+.scroll tbody tr:nth-child(even) { background: #f8faf9; }
+.scroll tbody tr:hover { background: #f1f7f4; }
+.scroll tbody tr:last-child td { border-bottom: 0; }
+.sourceText { font-size: 13px; line-height: 1.5; color: #667971; }
+.error { color: #ab2929; margin: 0; }
+@media (max-width: 767px) {
+  .content { gap: 12px; }
+  .headingWrap h1 { font-size: 21px; }
+  .card { padding: 14px 12px; border-radius: 14px; }
+  .card h2 { font-size: 16px; }
+  .scroll th, .scroll td { padding: 9px 11px; }
+}
+
+/* Backdate visualizations use the same compact GGF card language as Summary. */
+.summarySection, .chartsSection { min-width: 0; }
+.summaryHeading {
+  margin: 0 0 11px;
+  color: #173e2e;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 84px;
+  padding: 13px 14px;
+  background: #fff;
+  border: 1px solid #dfe9e5;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(24,65,48,.03);
+}
+.statIcon {
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #fff;
+  background: #308562;
+}
+.statBlue { background: #238fb5; }
+.statYellow { background: #bd9140; }
+.statCopy { display: grid; min-width: 0; gap: 3px; }
+.statLabel { color: #60766b; font-size: 11px; line-height: 1.35; font-weight: 650; }
+.statValue { color: #173e2e; font-size: clamp(17px, 1.6vw, 23px); font-weight: 750; letter-spacing: -.45px; line-height: 1.12; white-space: nowrap; }
+.statNote { color: #82928a; font-size: 9px; line-height: 1.35; }
+.chartSectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 2px 0 10px;
+  color: #308562;
+}
+.chartSectionHeading h2 { margin: 0; font-size: 18px; font-weight: 750; color: #173e2e; }
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.chartCard {
+  min-width: 0;
+  padding: 0 0 14px;
+  background: #fff;
+  border: 1px solid #dfe9e5;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px rgba(26,57,44,.035);
+  overflow: hidden;
+}
+.chartHeader { position: relative; margin: 0 18px 13px; padding: 17px 0 11px 16px; border-bottom: 1px solid #e7eeeb; }
+.chartHeader::before { position: absolute; top: 17px; bottom: 11px; left: 0; width: 3px; background: #00a863; border-radius: 2px; content: ''; }
+.chartHeader h3 { color: #173e2e; font-size: 16px; font-weight: 750; line-height: 1.35; margin: 0 0 3px; }
+.chartHeader p { margin: 0; color: #7b8c84; font-size: 11px; line-height: 1.4; }
+.distributionBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 18px 10px;
+  align-items: center;
+}
+.doughnutWrap { position: relative; min-width: 0; height: 267px; }
+.doughnutWrap canvas { display: block; max-width: 100%; }
+.chartLegend { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  min-width: 0;
+  color: #375748;
+  font-size: 12.5px;
+}
+.legendDot { width: 9px; height: 9px; border-radius: 50%; }
+.legendLabel { min-width: 0; white-space: nowrap; }
+.legendItem strong { font-size: 15px; color: #183d2e; font-weight: 750; text-align: right; }
+.legendItem small { grid-column: 2 / 4; color: #7d9187; font-size: 11px; }
+.horizontalChartScroll { width: 100%; max-height: 465px; overflow: auto; scrollbar-width: thin; scrollbar-color: #bdd2c8 transparent; }
+.horizontalChartCanvas { position: relative; width: 100%; min-width: 415px; padding: 0 10px 0 7px; }
+.horizontalChartCanvas canvas { display: block; }
+
+.chartFootnote { margin: 10px 2px 0; color: #73877d; font-size: 11px; line-height: 1.5; }
+.chartEmpty { display: grid; min-height: 170px; padding: 18px; margin: 0; place-items: center; color: #7b8c84; font-size: 12px; text-align: center; }
+
+@media(max-width: 1100px) {
+  .statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chartGrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media(max-width: 767px) {
+  .statsGrid { gap: 9px; }
+  .stat { min-height: 78px; padding: 10px; gap: 8px; }
+  .statIcon { width: 33px; height: 33px; flex-basis: 33px; }
+  .statValue { font-size: 18px; }
+  .statNote { font-size: 9px; }
+  .chartCard { border-radius: 14px; }
+  .chartHeader { margin-inline: 13px; }
+  .chartHeader h3 { font-size: 15px; }
+  .distributionBody { padding-inline: 14px; }
+  .doughnutWrap { height: 235px; }
+}
+@media(max-width: 480px) {
+  .stat { align-items: flex-start; gap: 7px; }
+  .statIcon { flex-basis: 30px; width: 30px; height: 30px; }
+  .statLabel { font-size: 10px; }
+  .statValue { font-size: 16px; }
+  .doughnutWrap { height: 225px; }
+}
+@media(prefers-reduced-motion: reduce) { .chartCard { transition: none; } }
+
+/* Dashboard Kesiapan Irigasi visual reference. Presentation only. */
+.root { color: #263b32; background: transparent; }
+.content { gap: 17px; }
+.headingWrap h1 { color: #173c2c; font-size: 24px; font-weight: 700; }
+.card, .chartCard, .stat {
+  border: 1px solid #e0e6e2;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(27,59,43,.04);
+}
+.card, .chartCard { border-radius: 15px; }
+.card h2, .summaryHeading, .chartSectionHeading h2,
+.chartHeader h3 { color: #173c2c; font-weight: 700; }
+.card h2, .chartSectionHeading h2, .summaryHeading { font-size: 17px; }
+.chartSectionHeading { color: #1cc25c; }
+.chartHeader { margin-inline: 18px; padding: 16px 0 12px 20px; border-color: #e9eeeb; }
+.chartHeader::before {
+  top: 23px; left: 0; bottom: auto; width: 9px; height: 9px;
+  border-radius: 50%; background: #16ba58;
+}
+.chartHeader h3 { font-size: 17px; }
+.chartHeader p, .statLabel, .sourceText { color: #76817b; }
+.stat { min-height: 87px; border-radius: 12px; }
+.statIcon { background: #008447; border-radius: 10px; }
+.statBlue { background: #1753d5; }
+.statYellow { background: #ffbf19; }
+.statValue { color: #173c2c; font-weight: 750; }
+.statLabel { font-size: 12px; }
+.statNote { font-size: 10px; }
+.chartLegend, .legendItem { color: #263b32; }
+.legendItem strong { color: #173c2c; }
+.legendItem small { color: #76817b; }
+.scroll { border-color: #e0e6e2; }
+.scroll th { background: #edf7f0; color: #173c2c; font-size: 12px; font-weight: 700; }
+.scroll td { color: #263b32; font-size: 12px; }
+.scroll tbody tr:nth-child(even) { background: #f9fbfa; }
+.scroll tbody tr:hover { background: #f0f9f3; }
+.card input { border-color: #dbe5dd; border-radius: 8px; color: #263b32; }
+.card input:focus-visible { outline-color: #008447; }
+@media (max-width: 767px) {
+  .headingWrap h1 { font-size: 21px; }
+  .card, .chartCard { border-radius: 12px; }
+  .statLabel { font-size: 11px; }
+}
+
+/* Shared card / typography scale, matching Import and Admin per Bagian.
+   This section affects presentation only; chart datasets and calculations stay
+   untouched. */
+.content { gap: 16px; }
+.headingWrap h1 {
+  font-size: 24px;
+  line-height: 1.27;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+.headingWrap .sourceText { margin-top: 5px; font-size: 13px; line-height: 1.5; }
+.card,
+.chartCard,
+.stat {
+  border-color: #dfe8e2;
+  box-shadow: 0 1px 4px rgba(22,57,39,.045);
+}
+.card,
+.chartCard { border-radius: 15px; }
+.card { padding: 18px; }
+.card h2 {
+  margin-bottom: 13px;
+  color: #173c2c;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -.25px;
+}
+.summaryHeading,
+.chartSectionHeading h2 {
+  margin-bottom: 12px;
+  color: #173c2c;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.chartSectionHeading { gap: 9px; margin: 1px 0 12px; }
+.statsGrid { gap: 12px; }
+.stat { min-height: 86px; padding: 14px; gap: 10px; }
+.statIcon { flex-basis: 38px; width: 38px; height: 38px; }
+.statLabel { color: #6e8178; font-size: 12px; font-weight: 650; }
+.statValue { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.18; }
+.statNote { color: #7c8e84; font-size: 11px; line-height: 1.35; }
+.chartGrid { gap: 16px; }
+.chartHeader { margin: 0 18px 12px; padding: 16px 0 11px 18px; }
+.chartHeader::before { top: 22px; }
+.chartHeader h3 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.chartHeader p { font-size: 12px; line-height: 1.5; }
+.chartFootnote { font-size: 12px; line-height: 1.5; }
+.legendItem { font-size: 13px; }
+.legendItem strong { font-size: 14px; }
+.legendItem small { font-size: 11px; }
+.scroll { border-color: #e3eae5; border-radius: 12px; }
+.scroll table { font-size: 13px; }
+.scroll th,
+.scroll td { padding: 11px 13px; font-size: 13px; line-height: 1.5; }
+.scroll th { background: #edf7f0; font-size: 12.5px; font-weight: 700; }
+.sourceText { font-size: 13px; line-height: 1.5; color: #6e8178; }
+.card input {
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+@media (max-width: 767px) {
+  .content { gap: 15px; }
+  .headingWrap h1 { font-size: 21px; }
+  .card { padding: 15px; }
+  .card h2,
+  .summaryHeading,
+  .chartSectionHeading h2 { font-size: 17px; }
+  .chartHeader { margin: 0 15px 12px; padding-top: 15px; }
+  .chartHeader h3 { font-size: 17px; }
+  .stat { padding: 12px; gap: 9px; }
+  .statNote { font-size: 10px; }
+  .scroll th, .scroll td { padding: 10px 12px; }
+}
+@media (max-width: 440px) {
+  .statsGrid { grid-template-columns: minmax(0, 1fr); }
+  .stat { align-items: center; }
+}
+
+
+/* SPK Backdate reference (2026-12-25)
+   Matches the compact Import / PIC page rhythm. Presentation only. */
+.content {
+  box-sizing: border-box;
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  gap: 24px;
+}
+.headingWrap {
+  margin: 0 0 -2px !important;
+}
+.headingWrap h1 {
+  color: #222c25;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -.35px;
+  line-height: 1.27;
+}
+.headingWrap .sourceText {
+  color: #8a938e;
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 4px 0 0;
+}
+.summaryHeading,
+.chartSectionHeading h2 {
+  margin: 0 0 13px;
+  color: #26302a;
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -.15px;
+  line-height: 1.35;
+}
+.summarySection,
+.chartsSection {
+  display: block;
+  min-width: 0;
+}
+.statsGrid {
+  gap: 16px;
+}
+.stat {
+  gap: 12px;
+  min-width: 0;
+  min-height: 91px;
+  padding: 16px;
+  border: 1px solid #eef0ed;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(24, 48, 36, .025);
+}
+.statIcon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #eaf5ef;
+  color: #168357;
+}
+.statIcon svg { width: 20px; height: 20px; }
+.statGold { background: #fffaec !important; color: #d49b20 !important; }
+.statBlue { background: #edf3ff !important; color: #477fce !important; }
+.statYellow { background: #fff3e8 !important; color: #e59c5b !important; }
+.statCopy { gap: 3px; }
+.statLabel {
+  color: #88918b;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.statValue {
+  color: #202a24;
+  font-size: clamp(19px, 1.55vw, 25px);
+  line-height: 1.2;
+  font-weight: 780;
+  letter-spacing: -.45px;
+}
+.statNote { color: #909a93; font-size: 10.5px; line-height: 1.35; }
+
+.chartSectionHeading {
+  gap: 9px;
+  color: #168357;
+  margin: 0 0 13px;
+}
+.chartSectionHeading svg { width: 16px; height: 16px; }
+.chartSectionHeading h2 { margin-bottom: 0; }
+.chartGrid { grid-template-columns: minmax(260px, .8fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; min-width: 0; }
+.chartCard {
+  min-width: 0;
+  padding: 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #edf0ed;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(24, 48, 36, .025);
+}
+.chartHeader {
+  flex-shrink: 0;
+  margin: 0 16px 12px;
+  padding: 18px 0 0 14px;
+  border-bottom: 0;
+}
+.chartHeader::before {
+  top: 26px;
+  bottom: auto;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #179a64;
+}
+.chartHeader h3 {
+  margin: 0 0 6px;
+  color: #26302a;
+  font-size: 14.5px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -.15px;
+}
+.chartHeader p { color: #939b96; font-size: 11px; line-height: 1.45; }
+.distributionBody {
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  align-content: center;
+  gap: 18px;
+  align-items: center;
+  padding: 2px 20px 0;
+}
+.doughnutWrap { height: 225px; }
+.chartLegend { gap: 13px; }
+.legendItem {
+  column-gap: 4px;
+  row-gap: 2px;
+  color: #596760;
+  font-size: 11.5px;
+}
+.legendDot { width: 8px; height: 8px; }
+.legendItem strong { color: #27362e; font-size: 12px; font-weight: 750; }
+.legendItem small { color: #9ba39d; font-size: 10px; }
+.distributionFooter { padding-inline: 6% 4%; }
+.distributionFooter .chartLegend {
+  padding: 0;
+  align-items: stretch;
+}
+.distributionFooter .legendItem {
+  display: grid;
+  grid-template-columns: 9px 5.5em max-content 1fr;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.distributionFooter .legendItem small {
+  grid-column: 3;
+  margin: 0;
+  text-align: left;
+}
+.distributionFooter .legendItem strong {
+  grid-column: 4;
+  text-align: right;
+  white-space: nowrap;
+}
+.horizontalChartScroll {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  max-height: 375px;
+  padding: 0 8px 0 6px;
+  overflow-y: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d7e3db transparent;
+}
+.horizontalChartCanvas { min-width: 0; padding: 0; }
+
+.chartCard:is(.adminChart, .sectionChart) {
+  background: #fff;
+  border: 1px solid #e1e9e3;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgb(32 65 44 / 6%), 0 2px 4px rgb(32 65 44 / 3%);
+}
+.adminChart .chartHeader::before { background: #13818f; }
+.sectionChart .chartHeader::before { background: #d94445; }
+:is(.adminChart, .sectionChart) .horizontalChartScroll {
+  width: 100%;
+  padding-inline: 14px 18px;
+}
+
+.chartFootnote { margin: 8px 3px 0; font-size: 10px; color: #929d95; }
+
+/* A compact report table with horizontal scrolling on smaller screens. */
+.recapGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+@media (min-width: 1051px) {
+  .chartGrid {
+    /* Preserve the existing 375px viewport plus 8px bottom spacing budget. */
+    grid-template-rows: auto 383px;
+    row-gap: 0;
+  }
+  .chartCard {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding-bottom: 16px;
+  }
+  .horizontalChartScroll { max-height: none; }
+  .distributionBody { padding: 0 6px; }
+  .doughnutWrap { width: 100%; max-width: 260px; height: auto; aspect-ratio: 1; justify-self: center; }
+  .chartLegend { padding-inline: 4px; gap: 12px; }
+  .legendItem { display: grid; grid-template-columns: 8px max-content 1fr; column-gap: 7px; }
+  .legendItem small { grid-column: 3; margin-inline-start: 4px; }
+}
+@media (max-width: 1050px) {
+  .recapGrid { grid-template-columns: minmax(0, 1fr); }
+}
+.tableCard {
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #edf0ed;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(24, 48, 36, .025);
+}
+.tableCard h2 {
+  margin: 0;
+  padding: 19px 18px 15px;
+  color: #253028;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.1px;
+  line-height: 1.3;
+}
+.tableCard .scroll {
+  width: 100%;
+  max-height: 350px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+.tableCard .scroll table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.tableCard .scroll th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 40px;
+  padding: 11px 5px;
+  border-bottom: 1px solid #edf0ed;
+  background: #f7f8f7;
+  color: #8a938d;
+  font-size: 10.5px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: .25px;
+  text-transform: uppercase;
+}
+.tableCard .scroll td {
+  height: 43px;
+  padding: 11px 5px;
+  border-bottom: 1px solid #f0f2ef;
+  background: #fff;
+  color: #535e56;
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.4;
+}
+.tableCard .scroll tbody tr:nth-child(even) { background: #fff; }
+.tableCard .scroll tbody tr:hover td { background: #f8fbf9; }
+.tableCard .scroll tbody tr:last-child td { border-bottom: 0; }
+.recapGrid .scroll th {
+  padding: 8px 4px;
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.recapGrid .scroll td {
+  padding: 8px 4px;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+.recapGrid .percentBadge {
+  padding: 3px 5px;
+  font-size: 10px;
+}
+.tableCard .sourceText {
+  margin: 0;
+  padding: 12px 16px 14px;
+  border-top: 1px solid #f0f2ef;
+  color: #959d97;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.percentBadge,
+.dayBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.badgeLow,
+.dayBadge { color: #26986a; background: #e8f6ee; }
+.badgeMedium { color: #b48729; background: #fff8e8; }
+.badgeHigh { color: #ca5c62; background: #fff0f1; }
+.detailCard.tableCard .scroll {
+  --detail-head: 40px;
+  --detail-row: 44px;
+  max-height: calc(var(--detail-head) + 7 * var(--detail-row));
+  scroll-padding-top: var(--detail-head);
+  scroll-snap-type: y proximity;
+}
+.detailCard.tableCard .scroll thead th { height: var(--detail-head); }
+.detailCard.tableCard .scroll tbody tr { scroll-snap-align: end; }
+.detailCard.tableCard .scroll tbody td {
+  height: var(--detail-row);
+  padding-block: 4px;
+  vertical-align: middle;
+}
+.detailCard.tableCard .scroll table { min-width: 880px; }
+.detailCard.tableCard .scroll :is(th, td) { box-sizing: border-box; padding-inline: 12px; }
+.detailCard.tableCard .scroll :is(th, td):first-child { padding-left: 18px; }
+.detailCard .scroll thead th:nth-child(1) { width: 18%; }
+.detailCard .scroll thead th:nth-child(2) { width: 16%; }
+.detailCard .scroll thead th:nth-child(3) { width: 24%; }
+.detailCard.tableCard .scroll :is(th, td):nth-child(n+4) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .detailCard.tableCard .scroll :is(th, td):first-child { padding-left: 14px; }
+}
+.detailCard { scroll-margin-top: 110px; }
+.horizontalChartCanvas canvas { cursor: pointer; }
+.recapLink {
+  display: block;
+  width: 100%;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #126743;
+  font: inherit;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  text-decoration: none;
+}
+.recapLink:hover { color: #07452b; }
+.detailFilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.detailFilter .recapLink { width: auto; font-weight: 600; }
+.detailHeader { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 0 18px 15px; }
+.detailHeader h2 { padding: 17px 0 12px; }
+.detailSearch { display: inline-flex; align-items: center; gap: 7px; width: min(100%, 340px); border: 1px solid #e9eeea; border-radius: 9px; padding: 0 11px; background: #fff; color: #9ca8a0; }
+.detailSearch:focus-within { border-color: #8bbda0; box-shadow: 0 0 0 2px #16835715; }
+.detailSearch input,
+.detailCard .detailSearch input {
+  min-width: 0;
+  width: 100%;
+  height: 35px;
+  min-height: 35px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  background: transparent;
+  font-size: 12px;
+  color: #34453b;
+}
+.detailSearch input:focus-visible { outline: none; }
+.detailSearch input::placeholder { color: #a4ada6; }
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-top: 1px solid #edf0ed;
+  font-size: 12px;
+}
+.pager span { margin-right: auto; }
+.pager button {
+  padding: 5px 9px;
+  border: 1px solid #dce6df;
+  border-radius: 6px;
+  background: white;
+  color: #176740;
+  font: inherit;
+  cursor: pointer;
+}
+.pager button:disabled { color: #717b75; cursor: default; }
+
+@media (max-width: 1050px) {
+  .statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chartGrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .content { gap: 19px; padding-bottom: 28px; }
+  .headingWrap h1 { font-size: 21px; }
+  .statsGrid { gap: 10px; }
+  .stat { min-height: 85px; padding: 12px; gap: 9px; }
+  .statIcon { flex-basis: 35px; width: 35px; height: 35px; }
+  .statValue { font-size: 19px; }
+  .statNote { font-size: 10px; }
+  .chartHeader { margin-inline: 14px; }
+  .tableCard h2 { padding: 15px 14px 13px; }
+  .detailHeader { padding-inline: 14px; }
+  .distributionBody { padding-inline: 14px; }
+}
+@media (max-width: 480px) {
+  .statsGrid { grid-template-columns: minmax(0, 1fr); }
+  .stat { min-height: 76px; }
+  .doughnutWrap { height: 205px; }
+}
+
+/* High-contrast Backdate copy: black replaces only neutral grays.
+   Keep the color-coded percentage/day badges and icon accents intact. */
+.root :is(.sourceText, .statLabel, .statNote, .chartHeader p,
+  .legendItem, .legendItem strong, .legendItem small,
+  .chartFootnote, .chartEmpty, .tableCard h2, .summaryHeading,
+  .chartSectionHeading h2, .headingWrap h1) {
+  color: #000 !important;
+}
+.root .scroll :is(th, td),
+.root .tableCard .scroll :is(th, td),
+.root .tableCard .sourceText,
+.root .detailSearch input,
+.root .card input {
+  color: #000 !important;
+}
+.root :is(.detailSearch input, .card input)::placeholder {
+  color: #000 !important;
+  opacity: 1;
+}
+
+/* Compact inline placeholder: same understated card rhythm as Import/PIC.
+   This is present in SSR markup, before the API and client JS finish. */
+.loadingCompact {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: 44px;
+  width: max-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e2e9e5;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(25, 58, 42, .04);
+  color: #111;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.loadingSpinner {
+  display: inline-block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #dcebe3;
+  border-top-color: #008447;
+  border-radius: 50%;
+  animation: spk-backdate-loading-spin .85s linear infinite;
+}
+@keyframes spk-backdate-loading-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loadingSpinner { animation: none; }
+}
+
+/* Avoid flashing a misleading Login Admin button before session is known. */
+.authPending {
+  box-sizing: border-box;
+  min-width: 110px;
+  pointer-events: none;
+  border-color: #e0e7e2 !important;
+  background: #f5f8f6 !important;
+  color: #31483a !important;
+  opacity: .82;
+}
+
+/* Compact horizontal KPI cards matching Summary. */
+.statsGrid { gap: 8px; }
+.statsGrid .stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 71px;
+  padding: 8px 10px;
+  border: 1px solid #dce3e0;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(27, 59, 43, .04);
+}
+.statsGrid .statIcon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #eaf6ef;
+  color: #008447;
+}
+.statsGrid .statIcon svg { width: 21px; height: 21px; stroke-width: 1.9; }
+.statsGrid .statLabel { flex: 1 1 auto; min-width: 0; font-weight: 400; }
+.statsGrid .statValue {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #166534;
+  text-align: right;
+  letter-spacing: -.35px;
+}
+.statsGrid .statUnit { font-size: 13px; letter-spacing: 0; }
+
+/* Rekap SPK: spacious report cards with a shared row-label column. */
+.recapSection { min-width: 0; }
+.recapHeading { margin: 3px 0 22px; }
+.recapHeading h2 {
+  margin: 0 0 7px;
+  color: #16191f;
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+.recapHeading p { margin: 0; color: #000; font-size: 14px; line-height: 1.5; }
+.recapSection .recapGrid {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 24px;
+  align-items: start;
+}
+.recapSection .recapCard {
+  padding: 0 20px 20px;
+  border: 1px solid #e1e5eb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 3px rgba(24, 32, 45, .035);
+}
+.recapCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 23px 0 21px;
+}
+.recapCardHeader h3 {
+  margin: 0;
+  color: #16191f;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -.2px;
+}
+.recapCount {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #e5f6ec;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.root .recapCard .scroll {
+  --head-height: 50px;
+  --row-height: 46px;
+  max-height: calc(var(--head-height) + 8 * var(--row-height));
+  scroll-padding-top: var(--head-height);
+  scroll-snap-type: y proximity;
+  border-radius: 0;
+}
+.root .recapCard .scroll tbody tr { scroll-snap-align: end; }
+.root .recapCard .scroll:focus-visible {
+  outline: 2px solid #91ad9e;
+  outline-offset: 3px;
+}
+.root .recapCard .scroll table { table-layout: fixed; width: 100%; min-width: 0; }
+.root .recapCard:first-child thead th:first-child { width: 28%; }
+.root .recapCard:first-child thead th:nth-child(2) { width: 12%; }
+.root .recapCard:first-child thead th:nth-last-child(2) { width: 15%; }
+.root .recapCard:first-child thead th:last-child { width: 13%; }
+.root .recapCard:nth-child(2) thead th:first-child { width: 13%; }
+.root .recapCard:nth-child(2) thead th:nth-child(2) { width: 16%; }
+.root .recapCard:nth-child(2) thead th:nth-child(3) { width: 15%; }
+.root .recapCard thead th:nth-last-child(2) { width: 13%; }
+.root .recapCard thead th:last-child { width: 12%; }
+.root .recapCard .scroll thead th,
+.root .recapCard .scroll tbody :is(th, td) {
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  vertical-align: middle;
+  color: #000 !important;
+}
+.root .recapCard .scroll tr > :nth-child(2),
+.root .recapCard .scroll tr > :nth-last-child(-n+6) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.root .recapCard .scroll thead th {
+  height: var(--head-height);
+  white-space: pre-line;
+  padding: 6px 3px;
+  border-bottom: 1px solid #e5e8ed;
+  background: #f7f8fa;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .15px;
+}
+.root .recapCard .scroll tbody :is(th, td) {
+  height: var(--row-height);
+  padding: 4px 3px;
+  border-bottom: 1px solid #edf0f3;
+  background: #fff;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.root .recapCard .scroll tr > :first-child { padding-inline: 4px; text-align: left; }
+.root .recapCard .scroll tbody th[scope="row"] {
+  position: static;
+  background: #f7f8fa;
+  font-weight: 450;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.root .recapCard .scroll tbody tr:hover :is(th, td) { background: #f3f5f7; }
+.root .recapCard .scroll tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.root .recapCard .percentBadge { min-height: 25px; max-width: 100%; padding: 4px; font-weight: 600; white-space: normal; }
+.recapCard .percentBadge { color: #000 !important; }
+.recapCard .badgeLow { background: #72edaa; }
+.recapCard .badgeMedium { background: #ffdf56; }
+.recapCard .badgeHigh { background: #ff8989; }
+.root .recapCard .sourceText {
+  margin: 20px -20px -20px;
+  padding: 15px 20px;
+  border-top: 1px solid #edf0f3;
+  background: #f8f9fb;
+  color: #000 !important;
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (max-width: 1150px) {
+  .recapSection .recapGrid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 767px) {
+  .recapHeading { margin-bottom: 17px; }
+  .recapHeading h2 { font-size: 22px; }
+  .recapHeading p { font-size: 13px; }
+  .recapSection .recapCard { padding: 0 14px 14px; border-radius: 13px; }
+  .recapCardHeader { padding: 18px 0; }
+  .recapCardHeader h3 { font-size: 16px; }
+  .recapCount { font-size: 11px; padding: 4px 8px; }
+  .root .recapCard .sourceText { margin: 16px -14px -14px; padding: 12px 14px; }
+}
+

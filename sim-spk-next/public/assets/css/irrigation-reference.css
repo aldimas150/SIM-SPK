@@ -1,0 +1,385 @@
+/*
+ * SIM-SPK visual theme: Dashboard Kesiapan Irigasi reference (25 Dec 2026).
+ * Presentation only. No routes, data calculations or interactions are changed.
+ * Imported by the App Router and loaded last by LegacyClient because legacy
+ * views dynamically insert additional high-specificity stylesheets.
+ */
+:root {
+  --ir-green: #008447;
+  --ir-green-hover: #006d3c;
+  --ir-chart-green: #1cc25c;
+  --ir-dark: #173c2c;
+  --ir-text: #263b32;
+  --ir-muted: #76817b;
+  --ir-line: #e0e6e2;
+  --ir-surface: #fff;
+  --ir-page: #f9fbfa;
+  --ir-soft: #edf8f1;
+  --ir-blue: #1753d5;
+  --ir-yellow: #ffd11f;
+  --ir-orange: #ff9638;
+  --ir-red: #ef4347;
+  --ggf-green: var(--ir-green);
+  --ggf-green-dark: var(--ir-green-hover);
+  --ggf-light-green: var(--ir-chart-green);
+  --ggf-green-soft: var(--ir-soft);
+  --ggf-green-pale: #f6faf6;
+  --ggf-line: var(--ir-line);
+  --ggf-page: var(--ir-page);
+  --ggf-ink: var(--ir-text);
+  --ggf-muted: var(--ir-muted);
+  --ggf-gray-text: var(--ir-text);
+  --close-ontime: var(--ir-chart-green);
+  --close-3-7-days: var(--ir-yellow);
+  --close-over-7-days: var(--ir-red);
+  --font-navbar-title: 18px;
+}
+
+/* Global text and shared dashboard canvas. */
+html body.app-shell, html body.app-shell .main,
+body.login-page, body.login-page .login-main {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+  color: var(--ir-text);
+  background-color: var(--ir-page) !important;
+  font-variant-numeric: tabular-nums;
+}
+html body.app-shell .main { background: var(--ir-page) !important; }
+body.app-shell :is(.page-heading h1,.page-head h1),
+body.app-shell :is(.panel-title,.panel h2,.panel h3,.chart-panel h2,.name-panel-head h2),
+body.app-shell .matrix-banner h2 {
+  color: var(--ir-dark) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.35px;
+}
+body.app-shell :is(.panel-caption,.muted,.subtext,.step-description) {
+  color: var(--ir-muted) !important;
+}
+
+/* Header: 98px high, reference-sized mark and compact actions. */
+html body.app-shell .app-header,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-header,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-header {
+  min-height: 96px !important;
+  height: 96px !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+  background: var(--ir-surface) !important;
+  border-bottom: 1px solid var(--ir-line) !important;
+  box-shadow: none !important;
+}
+html body.app-shell .app-brand,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand {
+  gap: 15px !important;
+}
+html body.app-shell .app-brand-logo,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-logo,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-logo {
+  width: 82px !important;
+  flex-basis: 82px !important;
+  height: 54px !important;
+  object-fit: contain !important;
+}
+html body.app-shell .app-brand-title,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-title,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-title {
+  color: var(--ir-dark) !important;
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.35px !important;
+  font-weight: 750 !important;
+}
+html body.app-shell .app-brand-subtitle,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-subtitle,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-subtitle {
+  color: var(--ir-muted) !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  margin-top: 3px !important;
+}
+html body.app-shell .app-actions { gap: 10px !important; }
+html body.app-shell .app-action,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-action {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 16px !important;
+  gap: 8px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  white-space: nowrap !important;
+}
+html body.app-shell .app-action:not(.primary) {
+  background: #fff !important;
+  border: 1px solid var(--ir-green) !important;
+  color: var(--ir-green) !important;
+}
+html body.app-shell .app-action.primary,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-action.primary {
+  background: var(--ir-green) !important;
+  border: 1px solid var(--ir-green) !important;
+  color: #fff !important;
+}
+html body.app-shell .app-action.primary:hover { background: var(--ir-green-hover) !important; }
+html body.app-shell .app-action:not(.primary):hover { background: var(--ir-soft) !important; }
+html body.app-shell .app-action :is(svg,.lucide-icon-slot,.lucide-icon-slot svg,.auth-action-icon,.auth-action-icon svg),
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action :is(svg,.lucide-icon-slot svg,.auth-action-icon svg),
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-action :is(svg,.lucide-icon-slot svg,.auth-action-icon svg) {
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  flex-basis: 18px !important;
+  stroke-width: 1.8 !important;
+}
+
+/* Left rail: compact light controls and strong active state as in reference. */
+html body.app-shell .sidebar {
+  background: #fff !important;
+  border-right: 1px solid #e4e8e6 !important;
+  box-shadow: none !important;
+  gap: 18px !important;
+  padding-inline: 10px !important;
+}
+html body.app-shell .sidebar-toggle,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .sidebar-toggle,
+html.sim-spk-reference-locked body.app-shell.reference-admin .sidebar-toggle {
+  display: grid !important;
+  place-items: center !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  flex-basis: 48px !important;
+  border: 1px solid var(--ir-line) !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  color: var(--ir-green) !important;
+  box-shadow: 0 1px 3px #0e39200c !important;
+}
+html body.app-shell .sidebar-toggle :is(svg,.lucide-icon-slot svg) {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: var(--ir-green) !important;
+  stroke-width: 1.9 !important;
+}
+html body.app-shell .side-nav { gap: 10px !important; }
+html body.app-shell .sidebar .side-nav-link,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .sidebar .side-nav-link,
+html.sim-spk-reference-locked body.app-shell.reference-admin .sidebar .side-nav-link {
+  position: relative;
+  width: 100% !important;
+  min-height: 52px !important;
+  height: 52px !important;
+  padding: 0 12px !important;
+  border-radius: 14px !important;
+  color: #98a0a7 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body.app-shell .sidebar .side-nav-link :is(svg,.lucide-icon-slot svg) {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+}
+html body.app-shell .sidebar .side-nav-link.active {
+  background: var(--ir-green) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html body.app-shell .sidebar .side-nav-link.active::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 35px;
+  inset: 9px auto auto -10px;
+  background: var(--ir-green) !important;
+  border-radius: 0 4px 4px 0;
+}
+html body.app-shell .sidebar .side-nav-link:not(.active):hover {
+  background: #eef7f1 !important;
+  color: var(--ir-green) !important;
+}
+
+/* Reference style: understated white cards, tighter headings and tables. */
+html body.app-shell :is(.panel,.chart-panel,.upload-step,.file-card,.kpi-grid>.kpi) {
+  background: #fff !important;
+  border-color: var(--ir-line) !important;
+  box-shadow: 0 1px 4px rgba(27,59,43,.04) !important;
+}
+html body.app-shell :is(.panel,.chart-panel,.upload-step,.file-card) { border-radius: 15px !important; }
+html body.app-shell .kpi-grid>.kpi {
+  border-radius: 12px !important;
+  --kpi-accent: var(--ir-green);
+}
+html body.app-shell .kpi-grid>.kpi .lucide-kpi-icon { color: var(--ir-green) !important; background: #eaf6ef !important; }
+html body.app-shell .kpi-grid>.kpi .kpi-value { color: var(--ir-dark) !important; }
+html body.app-shell :is(.panel h2,.panel h3,.chart-panel h2,.name-panel-head h2) { font-size: 16px; }
+html body.app-shell .table :is(th,td),
+html body.app-shell .history-table :is(th,td) {
+  border-color: #e8ece9 !important;
+  color: var(--ir-text) !important;
+}
+html body.app-shell :is(.table thead th,.history-table th) {
+  background: #edf7f0 !important;
+  color: var(--ir-dark) !important;
+  font-weight: 700 !important;
+}
+html body.app-shell .table tbody tr:hover td { background: #f6fbf8 !important; }
+html body.app-shell :is(.btn-primary,.btn-success,.process-button,.btn-save,.upload-submit) {
+  background: var(--ir-green) !important;
+  border-color: var(--ir-green) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html body.app-shell :is(.btn-primary,.btn-success,.process-button,.btn-save,.upload-submit):hover {
+  background: var(--ir-green-hover) !important;
+  border-color: var(--ir-green-hover) !important;
+}
+html body.app-shell :is(.form-control,.form-select,input,select,textarea) {
+  border-color: #dbe5dd !important;
+}
+html body.app-shell :is(.form-control,.form-select,input,select,textarea):focus-visible {
+  border-color: var(--ir-green) !important;
+  box-shadow: 0 0 0 3px #0084471f !important;
+}
+/* Keep existing semantic data encoding, but use reference's vivid chart colors. */
+html body.app-shell .chart-panel:not(:has(.close-chart-heading)) h2::before { background: var(--ir-chart-green) !important; }
+html body.app-shell .activity-matrix .excel-table thead th.matrix-title,
+html body.app-shell .matrix-banner { background: var(--ir-green) !important; background-image: none !important; }
+html body.app-shell .activity-matrix .excel-table thead th.matrix-title { color: #fff !important; }
+html body.app-shell .activity-matrix .excel-table th.identity.name-col { background: #eaf6ef !important; color: #1d4330 !important; }
+html body.app-shell .activity-matrix .excel-table th.identity.part-col { background: #d8efe2 !important; color: #1d4330 !important; }
+html body.app-shell .activity-matrix .excel-table th.identity.open-col { background: #e7f3f8 !important; color: #1e4454 !important; }
+html body.app-shell .activity-matrix .excel-table th.day-head-cell { background: #f5faf7 !important; color: #33453d !important; }
+html body.app-shell .activity-matrix .excel-table th.total-head { background: #fff !important; color: var(--ir-dark) !important; }
+
+/* Larger reference rules use !important: override at equal specificity. */
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading h1,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .page-head h1 {
+  font-size: 24px !important;
+  line-height: 1.28 !important;
+  font-weight: 700 !important;
+  color: var(--ir-dark) !important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading p {
+  font-size: 13px !important;
+  color: var(--ir-muted) !important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-import .history-table th,
+html.sim-spk-reference-locked body.app-shell.reference-pics .table thead th {
+  background: #edf7f0 !important;
+  color: var(--ir-dark) !important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-pics .table tbody td,
+html.sim-spk-reference-locked body.app-shell.reference-pics .table .readonly-value { color: var(--ir-text) !important; }
+
+/* Login is a separate legacy layout; visually tie it to the shared header. */
+html body.login-page .brandbar {
+  min-height: 98px !important;
+  border-bottom: 1px solid var(--ir-line) !important;
+  background: #fff !important;
+}
+html body.login-page .brand-symbol { width: 86px !important; flex-basis: 86px !important; max-height: 56px !important; margin-right: 17px !important; }
+html body.login-page .brand-copy h1 { color: var(--ir-dark) !important; font-size: 19px !important; font-weight: 750 !important; }
+html body.login-page .brand-copy p { color: var(--ir-muted) !important; font-size: 14px !important; }
+html body.login-page .brandbar .app-action {
+  box-sizing: border-box !important;
+  width: auto !important; min-width: 0 !important;
+  min-height: 43px !important; height: 43px !important;
+  font-size: 14px !important; font-weight: 650 !important;
+  border-radius: 8px !important; padding: 0 17px !important; gap: 8px !important;
+}
+html body.login-page .brandbar .app-action:not(.primary) { border: 1px solid var(--ir-green) !important; background: #fff !important; color: var(--ir-green) !important; }
+html body.login-page .brandbar .app-action.primary { border: 1px solid var(--ir-green) !important; background: var(--ir-green) !important; color: #fff !important; }
+html body.login-page .brandbar .app-action :is(svg,.auth-action-icon) { height: 18px !important; width: 18px !important; }
+html body.login-page .login-card { border-color: var(--ir-line) !important; border-radius: 16px !important; box-shadow: 0 3px 16px #18462a0d !important; }
+html body.login-page .login-card .btn-primary { background: var(--ir-green) !important; border-color: var(--ir-green) !important; }
+html body.login-page .hero-kicker, html body.login-page .hero-foot { color: var(--ir-green) !important; }
+
+/* Avoid crushing controls at narrow widths. The original mobile layout remains. */
+@media (max-width:767px) {
+  html body.app-shell .app-header { height: auto !important; min-height: 76px !important; padding: 10px 14px !important; }
+  html body.app-shell .app-brand { gap: 9px !important; }
+  html body.app-shell .app-brand-logo { width: 50px !important; flex-basis: 50px !important; height: 40px !important; }
+  html body.app-shell .app-brand-title { font-size: 14px !important; }
+  html body.app-shell .app-brand-subtitle { font-size: 10px !important; }
+  html body.app-shell .app-action { width: 42px !important; min-width: 42px !important; padding: 0 !important; height: 42px !important; min-height: 42px !important; }
+  html body.app-shell .sidebar-toggle { width: 44px !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important; flex-basis: 44px !important; }
+  html body.app-shell .sidebar .side-nav-link { height: 46px !important; min-height: 46px !important; }
+  html body.login-page .brandbar { min-height: 76px !important; }
+  html body.login-page .brand-symbol { width: 56px !important; flex-basis: 56px !important; max-height: 43px !important; margin-right: 10px !important; }
+  html body.login-page .brand-copy h1 { font-size: 14px !important; }
+  html body.login-page .brand-copy p { font-size: 10px !important; }
+}
+
+/* The prior reference desktop stylesheet fixed the Summary Login button to
+   156px. Screenshot's compact header buttons should instead size to content. */
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] {
+  width: auto !important; min-width: 0 !important;
+  height: 43px !important; min-height: 43px !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+  padding: 0 17px !important;
+  gap: 8px !important;
+}
+
+/* Consistent globe marker for Portal, matching the supplied header reference. */
+html body.app-shell a.app-action[title="Portal"] > svg,
+html body.app-shell a.app-action[title="Portal"] > .lucide-icon-slot,
+html body.login-page a.app-action[title="Portal"] > svg,
+html body.login-page a.app-action[title="Portal"] > .lucide-icon-slot { display: none !important; }
+html body.app-shell a.app-action[title="Portal"]::before,
+html body.login-page a.app-action[title="Portal"]::before {
+  content: "";
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23008447' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18'/%3E%3C/svg%3E");
+}
+
+/* Desktop-scale login used 107px header and oversized brand; align it too. */
+html.sim-spk-reference-locked body.login-page .brandbar {
+  min-height: 98px !important; height: 98px !important;
+}
+html.sim-spk-reference-locked body.login-page .brand-symbol {
+  width: 86px !important; flex-basis: 86px !important;
+  max-height: 56px !important; margin-right: 17px !important;
+}
+html.sim-spk-reference-locked body.login-page .brand-copy h1 { font-size: 19px !important; color: var(--ir-dark) !important; }
+html.sim-spk-reference-locked body.login-page .brand-copy p { font-size: 14px !important; color: var(--ir-muted) !important; }
+html.sim-spk-reference-locked body.login-page .brandbar .app-action {
+  width: auto !important; height: 43px !important;
+  min-height: 43px !important; padding: 0 17px !important;
+  font-size: 14px !important; border-radius: 8px !important;
+}
+html.sim-spk-reference-locked body.login-page .login-main {
+  min-height: calc(var(--spk-reference-screen-height,754px) - 98px) !important;
+}
+html.sim-spk-reference-locked body.login-page .login-card { border-radius: 16px !important; }
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"] {
+  background: var(--ir-green) !important;
+  border-color: var(--ir-green) !important;
+  color: #fff !important;
+}
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-action.primary[title="Login Admin"]:hover {
+  background: var(--ir-green-hover) !important;
+}

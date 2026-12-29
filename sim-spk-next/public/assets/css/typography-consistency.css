@@ -1,0 +1,118 @@
+/*
+ * SIM-SPK shared typography consistency layer.
+ * Presentation only: normalize font family, hierarchy, sizes and line-height
+ * across Summary, Upload Data, Admin per Bagian, Portal and SPK Backdate.
+ */
+:root {
+  --spk-type-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --spk-type-page: 23px;
+  --spk-type-section: 17px;
+  --spk-type-body: 13px;
+  --spk-type-label: 13px;
+  --spk-type-caption: 12px;
+  --spk-type-table: 13px;
+  --spk-type-table-head: 12px;
+  --spk-type-button: 13px;
+}
+
+html body.app-shell,
+html body.app-shell :is(h1,h2,h3,h4,h5,h6,p,a,button,input,select,textarea,label,small,table,th,td,strong,em) {
+  font-family: var(--spk-type-family) !important;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+/* One predictable hierarchy for page titles and section/card headings. */
+html body.app-shell :is(.page-heading h1,.page-head h1,#spk-backdate-root .headingWrap h1) {
+  font-size: var(--spk-type-page) !important;
+  font-weight: 700 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -.4px !important;
+}
+html body.app-shell :is(
+  .panel-title,.panel h5,.name-panel-head h2,.step-title h2,
+  .upload-step h3,.chart-panel h2,.close-chart-heading h2,
+  .panel-head h2,.panel-head h3,.name-panel h2,
+  #spk-backdate-root .card h2,
+  #spk-backdate-root .chartHeader h3,
+  #spk-backdate-root .recapCardHeader h3,
+  #spk-backdate-root .summaryHeading,
+  #spk-backdate-root .chartSectionHeading h2,
+  #spk-backdate-root .tableCard h2
+) {
+  font-size: var(--spk-type-section) !important;
+  font-weight: 700 !important;
+  line-height: 1.38 !important;
+  letter-spacing: -.2px !important;
+}
+
+/* Body copy and descriptions share a consistent baseline. */
+html body.app-shell :is(
+  .page-heading p,.page-head p,.name-panel-head p,.step-description,
+  .step-title > span,.panel-caption,.panel-subtitle,.chart-caption,
+  .chart-description,.upload-info,.history-meta,.process-footer span,
+  .section-subtitle,.source-text,.summary-subtitle,
+  #spk-backdate-root .headingWrap p,
+  #spk-backdate-root .sourceText,
+  #spk-backdate-root .chartHeader p,
+  #spk-backdate-root .chartFootnote
+) {
+  font-size: var(--spk-type-caption) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+/* Inputs, labels and actions use the same readable control typography. */
+html body.app-shell :is(input,select,textarea,button,.btn,.app-action,.form-label,
+  .upload-step label,.file-picker strong,.history-action,.process-button) {
+  font-size: var(--spk-type-button) !important;
+  line-height: 1.45 !important;
+}
+html body.app-shell :is(button,.btn,.app-action,.process-button,.history-action) {
+  font-weight: 600 !important;
+}
+html body.app-shell :is(label,.form-label,.step-title,.statLabel,.kpi-label) {
+  font-size: var(--spk-type-label) !important;
+  line-height: 1.45 !important;
+}
+
+/* Tables are normalized across legacy reports and Backdate tables. */
+html body.app-shell :is(.history-table,.table,.scroll table) {
+  font-family: var(--spk-type-family) !important;
+}
+html body.app-shell :is(.history-table,.table,.scroll) thead th {
+  font-size: var(--spk-type-table-head) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+html body.app-shell :is(.history-table,.table,.scroll) tbody :is(th,td),
+html body.app-shell :is(.history-table,.table,.scroll) tfoot :is(th,td) {
+  font-size: var(--spk-type-table) !important;
+  line-height: 1.45 !important;
+}
+
+/* Backdate chart labels, statistics and recap metadata follow the same scale. */
+html body.app-shell #spk-backdate-root :is(
+  .statLabel,.statNote,.legendItem,.legendItem small,.recapCount,
+  .percentBadge,.dayBadge,.loadingCompact
+) {
+  font-size: var(--spk-type-caption) !important;
+  line-height: 1.45 !important;
+}
+html body.app-shell #spk-backdate-root .statValue {
+  font-size: clamp(19px, 1.55vw, 24px) !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+}
+html body.app-shell #spk-backdate-root .scroll th,
+html body.app-shell #spk-backdate-root .scroll td {
+  font-size: var(--spk-type-table) !important;
+  line-height: 1.45 !important;
+}
+
+@media (max-width: 767px) {
+  :root { --spk-type-page: 21px; --spk-type-section: 16px; }
+  html body.app-shell :is(.page-heading h1,.page-head h1,#spk-backdate-root .headingWrap h1) {
+    font-size: var(--spk-type-page) !important;
+  }
+}

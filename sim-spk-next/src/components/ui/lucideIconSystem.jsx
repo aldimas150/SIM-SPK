@@ -1,17 +1,17 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {
-  ArrowDownWideNarrow,Building2,CalendarDays,ChartColumnIncreasing,ChartPie,ChevronLeft,ChevronRight,
+  ArrowDownWideNarrow,Building2,CalendarClock,CalendarDays,ChartColumnIncreasing,ChartPie,ChevronLeft,ChevronRight,
   CircleAlert,CircleCheck,ClipboardCheck,ClipboardClock,ClipboardList,CloudUpload,Clock,ClockAlert,
   Activity,ChartNoAxesColumn,CircleCheckBig,Download,Eye,FileDown,FileSpreadsheet,FileUp,Files,FolderOpen,History,Info,LayoutGrid,LayoutList,ListFilter,LoaderCircle,LockKeyhole,
-  PanelLeftClose,PanelLeftOpen,Percent,RefreshCw,RotateCcw,Save,Search,ShieldCheck,
+  Globe,Menu,PanelLeftClose,PanelLeftOpen,Percent,RefreshCw,RotateCcw,Save,Search,ShieldCheck,
   SquarePen,Trash2,TriangleAlert,UserRound,UserRoundCog,UserRoundMinus,UserRoundPlus,UsersRound,X
 } from 'lucide-react';
 
-const icons={ArrowDownWideNarrow,Building2,CalendarDays,ChartColumnIncreasing,ChartPie,ChevronLeft,ChevronRight,
+const icons={ArrowDownWideNarrow,Building2,CalendarClock,CalendarDays,ChartColumnIncreasing,ChartPie,ChevronLeft,ChevronRight,
   CircleAlert,CircleCheck,ClipboardCheck,ClipboardClock,ClipboardList,CloudUpload,Clock,ClockAlert,
   Activity,ChartNoAxesColumn,CircleCheckBig,Download,Eye,FileDown,FileSpreadsheet,FileUp,Files,FolderOpen,History,Info,LayoutGrid,LayoutList,ListFilter,LoaderCircle,LockKeyhole,
-  PanelLeftClose,PanelLeftOpen,Percent,RefreshCw,RotateCcw,Save,Search,ShieldCheck,
+  Globe,Menu,PanelLeftClose,PanelLeftOpen,Percent,RefreshCw,RotateCcw,Save,Search,ShieldCheck,
   SquarePen,Trash2,TriangleAlert,UserRound,UserRoundCog,UserRoundMinus,UserRoundPlus,UsersRound,X};
 
 function mountIcon(element,name,size,roots,{className='',position}={}){
@@ -37,10 +37,11 @@ function mountIcon(element,name,size,roots,{className='',position}={}){
 }
 
 function svgIcon(svg){
-  if(svg.closest('.sidebar-toggle,.app-menu-toggle'))return ['PanelLeftOpen',22];
+  if(svg.closest('.sidebar-toggle,.app-menu-toggle'))return ['Menu',22];
   const nav=svg.closest('.side-nav-link');
   if(nav){
     const label=(nav.getAttribute('aria-label')||'').toLowerCase();
+    if(label.includes('backdate'))return ['CalendarClock',22];
     if(label.includes('dashboard'))return ['Activity',22];
     if(label.includes('upload'))return ['CloudUpload',22];
     if(label.includes('bagian')||label.includes('admin'))return ['UsersRound',22];
@@ -61,7 +62,7 @@ function svgIcon(svg){
   const action=svg.closest('.app-action');
   if(action){
     const text=(action.textContent||action.getAttribute('title')||'').toLowerCase();
-    return ['LayoutGrid',24];
+    return ['Globe',18];
   }
   const button=svg.closest('button');
   if(button){
@@ -125,6 +126,7 @@ export function mountLucideIcons(container){
     const text=(control.textContent||control.getAttribute('aria-label')||control.getAttribute('title')||'').toLowerCase();
     const name=text.includes('keluar')||text.includes('logout')?'UserRoundMinus':text.includes('login')||text.includes('masuk')?'UserRoundCog':null;
     if(name&&!control.querySelector(':scope > .lucide-icon-slot'))mount(control,name,24,{className:'lucide-button-icon auth-action-icon',position:'before'});
+    if(control.classList.contains('app-action')&&text.trim()==='portal'&&!control.querySelector(':scope > .lucide-icon-slot'))mount(control,'Globe',18,{position:'before'});
   });
 
   const sidebarToggles=[...container.querySelectorAll('.sidebar-toggle,.app-menu-toggle')];
@@ -132,7 +134,7 @@ export function mountLucideIcons(container){
     const iconSlot=toggle.querySelector(':scope > .lucide-icon-slot');
     if(!iconSlot?._lucideRoot)return;
     const expanded=toggle.getAttribute('aria-expanded')==='true';
-    const Icon=expanded?PanelLeftClose:PanelLeftOpen;
+    const Icon=Menu;
     const label=expanded?'Ciutkan sidebar':'Buka sidebar';
     toggle.setAttribute('aria-label',label);
     toggle.title=label;

@@ -1,0 +1,374 @@
+/*
+ * SIM-SPK | final UI polish (25 Dec 2026)
+ * Cosmetic styles only: no changes to importing, tables, API, or calculations.
+ * This stylesheet is appended after legacy/desktop CSS by LegacyClient and
+ * loaded normally by the App Router for the React-based Backdate page.
+ *
+ * Design contract across pages:
+ *   H1 24/13; card H2 18/13; labels 13; table text 13; controls 42;
+ *   14px card radii; 20px card padding; 20px layout gutters.
+ */
+:root {
+  --spk-ui-heading: #173c2c;
+  --spk-ui-body: #263b32;
+  --spk-ui-muted: #6e8178;
+  --spk-ui-border: #dfe8e2;
+  --spk-ui-soft-border: #e9efeb;
+  --spk-ui-header: #edf7f0;
+  --spk-ui-green: #008447;
+  --spk-ui-green-dark: #006d3c;
+  --spk-ui-radius: 14px;
+  --spk-ui-shadow: 0 2px 10px rgba(22, 57, 39, .045);
+}
+
+/* Page heading: one hierarchy on Upload, PIC and Summary. */
+html body.app-shell :is(.page-heading h1, .page-head h1) {
+  color: var(--spk-ui-heading) !important;
+  font-size: 23px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.45px !important;
+}
+html body.app-shell :is(.page-heading p, .page-head p) {
+  color: var(--spk-ui-muted) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+html body.app-shell .page-heading { margin-bottom: 17px !important; }
+html body.app-shell .page-heading h1 :is(svg, .lucide-heading-icon, .lucide-heading-icon svg) {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* Shared cards, borders, and labels for legacy panels. */
+html body.app-shell :is(.upload-step, .panel, .name-panel) {
+  border: 1px solid var(--spk-ui-border) !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 4px rgba(22, 57, 39, .045) !important;
+}
+html body.app-shell :is(.name-panel-head h2, .panel h5, .step-title h2) {
+  color: var(--spk-ui-heading) !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.2px !important;
+  line-height: 1.35 !important;
+}
+html body.app-shell :is(.name-panel-head p, .step-description, .step-title > span) {
+  color: var(--spk-ui-muted) !important;
+  line-height: 1.5 !important;
+}
+html body.app-shell .name-panel-head p { font-size: 13px !important; }
+html body.app-shell :is(.name-panel, .panel, .upload-step) :is(input, button, select, textarea, a.btn) {
+  font-family: inherit;
+}
+html body.app-shell :is(.name-panel, .panel, .upload-step) :is(button, a.btn):focus-visible {
+  outline: 2px solid #008447 !important;
+  outline-offset: 2px !important;
+}
+
+/* Upload Data: both cards have matching dimensions, readable text and
+ * symmetrical spacing. Don't change their drag/drop or input semantics. */
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .upload-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .upload-step {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 18px !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .step-head {
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .step-file-icon {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  border-radius: 10px !important;
+  background: #edf7f0 !important;
+  color: #007b43 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .step-file-icon :is(svg, img) {
+  width: 23px !important;
+  height: 23px !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .step-title h2 { margin-bottom: 2px !important; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .step-title > span { font-size: 12px !important; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .step-description {
+  font-size: 13px !important;
+  margin: 10px 0 10px !important;
+  line-height: 1.5 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .file-picker {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  flex: 0 0 138px !important;
+  min-height: 138px !important;
+  height: 138px !important;
+  padding: 14px !important;
+  border: 1.5px dashed #b8cebe !important;
+  border-radius: 11px !important;
+  background: #f6faf6 !important;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .file-picker:is(:hover, :focus-within, .is-dragging) {
+  border-color: #008447 !important;
+  background: #eff8f2 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .file-picker .cloud-icon {
+  height: 38px !important;
+  width: 38px !important;
+  color: #008447 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .file-picker strong {
+  color: var(--spk-ui-heading) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .file-picker .selected-name {
+  display: block;
+  max-width: 100%;
+  color: var(--spk-ui-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .file-status {
+  min-height: 26px !important;
+  margin-top: 8px !important;
+  color: var(--spk-ui-muted) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .sample-link {
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 10px !important;
+  border: 1px solid #cfe5d9 !important;
+  background: #f3faf6 !important;
+  color: #087c48 !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .step-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px 22px !important;
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border: 0 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .step-actions button {
+  min-height: 32px !important;
+  padding-inline: 8px !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  line-height: 1.4 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .process-footer {
+  min-height: 56px !important;
+  margin-top: 15px !important;
+  padding-top: 13px !important;
+  gap: 16px !important;
+  border-top-color: var(--spk-ui-soft-border) !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .process-footer > div,
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .process-footer p {
+  color: var(--spk-ui-body) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .process-button {
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 0 17px !important;
+  border-radius: 10px !important;
+  background: var(--spk-ui-green) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .upload-form { margin-bottom: 22px !important; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .panel .card-body { padding: 18px !important; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .panel h5 { font-size: 17px !important; }
+
+/* History and PIC table both use the same column typography and vertical rhythm. */
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .history-table,
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .table { width: 100% !important; border-collapse: separate; border-spacing: 0; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .history-table thead th,
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .table thead th {
+  height: 42px !important;
+  padding: 10px 13px !important;
+  background: var(--spk-ui-header) !important;
+  color: var(--spk-ui-heading) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid var(--spk-ui-border) !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .history-table tbody td,
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .table tbody td {
+  height: 50px !important;
+  padding: 9px 13px !important;
+  color: var(--spk-ui-body) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid var(--spk-ui-soft-border) !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .history-table tbody tr:last-child td,
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .table tbody tr:last-child td { border-bottom: none !important; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .history-actions,
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .row-actions {
+  align-items: center !important;
+  gap: 8px !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .history-action,
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .row-actions .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .history-action :is(svg, img),
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .row-actions .btn :is(svg, img) {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* Admin/PIC: card heads and forms match other dashboard panels. */
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .name-panel { overflow: hidden; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .name-panel-head {
+  padding: 16px 20px 14px !important;
+  border-bottom: 1px solid var(--spk-ui-soft-border) !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .name-panel-head h2 {
+  color: var(--spk-ui-heading) !important;
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  font-weight: 700 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .name-panel-head p {
+  margin-top: 4px !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .name-panel-body { padding: 16px 20px !important; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics section.name-panel[aria-labelledby="adminNamesTitle"] .name-panel-body {
+  padding: 12px 18px 14px !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1.28fr) 118px !important;
+  align-items: end !important;
+  gap: 13px !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form > div { min-width: 0; }
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form .form-label {
+  margin-bottom: 7px !important;
+  color: var(--spk-ui-heading) !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form .form-control {
+  box-sizing: border-box !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 9px 12px !important;
+  border: 1px solid #dbe5dd !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  color: var(--spk-ui-body) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form > .btn-save {
+  width: 118px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 14px !important;
+  border-radius: 9px !important;
+  background: var(--spk-ui-green) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .table .readonly-value {
+  padding: 3px 0 !important;
+  color: var(--spk-ui-body) !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+:is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .table .form-control {
+  min-height: 38px !important;
+  font-size: 13px !important;
+}
+
+/* Include the same component hierarchy at phone/tablet widths. */
+@media (max-width: 900px) {
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form > .btn-save { width: 100% !important; }
+}
+@media (max-width: 767px) {
+  html body.app-shell :is(.page-heading h1,.page-head h1) { font-size: 21px !important; }
+  html body.app-shell .page-heading { margin-bottom: 15px !important; }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .upload-card-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .upload-step { padding: 16px !important; }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .file-picker {
+    flex-basis: 135px !important;
+    height: 135px !important;
+    min-height: 135px !important;
+  }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .process-footer { align-items: flex-start !important; flex-wrap: wrap !important; }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .process-button { margin-left: auto; }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .name-panel-head { padding: 15px 16px !important; }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .name-panel-body { padding: 15px 16px !important; }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form { grid-template-columns: 1fr !important; }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .add-pic-form > .btn-save { width: 100% !important; }
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .history-table,
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-pics .table { min-width: 690px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(html,html.sim-spk-reference-locked) body.app-shell.reference-import .file-picker { transition: none !important; }
+}
+
+/* Match the lock-specific page-heading selectors without altering the 1649px
+   reference canvas or its scale logic. */
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading h1 {
+  color: #173c2c !important;
+  font-size: 23px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading p {
+  color: #6e8178 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}

@@ -4,10 +4,11 @@ import { verifyAdministrator } from './services/auth.js';
 import { deleteImport, importFiles, listImports } from './services/imports.js';
 import { listPics, savePic } from './services/pics.js';
 import { summary } from './services/summary.js';
+import { backdate } from './services/backdate.js';
 import { getSession, issueCsrf, matchesCsrf, persistSession, rotateSession } from './auth/session.js';
 
 const MUTATING_PAGES = new Set(['login', 'logout', 'import', 'delete_import', 'section_admins']);
-const PUBLIC_PAGES = new Set(['summary', 'detail', 'export']);
+const PUBLIC_PAGES = new Set(['summary', 'detail', 'export', 'backdate']);
 
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -109,6 +110,13 @@ export async function handleApi(request, pageOverride = null) {
         ? { year: url.searchParams.get('period_year'), month: url.searchParams.get('period_month') }
         : null;
       return respond(session, json(await summary(url.searchParams.get('import_id'), period)));
+    }
+
+    if (page === 'backdate' && !post) {
+      const period = url.searchParams.has('period_year') || url.searchParams.has('period_month')
+        ? { year: url.searchParams.get('period_year'), month: url.searchParams.get('period_month') }
+        : null;
+      return respond(session, json(await backdate(url.searchParams.get('import_id'), period)));
     }
 
     if (page === 'import') {

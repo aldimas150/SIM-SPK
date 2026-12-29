@@ -292,12 +292,17 @@ body.app-shell .sidebar-tooltip{font-family:Inter,Arial,sans-serif}
 body.app-shell #openSpkDetail .panel-title,
 body.app-shell .workflow-card .panel-title,
 body.app-shell .chart-panel h2{
+  margin-inline:0!important;
+  padding-left:16px;
   display:flex!important;
   align-items:center!important;
   gap:8px!important;
   font-size:16px!important;
   font-weight:600!important;
   line-height:1.4!important;
+}
+body.app-shell .chart-panel .close-chart-heading h2{
+  padding-left:0!important;
 }
 body.app-shell #openSpkDetail .panel-title .lucide-heading-icon,
 body.app-shell .workflow-card .panel-title .lucide-heading-icon,
@@ -372,7 +377,11 @@ body.app-shell .app-brand-title,body.app-shell .identity-title,body.login-page .
 body.app-shell .page-head h1,body.app-shell .page-heading h1,body.login-page .hero h2{font-size:var(--font-page-title)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-page-title)!important}
 body.app-shell .panel-title,body.app-shell .panel h5,body.app-shell .name-panel-head h2,body.app-shell .matrix-banner #matrixTitle,body.login-page .welcome h3,body.app-shell .spk-detail-modal h2{font-size:var(--font-card-title)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-card-title)!important}
 body.app-shell .chart-panel h2,body.app-shell .close-chart-heading h2,body.app-shell .upload-step :is(h2,h3,h4){font-size:var(--font-card-subtitle)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-card-subtitle)!important}
-body.app-shell #openSpkDetail .panel-title,body.app-shell .workflow-card .panel-title{font-size:var(--font-card-title)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-card-title)!important}
+body.app-shell #openSpkDetail .panel-title,body.app-shell .workflow-card .panel-title{margin-block:0;padding-left:0;font-size:var(--font-card-subtitle)!important;font-weight:var(--font-weight-semibold)!important;line-height:var(--line-height-card-subtitle)!important}
+body.app-shell .paired-cards > :is(#openSpkDetail,.workflow-card) .panel-head{min-height:48px!important;padding:10px 16px!important;}
+body.app-shell .paired-cards #openSpkDetail > .panel-body{padding-top:6px!important;}
+body.app-shell .paired-cards .workflow-card .workflow-chart{padding-top:0!important;}
+body.app-shell #openDetailCaption[hidden]{display:none!important;}
 body.app-shell .kpi-grid>.kpi .kpi-value{font-size:var(--font-stat)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-stat)!important}
 
 /* Body text, form labels, and supporting copy */
@@ -1090,8 +1099,7 @@ body.app-shell.summary-dashboard #activityMatrix .excel-table tbody tr td{backgr
 body.app-shell.summary-dashboard #activityMatrix .excel-table tbody tr:nth-child(even) td{background:var(--soft-row-b)!important}
 body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td.daily .day-cell-btn:not(.has-value){background:var(--soft-row-a)!important;color:#26332d!important}
 body.app-shell.summary-dashboard #activityMatrix .excel-table tbody tr:nth-child(even) td.daily .day-cell-btn:not(.has-value){background:var(--soft-row-b)!important;color:#26332d!important}
-body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td.daily .day-cell-btn.has-value,
-body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td.daily .day-cell-btn.has-value[class*="category-"]{background:var(--soft-red)!important;color:#fff!important;font-weight:700!important}
+body.app-shell.summary-dashboard #activityMatrix .excel-table tbody td.daily .day-cell-btn.has-value{font-weight:700!important}
 body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td,
 body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td.open,
 body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td.total{background:#dcebdd!important;color:#000!important;border-color:var(--soft-line)!important}

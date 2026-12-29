@@ -1,0 +1,116 @@
+/*
+ * SIM-SPK: high-contrast neutral text (26 Dec 2026).
+ * Turn neutral/secondary gray copy into black without changing semantic
+ * green/red/yellow statuses, icon colors or white labels on filled buttons.
+ * Loaded last in LegacyClient after the per-page reference styles.
+ */
+:root {
+  --ir-muted: #000000;
+  --spk-ui-muted: #000000;
+  --spk-shell-ink: #000000;
+  --spk-import-muted: #000000;
+  --spk-import-ink: #000000;
+  --pic-ref-muted: #000000;
+  --pic-ref-text: #000000;
+  --pic-ref-ink: #000000;
+  --ggf-muted: #000000;
+  --ggf-gray-text: #000000;
+}
+
+/* Dark base text; buttons, links and semantic status classes retain their
+   dedicated foreground colors. */
+html body.app-shell,
+html body.app-shell .main,
+html body.login-page,
+html body.login-page .login-main {
+  color: #000 !important;
+}
+
+/* Main dashboard chrome and shared neutral text. */
+html body.app-shell .app-brand-subtitle,
+html.sim-spk-reference-locked body.app-shell.reference-admin .app-brand-subtitle,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .app-brand-subtitle,
+html.sim-spk-reference-locked body.app-shell.reference-admin .page-heading p,
+html.sim-spk-reference-locked body.app-shell.summary-dashboard .page-head p,
+html body.app-shell .page-head > div > p,
+html body.app-shell .page-heading > div > p,
+html body.app-shell :is(
+  .panel-caption, .panel-subtitle, .chart-caption, .chart-description,
+  .kpi-label, .kpi-note, .stat-label, .stat-note, .secondary-label,
+  .muted, .subtext, .text-muted, .text-secondary, .description,
+  .helper-text, .hint, .form-text, .small-muted, .section-subtitle,
+  .source-text, .summary-subtitle, .summary-note
+) {
+  color: #000 !important;
+}
+
+/* Readable supporting copy inside dashboard cards.
+   Never recolor alert text, color badges, links or colored action buttons. */
+html body.app-shell :is(.panel, .chart-panel, .upload-step, .name-panel, .file-card, .workflow-card)
+  :is(p, small, label):not(.text-danger):not(.text-success):not(.text-warning):not(.error):not(.alert) {
+  color: #000 !important;
+}
+
+/* Upload Data SPK - reference design. */
+html body.app-shell.reference-import :is(
+  .step-title > span, .step-description, .selected-name,
+  .file-picker .selected-name, .process-footer span,
+  .history-table th, .history-table td, .history-table .history-action:not(.delete-import-button)
+) {
+  color: #000 !important;
+}
+html body.app-shell.reference-import .file-picker strong { color: #000 !important; }
+html body.app-shell.reference-import .file-picker .selected-name { color: #000 !important; }
+
+/* Admin / PIC - field names, hint copy and non-semantic table cells. */
+html body.app-shell.reference-pics :is(
+  .name-panel-head p, .add-pic-form .form-label,
+  .table th, .table td, .table .readonly-value, .table .admin-code,
+  .row-actions .btn:not(.btn-outline-danger):not(.btn-save)
+) {
+  color: #000 !important;
+}
+
+/* Summary and tabular details: keep color-coded states, links and charts. */
+html body.app-shell.summary-dashboard :is(
+  .panel-head .panel-caption, .kpi-label, .kpi-subtitle,
+  .chart-subtitle, .chart-note, .legend-caption, .summary-note,
+  .matrix-note, .table-caption, .detail-caption, .detail-hint
+) {
+  color: #000 !important;
+}
+
+
+/* Navigation text only: preserve muted icons and the white active-state text. */
+html body.app-shell .sidebar .side-nav-link:not(.active) .side-nav-label {
+  color: #000 !important;
+}
+
+/* Summary's KPI and supporting reports have their own legacy color rules. */
+html body.app-shell.summary-dashboard .kpi-grid > .kpi :is(.kpi-label, .kpi-note),
+html body.app-shell.summary-dashboard :is(
+  .identity-subtitle, .matrix-legend, .matrix-count, .matrix-empty,
+  .table-footnote, .detail-table td.no, .dialog-head p, .dialog-footer,
+  .day-empty, .day-spk-duration, .day-spk-section,
+  .quick-menu-user span, .app-user span
+) {
+  color: #000 !important;
+}
+
+/* Placeholders remain legible; labels on buttons are intentionally untouched. */
+html body.app-shell :is(input, textarea)::placeholder,
+html body.login-page :is(input, textarea)::placeholder {
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+/* Login page is rendered by the legacy template. */
+html body.login-page :is(
+  .brand-copy p, .hero-desc, .welcome p, .form-check, .form-text,
+  .text-muted, .text-secondary
+) {
+  color: #000 !important;
+}
+
+/* Keep disabled controls and red/green semantic text distinguishable.
+   No selectors here target filled buttons, .badge, status indicators or SVG. */

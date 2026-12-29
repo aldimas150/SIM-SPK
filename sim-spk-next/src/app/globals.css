@@ -1,1 +1,47 @@
 html,body{min-height:100%;margin:0}
+
+/* Shared scrollbar appearance for the page, charts, tables and dialogs. */
+:root {
+  --scrollbar-thumb: #bdcfc6;
+  --scrollbar-thumb-hover: #91ad9e;
+}
+
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--scrollbar-thumb) transparent !important;
+}
+
+/* Use exact dimensions where custom scrollbar pseudo-elements are supported.
+   Reset the standard properties so they do not override these styles. */
+@supports selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+  }
+
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background: transparent !important;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--scrollbar-thumb) !important;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover) !important;
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}

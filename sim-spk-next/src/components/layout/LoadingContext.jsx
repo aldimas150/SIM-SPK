@@ -1,92 +1,59 @@
+'use client';
 import React, {
   createContext,
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
 import GlobalLoading from "./GlobalLoading.jsx";
+import { pageForUrl, minimumPageMs } from "./page-loading.js";
+
+const navigationKey = "sim-spk-navigation-loading";
+
+export function beginPageTransition(url, startLoading, { replace = false, startedAt = Date.now() } = {}) {
+  const destination = new URL(url, location.href);
+  try {
+    sessionStorage.setItem(navigationKey, JSON.stringify({ page: pageForUrl(destination), startedAt }));
+  } catch {}
+  const stop = startLoading();
+  const restore = (event) => {
+    if (!event.persisted) return;
+    window.removeEventListener("pageshow", restore);
+    stop();
+  };
+  window.addEventListener("pageshow", restore);
+  if (replace) location.replace(url);
+  else location.assign(url);
+}
 
 const LoadingContext = createContext(null);
 
-export function LoadingProvider({ children }) {
+export function LoadingProvider({ children, page }) {
   const tasks = useRef(new Map());
   const sequence = useRef(0);
-  const showTimer = useRef(null);
-  const visibleRef = useRef(false);
   const [pendingCount, setPendingCount] = useState(0);
-  const [mounted, setMounted] = useState(false);
-  const [visible, setVisible] = useState(false);
-  visibleRef.current = visible;
-  const [message, setMessage] = useState({
-    title: "Memuat Sistem",
-    description: "Membuka Sistem Monitoring SPK...",
-  });
+  const [visible, setVisible] = useState(Boolean(page));
 
-  const startLoading = useCallback((nextMessage = {}, options = {}) => {
+  const startLoading = useCallback((options = {}) => {
     const id = ++sequence.current;
     const startedAt = options.startedAt ?? Date.now();
     const minimumDurationMs = Math.max(
       0,
       Number(options.minimumDurationMs) || 0,
     );
-    const task = {
-      title: nextMessage.title || "Memuat Data",
-      description:
-        nextMessage.description || "Mengambil data Monitoring SPK...",
-      priority: Number(options.priority) || 0,
-      endTimer: null,
-    };
+    const task = { endTimer: null };
     tasks.current.set(id, task);
     setPendingCount(tasks.current.size);
-    const currentMessage = [...tasks.current.values()].reduce(
-      (current, candidate) =>
-        !current || candidate.priority >= current.priority
-          ? candidate
-          : current,
-      null,
-    );
-    setMessage(currentMessage);
-    if (options.immediate) {
-      if (showTimer.current !== null) {
-        window.clearTimeout(showTimer.current);
-        showTimer.current = null;
-      }
-      visibleRef.current = true;
-      setMounted(true);
-      setVisible(true);
-    } else if (showTimer.current === null && !visibleRef.current) {
-      // Delay only the visual appearance to avoid flashing on quick requests.
-      showTimer.current = window.setTimeout(() => {
-        showTimer.current = null;
-        if (tasks.current.size) {
-          setMounted(true);
-          requestAnimationFrame(() => {
-            if (tasks.current.size) setVisible(true);
-          });
-        }
-      }, 90);
-    }
+    setVisible(true);
     let endRequested = false;
     const finish = () => {
       tasks.current.delete(id);
       setPendingCount(tasks.current.size);
-      const latest = [...tasks.current.values()].reduce(
-        (current, candidate) =>
-          !current || candidate.priority >= current.priority
-            ? candidate
-            : current,
-        null,
-      );
-      if (latest) setMessage(latest);
       if (!tasks.current.size) {
-        if (showTimer.current !== null) {
-          window.clearTimeout(showTimer.current);
-          showTimer.current = null;
-        }
-        visibleRef.current = false;
         setVisible(false);
       }
     };
@@ -99,29 +66,55 @@ export function LoadingProvider({ children }) {
     };
   }, []);
 
-  const withLoading = useCallback(
-    async (nextMessage, operation, options) => {
-      const stop = startLoading(nextMessage, options);
-      try {
-        return await operation();
-      } finally {
-        stop();
-      }
-    },
-    [startLoading],
-  );
+  // Legacy chart scripts share the same overlay and task lifetime as page navigation.
+  useEffect(() => {
+    const handleRequest = event => {
+      event.detail.stop = startLoading({ minimumDurationMs: minimumPageMs });
+    };
+    window.addEventListener("spk:loading-start", handleRequest);
+    return () => window.removeEventListener("spk:loading-start", handleRequest);
+  }, [startLoading]);
 
-  const finishFade = useCallback(
-    (event) => {
-      if (event.propertyName === "opacity" && !visible && pendingCount === 0)
-        setMounted(false);
-    },
-    [pendingCount, visible],
-  );
+  const startTime = useRef(null);
+  useLayoutEffect(() => {
+    if (!page) return;
+    if (startTime.current === null) {
+      const now = Date.now();
+      startTime.current = now;
+      try {
+        const saved = sessionStorage.getItem(navigationKey);
+        sessionStorage.removeItem(navigationKey);
+        const previous = JSON.parse(saved);
+        if (previous?.page === page && previous.startedAt <= now && now - previous.startedAt < 60000) {
+          startTime.current = previous.startedAt;
+        }
+      } catch {}
+    }
+    const stop = startLoading({
+      startedAt: startTime.current, minimumDurationMs: minimumPageMs,
+    });
+    const frame = requestAnimationFrame(stop);
+    function navigate(event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest?.("a[href]");
+      if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search && url.hash)) return;
+      const target = pageForUrl(url);
+      if (!target) return;
+      event.preventDefault();
+      beginPageTransition(url.href, startLoading);
+    }
+    document.addEventListener("click", navigate);
+    return () => {
+      cancelAnimationFrame(frame);
+      stop();
+      document.removeEventListener("click", navigate);
+    };
+  }, [page, startLoading]);
 
   useEffect(
     () => () => {
-      if (showTimer.current !== null) window.clearTimeout(showTimer.current);
       tasks.current.forEach((task) => {
         if (task.endTimer !== null) window.clearTimeout(task.endTimer);
       });
@@ -131,20 +124,13 @@ export function LoadingProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ startLoading, withLoading, pendingCount }),
-    [startLoading, withLoading, pendingCount],
+    () => ({ startLoading, pendingCount }),
+    [startLoading, pendingCount],
   );
   return (
     <LoadingContext.Provider value={value}>
       {children}
-      {mounted && (
-        <GlobalLoading
-          visible={visible}
-          title={message.title}
-          description={message.description}
-          onTransitionEnd={finishFade}
-        />
-      )}
+      {visible && <GlobalLoading />}
     </LoadingContext.Provider>
   );
 }

@@ -290,3 +290,265 @@ body.app-shell .chart-summary>span{display:inline-flex;align-items:center;gap:8p
 
 body.app-shell .kpi-grid>.kpi.lead-time{--kpi-accent:#308562}
 body.app-shell .kpi-grid>.kpi.lead-time .kpi-value{color:#173e2e}
+
+
+/* Backdate hydration fallback (26 Dec 2026).
+   The Backdate page is rendered before its client-side useLayoutEffect adds
+   body.app-shell. During navigation, keep the fixed sidebar/header in place
+   instead of briefly showing an unstyled full-width navigation bar.
+   This fallback is active ONLY before body.app-shell is available; existing
+   layouts and all other routes keep their original CSS unchanged. */
+body:not(.app-shell):has(#spk-backdate-root) {
+  --shell-rail: 78px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f9fbfa;
+  color: #18392b;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+body:not(.app-shell):has(#spk-backdate-root) #spk-backdate-root.layout {
+  display: block !important;
+  min-height: 100vh;
+}
+body:not(.app-shell):has(#spk-backdate-root) .sidebar {
+  box-sizing: border-box !important;
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  z-index: 1040 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 18px !important;
+  width: var(--shell-rail) !important;
+  max-width: var(--shell-rail) !important;
+  min-height: 100vh !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 16px 10px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-right: 1px solid #e3ebe8 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .sidebar-toggle {
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border: 1px solid #e0e6e2 !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  color: #008447 !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .sidebar-toggle svg {
+  display: block;
+  width: 22px !important;
+  height: 22px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .side-nav {
+  display: grid !important;
+  align-content: start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .side-nav-link {
+  box-sizing: border-box !important;
+  display: flex !important;
+  position: relative;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  color: #98a0a7 !important;
+  text-decoration: none !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .side-nav-link.active {
+  background: #008447 !important;
+  color: #fff !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .side-nav-link svg {
+  display: block;
+  flex: 0 0 22px;
+  width: 22px !important;
+  height: 22px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .side-nav-label {
+  display: none !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .main {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: calc(100% - var(--shell-rail)) !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 100vh !important;
+  margin: 0 0 0 var(--shell-rail) !important;
+  padding: 116px clamp(20px, 2.8vw, 42px) 40px !important;
+  background: #f9fbfa !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-header {
+  box-sizing: border-box !important;
+  position: fixed !important;
+  inset: 0 0 auto var(--shell-rail) !important;
+  z-index: 1030 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  width: auto !important;
+  height: 96px !important;
+  min-height: 96px !important;
+  margin: 0 !important;
+  padding: 14px clamp(20px, 3.2vw, 46px) !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e0e6e2 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-brand {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  gap: 15px !important;
+  color: #173c2c !important;
+  text-decoration: none !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-brand-logo {
+  display: block !important;
+  flex: 0 0 82px !important;
+  width: 82px !important;
+  height: 54px !important;
+  object-fit: contain !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-brand-copy {
+  display: block !important;
+  min-width: 0 !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-brand-title {
+  display: block !important;
+  font-size: 18px !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-brand-subtitle {
+  display: block !important;
+  margin-top: 3px !important;
+  color: #000 !important;
+  font-size: 13px !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-left: auto !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-logout-form {
+  margin: 0 !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-action {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 16px !important;
+  border: 1px solid #008447 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #008447 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  font: 650 14px/1.2 Inter, ui-sans-serif, system-ui, sans-serif !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-action.primary {
+  background: #008447 !important;
+  color: #fff !important;
+}
+body:not(.app-shell):has(#spk-backdate-root) .app-action svg {
+  display: block;
+  width: 18px !important;
+  height: 18px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+}
+@media (max-width: 900px) {
+  body:not(.app-shell):has(#spk-backdate-root) { --shell-rail: 68px; }
+  body:not(.app-shell):has(#spk-backdate-root) .app-header { height: 84px !important; min-height: 84px !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .main { padding-top: 102px !important; }
+}
+@media (max-width: 620px) {
+  body:not(.app-shell):has(#spk-backdate-root) { --shell-rail: 58px; }
+  body:not(.app-shell):has(#spk-backdate-root) .app-header { height: 72px !important; min-height: 72px !important; padding: 8px 10px !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .app-brand { gap: 7px !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .app-brand-logo { flex-basis: 36px !important; width: 36px !important; height: 36px !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .app-brand-title { font-size: 12px !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .app-brand-subtitle { font-size: 9px !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .app-action { width: 35px !important; min-height: 35px !important; height: 35px !important; padding: 0 !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .app-action span { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .main { padding: 87px 12px 25px !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .sidebar { padding-inline: 5px !important; }
+  body:not(.app-shell):has(#spk-backdate-root) .sidebar-toggle { width: 42px !important; min-width: 42px !important; height: 42px !important; min-height: 42px !important; flex-basis: 42px !important; }
+}
+
+/* Keep the fluid Backdate layout on phone-sized screens. */
+html:not(.sim-spk-reference-locked):has(#spk-backdate-root) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  zoom: 1 !important;
+  overflow-x: clip !important;
+}
+html:not(.sim-spk-reference-locked):has(#spk-backdate-root) body.app-shell.reference-admin,
+html:not(.sim-spk-reference-locked):has(#spk-backdate-root) body.app-shell.reference-admin #spk-backdate-root.layout {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+html:not(.sim-spk-reference-locked):has(#spk-backdate-root) body.app-shell.reference-admin .sidebar {
+  box-sizing: border-box !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+}
+html:not(.sim-spk-reference-locked):has(#spk-backdate-root) body.app-shell.reference-admin .main {
+  box-sizing: border-box !important;
+  width: calc(100% - var(--shell-rail)) !important;
+  min-width: 0 !important;
+  margin-left: var(--shell-rail) !important;
+  padding-top: 116px !important;
+}
+@media (max-width: 900px) {
+  html:not(.sim-spk-reference-locked):has(#spk-backdate-root) body.app-shell.reference-admin .main {
+    padding-top: 102px !important;
+  }
+}
+@media (max-width: 620px) {
+  html:not(.sim-spk-reference-locked):has(#spk-backdate-root) body.app-shell.reference-admin .main {
+    padding-top: 87px !important;
+  }
+}

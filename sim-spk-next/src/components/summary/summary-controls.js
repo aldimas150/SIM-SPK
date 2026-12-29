@@ -1,4 +1,4 @@
-import { e, fmt_num, date, safe, sum, date_id, authIconPlaceholder, logoutButton } from '../../lib/utils/legacy-view-helpers.js';
+import { e, fmt_num, safe, sum, date_id, authIconPlaceholder, logoutButton } from '../../lib/utils/legacy-view-helpers.js';
 export function renderSummaryControls(model){
 const { d, user, success, error, edit, isAdmin, msg, imports, total, per, pg, rows, totals, monthDays, calendarDays, monthLabel, importId, previousImportId, currentImport, detailRows, chartOpen, chartClasses, chartEmpty, spkRecordsByDate, pics, sectionOptions, sectionAdminCatalog, editingPicCode, chartIdentities, calendarPayload, today } = model;
 let out='';
@@ -12,7 +12,7 @@ let out='';
     out += "<span style=\"font-size:14px\">%</span></div><div class=\"kpi-note\">Dari total SPK periode ini</div></article><article class=\"kpi lead-time\"><div class=\"kpi-label\">Lead Time SPK</div><div class=\"kpi-value\">";
     out += Number.isFinite(totals['lead_time_spk']) ? String(fmt_num(totals['lead_time_spk'], 1)) : "—";
     out += "<span class=\"kpi-unit\"> hari</span></div><div class=\"kpi-note\">Rata-rata durasi SPK OPEN</div></article></section>\n <section class=\"panel\" aria-labelledby=\"matrixTitle\"><div class=\"matrix-banner\"><strong id=\"matrixTitle\">Monitoring SPK Estate PG1</strong><span class=\"matrix-update\">Update <time>";
-    out += String(e(date(currentImport['updated_at'])));
+    out += totals.reference_date ? e(totals.reference_date.split('-').reverse().join('/')) : '-';
     out += "</time></span></div>\n <div class=\"matrix-tools\"><div class=\"matrix-filter-group\"><input id=\"matrixSearch\" type=\"search\" placeholder=\"Cari nama petugas\" aria-label=\"Cari nama petugas\"><select id=\"matrixSection\" aria-label=\"Filter bagian\"><option value=\"\">Semua bagian</option>";
     for (const section of [...new Set(rows.map(r => r.bagian).filter(Boolean))].sort()) {
         out += "<option value=\"";

@@ -1,0 +1,57 @@
+/*
+ * Shared visual contracts for all SIM-SPK dashboard pages.
+ * Business-specific tables and features remain unchanged.
+ */
+:root {
+  --spk-shell-surface: #fff;
+  --spk-shell-background: #f4f7f6;
+  --spk-shell-ink: #173e2e;
+  --spk-shell-accent: #087246;
+  --spk-shell-border: #e0e9e5;
+}
+body.app-shell {
+  background: var(--spk-shell-background) !important;
+  color: #1d3028;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body.app-shell .sidebar .side-nav-link {
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  margin: 0 !important;
+  padding: 0 12px !important;
+}
+body.app-shell .sidebar .side-nav-link.active {
+  background: #eaf5f0 !important;
+  color: #087246 !important;
+  box-shadow: none;
+}
+body.app-shell.sidebar-expanded .sidebar .side-nav-link {
+  justify-content: flex-start;
+  padding-left: 14px !important;
+}
+body.app-shell .app-brand-title {
+  color: var(--spk-shell-ink);
+  font-weight: 800;
+}
+body.app-shell .app-brand-subtitle {
+  color: #667971;
+}
+body.app-shell .page-heading h1,
+body.app-shell .page-head h1 {
+  color: var(--spk-shell-ink);
+  letter-spacing: -.5px;
+}
+body.app-shell .sidebar .side-nav-link:focus-visible,
+body.app-shell .sidebar-toggle:focus-visible,
+body.app-shell .app-action:focus-visible {
+  outline: 2px solid #71b79a;
+  outline-offset: 2px;
+}
+@media(max-width: 620px) {
+  body.app-shell .sidebar .side-nav-link {
+    height: 44px;
+    min-height: 44px;
+  }
+}

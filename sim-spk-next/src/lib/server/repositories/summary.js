@@ -14,3 +14,10 @@ export function getAnalysisRows(importId) {
     [importId],
   );
 }
+
+export function getHeadersForBackdate(importId) {
+  return q(
+    'SELECT spk_code,created_by,raw_data FROM spk_headers WHERE spk_import_id=? ORDER BY id',
+    [importId],
+  );
+}

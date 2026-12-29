@@ -1,57 +1,22 @@
 'use client';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import { useReferenceScale } from '../../hooks/useReferenceScale.js';
 import { login } from '../ui/login-template.js';
 import { upload } from '../imports/upload-template.js';
 import { section_admins } from '../pics/section-admins-template.js';
 import { summary } from '../summary/summary-template.js';
 const views={login,upload,section_admins,summary};
-import {LoadingProvider,useLoading} from './LoadingContext.jsx';
+import {minimumPageMs} from './page-loading.js';
+import {LoadingProvider,useLoading,beginPageTransition} from './LoadingContext.jsx';
 import {mountLucideIcons} from '../ui/lucideIconSystem.jsx';
 import {enhanceSummary} from '../summary/smooth.js';
 import {bindSummarySelection} from '../../hooks/useSummarySelection.js';
 import {syncEmptyWorkflowChart} from '../charts/sync-empty-workflow-chart.js';
 let csrf='';
-const navigationHandoffKey='sim-spk-navigation-loading';
 
-function beginPageTransition(url,message,startLoading,{replace=false,startedAt=Date.now()}={}){
-  try{
-    sessionStorage.setItem(navigationHandoffKey,JSON.stringify({url:new URL(url,location.href).href,message,startedAt}));
-  }catch{}
-  startLoading(message,{immediate:true,minimumDurationMs:450,startedAt,priority:10});
-  if(replace)location.replace(url);
-  else location.assign(url);
-}
-
-const pageMessage=target=>{
-  if(target==='portal')return {title:'Memuat Laman',description:'Membuka Portal Dashboard...'};
-  if(target==='summary'||target==='detail')return {title:'Memuat Laman',description:'Membuka Summary Monitoring SPK...'};
-  if(target==='import')return {title:'Memuat Laman',description:'Membuka halaman Upload Data...'};
-  if(target==='section_admins')return {title:'Memuat Laman',description:'Membuka halaman PIC per Bagian...'};
-  if(target==='login')return {title:'Memuat Laman',description:'Membuka halaman Login...'};
-  return {title:'Memuat Sistem',description:'Membuka Sistem Monitoring SPK...'};
-};
-
-const requestMessage=(target,body,method,explicitMessage)=>{
-  if(method==='GET'){
-    if(target==='session')return explicitMessage??pageMessage('summary');
-    if(target==='export')return {title:'Menyiapkan File',description:'Menyiapkan file untuk diunduh...'};
-    return {title:'Memuat Data',description:'Mengambil data Monitoring SPK...'};
-  }
-  if(target==='login')return {title:'Memproses Login',description:'Memverifikasi akun Administrator...'};
-  if(target==='logout')return {title:'Keluar dari Sistem',description:'Mengakhiri sesi pengguna...'};
-  if(target==='import')return {title:'Memproses Data',description:'Mengolah file Header dan Analisa...'};
-  if(target==='delete_import'||body?.get('action')==='delete')return {title:'Menghapus Data',description:'Sedang memproses penghapusan...'};
-  if(target==='section_admins')return {title:'Menyimpan Data',description:'Mohon tunggu sebentar...'};
-  return {title:'Memproses Data',description:'Mohon tunggu sebentar...'};
-};
-
-async function api(target,query={},body,startLoading,explicitMessage){
+async function api(target,query={},body,startLoading){
   const method=body?'POST':'GET';
-  const minimumDurationMs=method==='POST'||target==='session'?450:0;
-  const stop=startLoading(requestMessage(target,body,method,explicitMessage),{
-    minimumDurationMs,
-    ...(target==='session'?{immediate:true,priority:10}:{}),
-  });
+  const stop=startLoading({ minimumDurationMs: body ? minimumPageMs : 0 });
   try{
     if(body)body.set('_csrf',csrf);
     let response;
@@ -76,7 +41,6 @@ function App({page}){
   const params=new URLSearchParams(typeof window==='undefined'?'':location.search);
   const ref=useRef(null);
   const pendingForms=useRef(new WeakSet());
-  const navigationStop=useRef(null);
   const initialStop=useRef(null);
   const [doc,setDoc]=useState(null);
   const [authStatus,setAuthStatus]=useState('checking');
@@ -84,78 +48,32 @@ function App({page}){
   const [selectedDate,setSelectedDate]=useState(null);
   const selectedUserCode=selectedUser?.createdBy??null;
   const [error,setError]=useState('');
-  const {startLoading,withLoading}=useLoading();
+  const {startLoading}=useLoading();
 
-  // Keep the Summary dashboard composition identical to the 1649px reference
-  // on desktops, laptops and tablets, rather than changing the KPI grid at
-  // each browser/device width. Phones keep the existing readable mobile view.
-  useLayoutEffect(()=>{
-    if(!['summary','login','import','section_admins'].includes(page))return;
-    const root=document.documentElement;
-    const syncReferenceScale=()=>{
-      const width=window.innerWidth;
-      const locked=width>=768;
-      root.classList.toggle('sim-spk-reference-locked',locked);
-      if(locked){
-        const scale=width/1649;
-        root.style.setProperty('--spk-reference-scale',String(scale));
-        root.style.setProperty('--spk-reference-screen-height',`${Math.ceil(window.innerHeight/scale)}px`);
-      }else{
-        root.style.removeProperty('--spk-reference-scale');
-        root.style.removeProperty('--spk-reference-screen-height');
-      }
-    };
-    syncReferenceScale();
-    window.addEventListener('resize',syncReferenceScale,{passive:true});
-    window.addEventListener('orientationchange',syncReferenceScale);
-    return()=>{
-      window.removeEventListener('resize',syncReferenceScale);
-      window.removeEventListener('orientationchange',syncReferenceScale);
-      root.classList.remove('sim-spk-reference-locked');
-      root.style.removeProperty('--spk-reference-scale');
-      root.style.removeProperty('--spk-reference-screen-height');
-    };
-  },[page]);
+  useReferenceScale(['summary', 'login', 'import', 'section_admins'].includes(page));
 
   useLayoutEffect(()=>{
     let active=true;
-    initialStop.current=startLoading(pageMessage(page),{immediate:true,priority:9});
-    try{
-      const saved=sessionStorage.getItem(navigationHandoffKey);
-      if(saved){
-        sessionStorage.removeItem(navigationHandoffKey);
-        const handoff=JSON.parse(saved);
-        const destination=new URL(handoff.url,location.href);
-        if(destination.pathname===location.pathname&&destination.search===location.search){
-          const elapsed=Math.max(0,Date.now()-Number(handoff.startedAt||Date.now()));
-          navigationStop.current=startLoading(handoff.message||pageMessage(page),{
-            immediate:true,
-            minimumDurationMs:Math.max(0,450-elapsed),
-            priority:10
-          });
-        }
-      }
-    }catch{sessionStorage.removeItem(navigationHandoffKey);}
-    const stopNavigation=()=>{navigationStop.current?.();navigationStop.current=null;};
+    initialStop.current=startLoading();
     (async()=>{
       try{
-        const session=await api('session',{},null,startLoading,pageMessage(page));
+        const session=await api('session',{},null,startLoading);
         if(!active)return;
         setAuthStatus(session.user?.role==='admin'?'admin':'public');
         if(page==='detail'){
-          beginPageTransition('/?page=summary#openSpkDetail',pageMessage('summary'),startLoading,{replace:true});
+          beginPageTransition('/?page=summary#openSpkDetail',startLoading,{replace:true});
           return;
         }
         if(!['summary','login','import','section_admins'].includes(page)){
-          beginPageTransition('/?page=summary',pageMessage('summary'),startLoading,{replace:true});
+          beginPageTransition('/?page=summary',startLoading,{replace:true});
           return;
         }
         if(!session.user&&['import','section_admins'].includes(page)){
-          beginPageTransition('/?page=login',pageMessage('login'),startLoading,{replace:true});
+          beginPageTransition('/?page=login',startLoading,{replace:true});
           return;
         }
         if(session.user&&page==='login'){
-          beginPageTransition('/?page=import',pageMessage('import'),startLoading,{replace:true});
+          beginPageTransition('/?page=import',startLoading,{replace:true});
           return;
         }
         let data={};
@@ -166,7 +84,7 @@ function App({page}){
         }catch(requestError){
           if(!session.user&&page==='summary'){
             sessionStorage.setItem('spkError',requestError.message);
-            beginPageTransition('/?page=login',pageMessage('login'),startLoading,{replace:true});
+            beginPageTransition('/?page=login',startLoading,{replace:true});
             return;
           }
           throw requestError;
@@ -174,7 +92,7 @@ function App({page}){
         if(data.empty){
           sessionStorage.setItem('spkError','Belum ada data import. Silakan login sebagai Admin untuk mengunggah data Header dan Analisa.');
           const nextPage=session.user?'import':'login';
-          beginPageTransition('/?page='+nextPage,pageMessage(nextPage),startLoading,{replace:true});
+          beginPageTransition('/?page='+nextPage,startLoading,{replace:true});
           return;
         }
         const context={
@@ -188,7 +106,7 @@ function App({page}){
         if(active)setDoc(new DOMParser().parseFromString(html,'text/html'));
       }catch(requestError){
         if(active){setAuthStatus('error');setError(requestError.message||'Terjadi kesalahan saat memuat halaman.');}
-        stopNavigation();
+        if(!active)return;
         initialStop.current?.();initialStop.current=null;
       }
     })();
@@ -213,7 +131,7 @@ function App({page}){
       }
       document.head.append(element.cloneNode(true));
     }
-    const themeHref=new URL('/assets/css/ggf-theme.css?v=20261220-dashboard-reference-16',location.href).href;
+    const themeHref=new URL('/assets/css/ggf-theme.css?v=20261229-spk-age',location.href).href;
     let themeLink=[...document.head.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href===themeHref);
     if(!themeLink){themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href=themeHref;}
     document.head.append(themeLink);
@@ -229,6 +147,95 @@ function App({page}){
       if(!lockedLink){lockedLink=document.createElement('link');lockedLink.rel='stylesheet';lockedLink.href=lockedHref;}
       document.head.append(lockedLink);
     }
+    // Legacy templates inject their own stylesheets after the App Router CSS.
+    // Reappend the shared visual reference last to keep every dashboard coherent.
+    const irrigationHref = new URL('/assets/css/irrigation-reference.css?v=20261225-3', location.href).href;
+    let irrigationLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.href === irrigationHref);
+    if (!irrigationLink) {
+      irrigationLink = document.createElement('link');
+      irrigationLink.rel = 'stylesheet';
+      irrigationLink.href = irrigationHref;
+    }
+    document.head.append(irrigationLink);
+    // The legacy templates add inline styles after initial Next.js CSS; append
+    // the polish layer last so upload and PIC views match the React dashboards.
+    const polishHref = new URL('/assets/css/dashboard-polish.css?v=20261225-4', location.href).href;
+    let polishLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.href === polishHref);
+    if (!polishLink) {
+      polishLink = document.createElement('link');
+      polishLink.rel = 'stylesheet';
+      polishLink.href = polishHref;
+    }
+    document.head.append(polishLink);
+    // The upload-only visual reference must win over legacy fixed-size rules.
+    // Other dashboards keep their existing shared design.
+    if (page === 'import') {
+      const importReferenceHref = new URL('/assets/css/import-page-reference.css?v=20261229-history-1', location.href).href;
+      let importReferenceLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+        .find(link => link.href === importReferenceHref);
+      if (!importReferenceLink) {
+        importReferenceLink = document.createElement('link');
+        importReferenceLink.rel = 'stylesheet';
+        importReferenceLink.href = importReferenceHref;
+      }
+      document.head.append(importReferenceLink);
+    }
+    // PIC-only visual reference. Loaded after inherited template and theme CSS,
+    // without modifying data, routes, the PIC forms, or other dashboard pages.
+    if (page === 'section_admins') {
+      const picReferenceHref = new URL('/assets/css/pic-page-reference.css?v=20261229-2', location.href).href;
+      let picReferenceLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+        .find(link => link.href === picReferenceHref);
+      if (!picReferenceLink) {
+        picReferenceLink = document.createElement('link');
+        picReferenceLink.rel = 'stylesheet';
+        picReferenceLink.href = picReferenceHref;
+      }
+      document.head.append(picReferenceLink);
+    }
+    // Reapply the neutral black text palette after each legacy/page-specific CSS.
+    const textBlackHref = new URL('/assets/css/text-black.css?v=20261226-1', location.href).href;
+    let textBlackLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.href === textBlackHref);
+    if (!textBlackLink) {
+      textBlackLink = document.createElement('link');
+      textBlackLink.rel = 'stylesheet';
+      textBlackLink.href = textBlackHref;
+    }
+    document.head.append(textBlackLink);
+    // Shared reference-sized header + sidebar must be the final visual layer on
+    // legacy Summary / Import / PIC pages, including after their inline styles.
+    const headerNavHref = new URL('/assets/css/dashboard-header-nav.css?v=20261226-1', location.href).href;
+    let headerNavLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.href === headerNavHref);
+    if (!headerNavLink) {
+      headerNavLink = document.createElement('link');
+      headerNavLink.rel = 'stylesheet';
+      headerNavLink.href = headerNavHref;
+    }
+    document.head.append(headerNavLink);
+    // Reuse the same type-role layer after legacy styles are inserted.
+    const typographyHref = new URL('/assets/css/typography.css?v=20261229-1', location.href).href;
+    let typographyLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.href === typographyHref);
+    if (!typographyLink) {
+      typographyLink = document.createElement('link');
+      typographyLink.rel = 'stylesheet';
+      typographyLink.href = typographyHref;
+    }
+    document.head.append(typographyLink);
+    // Keep typography consistent after every legacy template stylesheet.
+    const consistencyHref = new URL('/assets/css/typography-consistency.css?v=20261228-1', location.href).href;
+    let consistencyLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
+      .find(link => link.href === consistencyHref);
+    if (!consistencyLink) {
+      consistencyLink = document.createElement('link');
+      consistencyLink.rel = 'stylesheet';
+      consistencyLink.href = consistencyHref;
+    }
+    document.head.append(consistencyLink);
     const host=ref.current;
     // Do not expose legacy markup before all layout styles have arrived.
     const stylesReady=Promise.all([...document.head.querySelectorAll('link[rel="stylesheet"]')].map(link=>new Promise((resolve,reject)=>{
@@ -245,13 +252,23 @@ function App({page}){
     doc.body.querySelectorAll('script').forEach(script=>script.remove());
     host.style.visibility='hidden';
     host.innerHTML=doc.body.innerHTML;
+    const nav=host.querySelector('.side-nav');
+    if(nav){
+      const link=document.createElement('a');
+      link.className='side-nav-link';
+      link.href='/backdate';
+      link.setAttribute('aria-label','SPK Backdate');
+      link.dataset.tooltipTitle='SPK Backdate';
+      link.dataset.tooltipDescription='Rekap SPK Backdate.';
+      link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M12 13v4l3 1"/></svg><span class="side-nav-label">SPK Backdate</span>';
+      nav.append(link);
+    }
     const iconRoots=mountLucideIcons(host);
     const stopSmooth=page==='summary'?enhanceSummary(host):()=>{};
     let active=true;
-    const finishNavigation=()=>{navigationStop.current?.();navigationStop.current=null;};
 
     const initialize=async()=>{
-      const stop=startLoading(pageMessage(page));
+      const stop=startLoading();
       try{
         await stylesReady;
         if(!active)return;
@@ -275,24 +292,12 @@ function App({page}){
         if(!active)return;
         host.style.visibility='visible';
         if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
-      }finally{stop();finishNavigation();initialStop.current?.();initialStop.current=null;}
+      }finally{stop();initialStop.current?.();initialStop.current=null;}
     };
-    initialize().catch(loadError=>{setError(loadError.message);finishNavigation();});
+    initialize().catch(loadError=>{setError(loadError.message);});
 
-    const navigateWithLoading=(url,loadingMessage,startedAt=Date.now())=>{
-      beginPageTransition(url,loadingMessage,startLoading,{startedAt});
-    };
-
-    const click=event=>{
-      const anchor=event.target instanceof Element?event.target.closest('a[href]'):null;
-      if(!anchor||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-      const url=new URL(anchor.href,location.href);
-      if(anchor.dataset.generatedDownload==='true'||url.protocol==='blob:'||url.protocol==='data:')return;
-      if(url.origin!==location.origin)return;
-      if(anchor.hasAttribute('download'))return;
-      if(url.pathname!=='/'||!url.searchParams.has('page')||url.hash)return;
-      if(url.href===location.href)return;
-      navigateWithLoading(url.href,pageMessage(url.searchParams.get('page')));
+    const navigateWithLoading=(url,startedAt=Date.now())=>{
+      beginPageTransition(url,startLoading,{startedAt});
     };
 
     const submit=async event=>{
@@ -307,7 +312,7 @@ function App({page}){
       if(form.method.toLowerCase()==='get'){
         const query=Object.fromEntries([...formData].filter(([key])=>key!=='page'));
         const url='/?'+new URLSearchParams({page:target,...query});
-        navigateWithLoading(url,pageMessage(target));
+        navigateWithLoading(url);
         return;
       }
       pendingForms.current.add(form);
@@ -318,7 +323,7 @@ function App({page}){
         const result=await api(target,{},formData,startLoading);
         if(result.message)sessionStorage.setItem('spkSuccess',result.message);
         const nextPage=target==='login'?'import':target==='logout'?'login':target==='delete_import'?'import':target;
-        navigateWithLoading('/?'+new URLSearchParams({page:nextPage}),pageMessage(nextPage),operationStartedAt);
+        navigateWithLoading('/?'+new URLSearchParams({page:nextPage}),operationStartedAt);
       }catch(submitError){
         setError(submitError.message||'Permintaan gagal. Silakan coba lagi.');
         pendingForms.current.delete(form);
@@ -328,17 +333,15 @@ function App({page}){
 
     // Listen at document level so controls created by view scripts and later
     // page additions receive the same navigation and form loading behavior.
-    document.addEventListener('click',click,true);
     document.addEventListener('submit',submit);
     return()=>{
       active=false;
-      document.removeEventListener('click',click,true);
       document.removeEventListener('submit',submit);
       stopSmooth();
       iconRoots.cleanups.forEach(cleanup=>cleanup());
       iconRoots.forEach(root=>root.unmount());
     };
-  },[doc,startLoading,withLoading]);
+  },[doc,startLoading]);
 
   useEffect(()=>{
     if(!doc||page!=='summary')return;
@@ -396,6 +399,6 @@ function App({page}){
   </>;
 }
 
-export default function LegacyClient({page='summary'}){return <LoadingProvider><App key={page} page={page}/></LoadingProvider>;}
+export default function LegacyClient({page='summary'}){return <LoadingProvider page={page}><App key={page} page={page}/></LoadingProvider>;}
 
 

@@ -28,6 +28,7 @@ function createNavigation({year,month,initialValues=[50,30,20],responseForPeriod
   }));
   const periods=[{id:'active',year,month,label:`${month}/${year}`}];
   const requests=[];
+  const loading=[];
   const elements={
     closeMonthLabel:label,
     closeEmptyMessage:message,
@@ -45,7 +46,12 @@ function createNavigation({year,month,initialValues=[50,30,20],responseForPeriod
     __spkPeriods:periods,
     __spkCurrentImport:'active',
     Chart:{getChart(){return chart;}},
-    dispatchEvent(){},
+    dispatchEvent(event){
+      if(event.type==='spk:loading-start'){
+        loading.push('start');
+        event.detail.stop=()=>loading.push('stop');
+      }
+    },
   };
   class CustomEvent{constructor(type,options){this.type=type;this.detail=options?.detail}}
   const context={
@@ -59,7 +65,7 @@ function createNavigation({year,month,initialValues=[50,30,20],responseForPeriod
     },
   };
   vm.runInNewContext(script,context);
-  return {buttons,chart,label,message,requests,summaries};
+  return {buttons,chart,label,message,requests,summaries,loading};
 }
 
 const closeData=(values=[40,35,25])=>({
@@ -73,6 +79,7 @@ test('month navigation crosses year boundaries and updates close chart and summa
     responseForPeriod:(year,month)=>closeData(year===2026&&month===12?[55.5,34.2,10.3]:[60.1,29.9,10]),
   });
   await ui.buttons[0].click();
+  assert.deepEqual(ui.loading,['start','stop']);
   assert.match(ui.requests[0],/period_year=2026/);
   assert.match(ui.requests[0],/period_month=12/);
   assert.equal(ui.label.textContent,'Desember 2026');

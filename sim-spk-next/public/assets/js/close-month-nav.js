@@ -59,15 +59,8 @@
     const targetMonth=targetDate.getUTCMonth()+1;
     isLoading=true;
     buttons.forEach(item=>{item.disabled=true});
-    const overlay=document.querySelector('.global-loading-overlay');
-    if(overlay){
-      overlay.classList.add('is-visible');
-      overlay.setAttribute('aria-hidden','false');
-      const title=overlay.querySelector('.global-loading-title');
-      const description=overlay.querySelector('.global-loading-description');
-      if(title)title.textContent='Memuat Data';
-      if(description)description.textContent='Mengambil grafik SPK Close...';
-    }
+    const loading = {};
+    window.dispatchEvent(new CustomEvent('spk:loading-start', { detail: loading }));
     try{
       const query=new URLSearchParams({page:'summary',period_year:String(targetYear),period_month:String(targetMonth)});
       const response=await fetch('/api?'+query,{credentials:'same-origin',headers:{Accept:'application/json'}});
@@ -83,7 +76,7 @@
     }finally{
       isLoading=false;
       buttons.forEach(item=>{item.disabled=false});
-      if(overlay){overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true')}
+      loading.stop?.();
     }
   }));
 })();
