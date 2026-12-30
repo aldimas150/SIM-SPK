@@ -393,3 +393,49 @@
   :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-pics .name-panel[aria-labelledby="adminNamesTitle"] .table { min-width: 760px !important; }
   :is(html, html.sim-spk-reference-locked) body.app-shell.reference-admin.reference-pics .name-panel[aria-labelledby="adminNamesTitle"] .table :is(th,td) { padding-left: 17px !important; padding-right: 17px !important; }
 }
+
+/* Edit Penanggung Jawab */
+body.reference-pics:has(#picEditDialog[open]) { overflow: hidden; }
+#picEditDialog {
+  width: min(450px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 4vw, 24px);
+  margin: auto;
+  border: 1px solid #e0e9e3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 64px rgb(9 41 28 / 20%);
+}
+#picEditDialog::backdrop { background: rgb(10 29 23 / 45%); }
+#picEditDialog form { display: grid; gap: 16px; margin: 0; }
+#picEditDialog .pic-edit-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8eeea;
+}
+#picEditDialog h2 { font-size: 19px; font-weight: 700; margin: 0; }
+#picEditDialog .pic-edit-close {
+  flex: 0 0 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+}
+#picEditDialog .pic-edit-close:is(:hover,:focus-visible) { background: #edf6f1; }
+#picEditDialog .alert { margin: 0; padding: 10px 12px; }
+#picEditDialog .form-label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+#picEditDialog .form-control { min-height: 42px; border-radius: 9px; }
+#picEditDialog .form-control:focus { border-color: #178256; box-shadow: 0 0 0 3px #17825621; }
+body.reference-pics #picEditDialog .row-actions {
+  justify-content: flex-end !important;
+  padding-top: 4px;
+}
+body.reference-pics #picEditDialog .row-actions .btn {
+  min-height: 38px !important;
+  padding-inline: 16px !important;
+}

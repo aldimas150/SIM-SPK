@@ -27,6 +27,14 @@ test('Backdate selection matches exact user or section and keeps search scoped',
 import { calculateBackdateFromRecords } from '../src/lib/calculations/spk-backdate.js';
 import { buildBackdateChartData } from '../src/lib/calculations/backdate-chart-data.js';
 
+test('unregistered codes count toward Backdate totals without adding admins', () => {
+  const headers = [{ spk_code: '100', created_by: 'NEW', raw_data: { bagian: 'A' } }];
+  const report = calculateBackdateFromRecords(headers, [{ created_by: 'PIC', display_name: 'Ana', section_name: 'A' }]);
+  assert.deepEqual(report.admin.map(row => row.labels[1]), ['PIC']);
+  assert.equal(report.total, 1);
+  assert.equal(report.sections[0].values[0], 1);
+});
+
 test('Backdate ranks recaps by count, details by days and section bars by percentage', () => {
   const headers = [1, 0, 9, 8].map((days, i) => ({
     spk_code: String(i + 1),

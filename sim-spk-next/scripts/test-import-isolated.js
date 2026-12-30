@@ -151,15 +151,23 @@ try {
     return { originalname: name + '.xlsx', size: buffer.length, buffer };
   };
   const replace = (numbers, status, extra = []) => ingest(
-    excelFile('Header', [['Kode SPK', 'SPK Status'], ...numbers.map(n => [n, status])]),
+    excelFile('Header', [['Kode SPK', 'SPK Status', 'Created By'], ...numbers.map(n =>
+      [n, status, n === 'A' ? 'MIGRATION-TEST-RENAMED' : 'UNREGISTERED-PIC'])]),
     excelFile('Analisa', [['No.SPK', 'Tgl.SPK'], ...numbers.concat(extra).map(n => [n, '2099-01-01'])]),
     1,
   );
   await replace(['A', 'B'], 'Open');
   const january = await summary();
+  assert.equal(january.totals.total_spk, 2);
+  assert.equal(january.rows.find(r => r.created_by === 'MIGRATION-TEST-RENAMED').total, 1);
+  assert.equal(january.rows.some(r => r.created_by === 'UNREGISTERED-PIC'), false);
   await replace(['B'], 'Close');
   await assert.rejects(() => replace(['C'], 'Open', ['MISSING']), /SPK tidak ditemukan/);
   const replaced = await summary(january.importId);
+  const catalog = (await (await callApi('section_admins', { cookie: adminCookie })).json()).pics;
+  assert.equal(catalog.find(p => p.created_by === 'MIGRATION-TEST-RENAMED').active, true);
+  assert.ok(catalog.every(pic => pic.active), 'Registered PICs stay active without SPKs');
+  assert.equal(catalog.some(p => p.created_by === 'UNREGISTERED-PIC'), false);
   assert.equal(replaced.totals.total_spk, 1);
   assert.equal(replaced.totals.open, 0);
   assert.equal(replaced.totals.daily[1], 0);

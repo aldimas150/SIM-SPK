@@ -381,6 +381,7 @@ body.app-shell #openSpkDetail .panel-title,body.app-shell .workflow-card .panel-
 body.app-shell .paired-cards > :is(#openSpkDetail,.workflow-card) .panel-head{min-height:48px!important;padding:10px 16px!important;}
 body.app-shell .paired-cards #openSpkDetail > .panel-body{padding-top:6px!important;}
 body.app-shell .paired-cards .workflow-card .workflow-chart{padding-top:0!important;}
+body.app-shell #openDetailCaption{padding-inline-start:calc(20px + 8px); /* Heading icon and gap */}
 body.app-shell #openDetailCaption[hidden]{display:none!important;}
 body.app-shell .kpi-grid>.kpi .kpi-value{font-size:var(--font-stat)!important;font-weight:var(--font-weight-bold)!important;line-height:var(--line-height-stat)!important}
 
@@ -1105,3 +1106,12 @@ body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td.open,
 body.app-shell.summary-dashboard #activityMatrix .excel-table tfoot td.total{background:#dcebdd!important;color:#000!important;border-color:var(--soft-line)!important}
 body.app-shell.summary-dashboard #activityMatrix .excel-table th.today{box-shadow:inset 0 0 0 2px #7fbfa5!important}
 body.app-shell.summary-dashboard #activityMatrix .excel-table td.today{box-shadow:inset 1px 0 #a8d3c1,inset -1px 0 #a8d3c1!important}
+
+/* Shared import and PIC delete confirmation */
+.delete-dialog{width:min(470px,calc(100% - 28px));padding:0;border:1px solid #e1e8e5;border-radius:16px;background:#fff;color:#1d3028;box-shadow:0 24px 70px rgba(15,42,31,.24)}
+.delete-dialog::backdrop{background:rgba(12,31,23,.48);backdrop-filter:blur(2px)}
+.delete-dialog-body{padding:24px}
+.delete-dialog h2{margin:0 0 10px;color:#20354d;font-size:19px;font-weight:800}
+.delete-dialog p{margin:0;color:#647386;font-size:13px;line-height:1.55}
+.delete-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.delete-dialog p{overflow-wrap:anywhere}

@@ -23,6 +23,32 @@ test('each migrated view retains its existing HTML document and form structure',
   }
 });
 
+test('PIC editing keeps the table read-only and isolates the save form in a dialog', () => {
+  const html = section_admins({ data, user: { role: 'admin' }, edit: 'X' });
+  const table = html.match(/<tbody\b[^>]*>[\s\S]*?<\/tbody>/)?.[0];
+  assert.match(table, />Edit</);
+  assert.match(table, /aria-controls="picDeleteDialog"/);
+  assert.doesNotMatch(table, /name="(?:new_code|section|name)"/);
+  const dialog = html.match(/<dialog\b[^>]*>[\s\S]*?<\/dialog>/)?.[0];
+  assert.match(dialog, /name="action" value="save"/);
+  for (const field of ['code', 'new_code', 'section', 'name']) {
+    assert.ok(dialog.includes(`name="${field}"`), field);
+  }
+  assert.match(dialog, />Batal</);
+  assert.match(dialog, />Simpan</);
+});
+
+test('PIC deletion requires confirmation outside the table', () => {
+  const html = section_admins({ data, user: { role: 'admin' } });
+  assert.doesNotMatch(html, /confirm\s*\(/);
+  const table = html.match(/<tbody\b[^>]*>[\s\S]*?<\/tbody>/)[0];
+  assert.doesNotMatch(table, /type="submit"/);
+  const dialog = html.match(/<dialog[^>]*id="picDeleteDialog"[\s\S]*?<\/dialog>/)[0];
+  assert.match(dialog, /name="action" value="delete"/);
+  assert.match(dialog, /type="button"[^>]*autofocus>Batal/);
+  assert.match(dialog, /type="submit"[^>]*>Ya, Hapus/);
+});
+
 test('Summary template keeps its selected import and monitoring charts', () => {
   const html = summary({ data, user: null });
   assert.match(html, /window\.__spkCurrentImport=1/);

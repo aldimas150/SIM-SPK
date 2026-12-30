@@ -18,75 +18,67 @@ export function section_admins(ctx) {
     out += "\n <section class=\"name-panel mb-4\" aria-labelledby=\"addPicTitle\">\n  <div class=\"name-panel-head\"><h2 id=\"addPicTitle\">Tambah Penanggung Jawab</h2><p>Masukkan data PIC sesuai referensi Help. Kode identitas menjadi kunci pencocokan data SPK.</p></div>\n  <div class=\"name-panel-body\"><form class=\"add-pic-form\" method=\"POST\" action=\"/?page=section_admins\">";
     out += String("");
     out += "<input type=\"hidden\" name=\"action\" value=\"create\">\n   <div><label class=\"form-label\" for=\"newPicCode\">Kode identitas</label><input class=\"form-control form-control-sm\" id=\"newPicCode\" name=\"new_code\" placeholder=\"Masukkan kode identitas\" maxlength=\"100\" required></div>\n   <div><label class=\"form-label\" for=\"newPicSection\">Bagian</label><input class=\"form-control form-control-sm\" type=\"text\" id=\"newPicSection\" name=\"section\" placeholder=\"Masukkan nama bagian\" maxlength=\"255\" required>";
-    out += "</div>\n   <div><label class=\"form-label\" for=\"newPicName\">Nama Admin / PIC</label><input class=\"form-control form-control-sm\" id=\"newPicName\" name=\"name\" placeholder=\"Masukkan nama Admin / PIC\" maxlength=\"255\" required></div>\n   <button class=\"btn btn-save\" type=\"submit\">Tambah</button>\n  </form></div>\n </section>\n <section class=\"name-panel\" aria-labelledby=\"adminNamesTitle\">\n  <div class=\"name-panel-head\"><h2 id=\"adminNamesTitle\">Daftar Penanggung Jawab</h2><p>Edit nama atau bagian pada baris terkait. Perubahan langsung digunakan pada dashboard dan grafik.</p></div>\n  <div class=\"name-panel-body\">\n   <div class=\"table-responsive\"><table class=\"table table-hover\">\n    <thead><tr><th scope=\"col\">Kode identitas</th><th scope=\"col\">Bagian</th><th scope=\"col\">Nama Admin / PIC</th><th scope=\"col\">Aksi</th></tr></thead>\n    <tbody>";
+    out += "</div>\n   <div><label class=\"form-label\" for=\"newPicName\">Nama Admin / PIC</label><input class=\"form-control form-control-sm\" id=\"newPicName\" name=\"name\" placeholder=\"Masukkan nama Admin / PIC\" maxlength=\"255\" required></div>\n   <button class=\"btn btn-save\" type=\"submit\">Tambah</button>\n  </form></div>\n </section>\n <section class=\"name-panel\" aria-labelledby=\"adminNamesTitle\">\n  <div class=\"name-panel-head\"><h2 id=\"adminNamesTitle\">Daftar Penanggung Jawab</h2><p>Klik Edit untuk mengubah data penanggung jawab. Perubahan langsung digunakan pada dashboard dan grafik.</p></div>\n  <div class=\"name-panel-body\">\n   <div class=\"table-responsive\"><table class=\"table table-hover\">\n    <thead><tr><th scope=\"col\">Kode identitas</th><th scope=\"col\">Bagian</th><th scope=\"col\">Nama Admin / PIC</th><th scope=\"col\">Aksi</th></tr></thead>\n    <tbody>";
     for (const admin of sectionAdminCatalog) {
-        const code = admin.created_by, isEditing = editingPicCode !== "" && code.toUpperCase() === editingPicCode;
-        out += "<tr>\n     <td>";
-        if (isEditing) {
-            out += "<form id=\"picForm";
-            out += String(e(code));
-            out += "\" method=\"POST\" action=\"/?page=section_admins\">";
-            out += String("");
-            out += "<input type=\"hidden\" name=\"action\" value=\"save\"><input type=\"hidden\" name=\"code\" value=\"";
-            out += String(e(admin['created_by']));
-            out += "\"></form><input form=\"picForm";
-            out += String(e(code));
-            out += "\" class=\"form-control form-control-sm\" type=\"text\" name=\"new_code\" value=\"";
-            out += String(e(admin['created_by']));
-            out += "\" placeholder=\"Masukkan kode identitas\" maxlength=\"100\" aria-label=\"Kode identitas\" required>";
-        } else {
-            out += "<span class=\"readonly-value\">";
-            out += String(e(admin['created_by']));
-            out += "</span>";
-        }
-        out += "</td>\n     <td>";
-        if (isEditing) {
-            out += "<input form=\"picForm";
-            out += String(e(code));
-            out += "\" class=\"form-control form-control-sm\" type=\"text\" name=\"section\" value=\"";
-            out += String(e(admin['section']));
-            out += "\" placeholder=\"Masukkan nama bagian\" maxlength=\"255\" aria-label=\"Bagian untuk ";
-            out += String(e(admin['created_by']));
-            out += "\" required>";
-        } else {
-            out += "<span class=\"readonly-value\">";
-            out += String(e(admin['section'] || '-'));
-            out += "</span>";
-        }
-        out += "</td>\n     <td>";
-        if (isEditing) {
-            out += "<input form=\"picForm";
-            out += String(e(code));
-            out += "\" class=\"form-control form-control-sm\" type=\"text\" name=\"name\" value=\"";
-            out += String(e(admin['display_name']));
-            out += "\" placeholder=\"Masukkan nama Admin / PIC\" maxlength=\"255\" aria-label=\"Nama Admin atau PIC untuk ";
-            out += String(e(admin['created_by']));
-            out += "\" required>";
-        } else {
-            out += "<span class=\"readonly-value\">";
-            out += String(e(admin['display_name']));
-            out += "</span>";
-        }
-        out += "</td>\n     <td><div class=\"row-actions\">";
-        if (isEditing) {
-            out += "<button form=\"picForm";
-            out += String(e(code));
-            out += "\" class=\"btn btn-save\" type=\"submit\">Simpan</button><a class=\"btn btn-outline-success btn-cancel\" href=\"/?page=section_admins\">Batal</a>";
-        } else {
-            out += "<a class=\"btn btn-edit\" href=\"/?page=section_admins&amp;edit=";
-            out += String(encodeURIComponent(admin['created_by']));
-            out += "\">Edit</a><form method=\"POST\" action=\"/?page=section_admins\" onsubmit=\"return confirm('Hapus data PIC ini?')\">";
-            out += String("");
-            out += "<input type=\"hidden\" name=\"action\" value=\"delete\"><input type=\"hidden\" name=\"code\" value=\"";
-            out += String(e(admin['created_by']));
-            out += "\"><button class=\"btn btn-outline-danger\" type=\"submit\">Hapus</button></form>";
-        }
-        out += "</div></td>\n    </tr>";
+        const code = e(admin.created_by), section = e(admin.section), name = e(admin.display_name);
+        out += `<tr>
+          <td><span class="readonly-value">${code}</span></td>
+          <td><span class="readonly-value">${section || '-'}</span></td>
+          <td><span class="readonly-value">${name}</span></td>
+          <td><div class="row-actions">
+            <button class="btn btn-edit" type="button" aria-haspopup="dialog" aria-controls="picEditDialog"
+              data-code="${code}" data-section="${section}" data-name="${name}">Edit</button>
+            <button class="btn btn-outline-danger" type="button" aria-haspopup="dialog" aria-controls="picDeleteDialog"
+              data-code="${code}" data-section="${section}" data-name="${name}">Hapus</button>
+          </div></td>
+        </tr>`;
     }
-    out += "";
     if (!sectionAdminCatalog.length) {
-        out += "<tr><td colspan=\"4\" class=\"text-center text-secondary py-4\">Belum ada data PIC.</td></tr>";
+        out += '<tr><td colspan="4" class="text-center text-secondary py-4">Belum ada data PIC.</td></tr>';
     }
-    out += "</tbody>\n   </table></div>\n  </div>\n </section>\n</main>\n</div>\n<script src=\"assets/js/app-shell.js?v=20261212-chart-hover-tooltips\" defer></script>\n</body>\n</html>\n";
+    const selected = editingPicCode && sectionAdminCatalog.find(admin => admin.created_by.toUpperCase() === editingPicCode);
+    out += `</tbody></table></div></div></section></main></div>
+      <dialog id="picEditDialog" aria-labelledby="picEditTitle">
+        <form method="POST" action="/?page=section_admins">
+          <div class="pic-edit-heading">
+            <h2 id="picEditTitle">Edit Penanggung Jawab</h2>
+            <button type="button" class="pic-edit-close" data-dismiss-edit aria-label="Tutup">&times;</button>
+          </div>
+          <div class="alert alert-danger" role="alert" hidden></div>
+          <input type="hidden" name="action" value="save">
+          <input type="hidden" name="code" value="${e(selected?.created_by)}">
+          <div>
+            <label class="form-label" for="editPicCode">Kode identitas</label>
+            <input class="form-control" id="editPicCode" name="new_code" value="${e(selected?.created_by)}" maxlength="100" required autofocus>
+          </div>
+          <div>
+            <label class="form-label" for="editPicSection">Bagian</label>
+            <input class="form-control" id="editPicSection" name="section" value="${e(selected?.section)}" maxlength="255" required>
+          </div>
+          <div>
+            <label class="form-label" for="editPicName">Nama Admin / PIC</label>
+            <input class="form-control" id="editPicName" name="name" value="${e(selected?.display_name)}" maxlength="255" required>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-cancel" data-dismiss-edit>Batal</button>
+            <button type="submit" class="btn btn-save">Simpan</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="delete-dialog" id="picDeleteDialog" aria-labelledby="picDeleteTitle" aria-describedby="picDeleteMessage">
+        <form class="delete-dialog-body" method="POST" action="/?page=section_admins">
+          <h2 id="picDeleteTitle">Hapus data PIC?</h2>
+          <p id="picDeleteMessage">Apakah Anda yakin ingin menghapus data PIC ini?<br><span></span></p>
+          <div class="alert alert-danger" role="alert" hidden></div>
+          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="code" value="">
+          <div class="delete-dialog-actions">
+            <button type="button" class="btn btn-light" data-dismiss-delete autofocus>Batal</button>
+            <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+          </div>
+        </form>
+      </dialog>
+      <script src="assets/js/app-shell.js?v=20261212-chart-hover-tooltips" defer></script>
+    </body></html>`;
     return out;
 }

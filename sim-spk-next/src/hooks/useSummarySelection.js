@@ -21,7 +21,8 @@ export function bindSummarySelection(host, setSelectedUser, setSelectedDate) {
     if (!row) return;
     const createdBy = row.dataset.createdBy === '__empty__' ? '' : row.dataset.createdBy;
     const name = (nameButton?.textContent || row.querySelector('.name')?.textContent || '').trim();
-    setSelectedUser({ createdBy, name });
+    const section = (row.dataset.section || '').trim();
+    setSelectedUser({ createdBy, name, section });
     setSelectedDate(dayButton?.dataset.date || null);
   };
 

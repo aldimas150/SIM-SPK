@@ -49,7 +49,7 @@ function detailDate(value) {
  * The "Sheet2" directory in the old manual workbook is replaced by PIC per
  * Bagian, which is the directory already used by the Summary dashboard.
  */
-export function calculateBackdateFromRecords(headers = [], pics = []) {
+export function calculateBackdateFromRecords(headers = [], pics = null) {
   const byUser = new Map();
   const bySection = new Map();
   const users = new Map();
@@ -58,7 +58,7 @@ export function calculateBackdateFromRecords(headers = [], pics = []) {
   let missingDates = 0;
   let total = 0;
 
-  for (const pic of pics) {
+  for (const pic of pics ?? []) {
     if (number(pic.is_deleted)) continue;
     const code = key(pic.created_by);
     if (!code) continue;
@@ -115,7 +115,8 @@ export function calculateBackdateFromRecords(headers = [], pics = []) {
       missingDates += 1;
     }
 
-    if (user) {
+    // Only the admin table is scoped to the directory. All headers still count by section.
+    if (user && (pics === null || users.has(user))) {
       if (!users.has(user)) {
         users.set(user, {
           labels: [adminName || user, user, blank(section)],

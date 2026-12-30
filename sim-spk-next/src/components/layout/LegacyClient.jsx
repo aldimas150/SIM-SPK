@@ -4,6 +4,7 @@ import { useReferenceScale } from '../../hooks/useReferenceScale.js';
 import { login } from '../ui/login-template.js';
 import { upload } from '../imports/upload-template.js';
 import { section_admins } from '../pics/section-admins-template.js';
+import { bindPicDialogs } from '../pics/edit-dialog.js';
 import { summary } from '../summary/summary-template.js';
 const views={login,upload,section_admins,summary};
 import {minimumPageMs} from './page-loading.js';
@@ -131,7 +132,7 @@ function App({page}){
       }
       document.head.append(element.cloneNode(true));
     }
-    const themeHref=new URL('/assets/css/ggf-theme.css?v=20261229-spk-age',location.href).href;
+    const themeHref=new URL('/assets/css/ggf-theme.css?v=20261230-delete-dialog',location.href).href;
     let themeLink=[...document.head.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href===themeHref);
     if(!themeLink){themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href=themeHref;}
     document.head.append(themeLink);
@@ -185,7 +186,7 @@ function App({page}){
     // PIC-only visual reference. Loaded after inherited template and theme CSS,
     // without modifying data, routes, the PIC forms, or other dashboard pages.
     if (page === 'section_admins') {
-      const picReferenceHref = new URL('/assets/css/pic-page-reference.css?v=20261229-2', location.href).href;
+      const picReferenceHref = new URL('/assets/css/pic-page-reference.css?v=20261230-edit', location.href).href;
       let picReferenceLink = [...document.head.querySelectorAll('link[rel="stylesheet"]')]
         .find(link => link.href === picReferenceHref);
       if (!picReferenceLink) {
@@ -265,6 +266,7 @@ function App({page}){
     }
     const iconRoots=mountLucideIcons(host);
     const stopSmooth=page==='summary'?enhanceSummary(host):()=>{};
+    let stopPicEdit;
     let active=true;
 
     const initialize=async()=>{
@@ -291,6 +293,7 @@ function App({page}){
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         if(!active)return;
         host.style.visibility='visible';
+        if(page==='section_admins')stopPicEdit=bindPicDialogs(host);
         if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
       }finally{stop();initialStop.current?.();initialStop.current=null;}
     };
@@ -316,7 +319,9 @@ function App({page}){
         return;
       }
       pendingForms.current.add(form);
-      const submitButtons=[...document.querySelectorAll('button[type="submit"]')].filter(button=>button.form===form);
+      const dialogError=form.querySelector('dialog [role="alert"]');
+      if(dialogError)dialogError.hidden=true;
+      const submitButtons=[...document.querySelectorAll('button[type="submit"],button[data-dismiss-edit],button[data-dismiss-delete]')].filter(button=>button.form===form);
       submitButtons.forEach(button=>{button.disabled=true;button.setAttribute('aria-busy','true');});
       const operationStartedAt=Date.now();
       try{
@@ -325,7 +330,12 @@ function App({page}){
         const nextPage=target==='login'?'import':target==='logout'?'login':target==='delete_import'?'import':target;
         navigateWithLoading('/?'+new URLSearchParams({page:nextPage}),operationStartedAt);
       }catch(submitError){
-        setError(submitError.message||'Permintaan gagal. Silakan coba lagi.');
+        const message=submitError.message||'Permintaan gagal. Silakan coba lagi.';
+        if(dialogError){
+          dialogError.textContent=message;
+          dialogError.hidden=false;
+          dialogError.scrollIntoView({block:'nearest'});
+        }else setError(message);
         pendingForms.current.delete(form);
         submitButtons.forEach(button=>{button.disabled=false;button.removeAttribute('aria-busy');});
       }
@@ -338,6 +348,7 @@ function App({page}){
       active=false;
       document.removeEventListener('submit',submit);
       stopSmooth();
+      stopPicEdit?.();
       iconRoots.cleanups.forEach(cleanup=>cleanup());
       iconRoots.forEach(root=>root.unmount());
     };
@@ -371,9 +382,8 @@ function App({page}){
     });
     rows.forEach((row,index)=>{if(!row.hidden)row.querySelector('.no').textContent=String(visibleCount?rows.slice(0,index).filter(r=>!r.hidden).length+1:0)});
     count.textContent=new Intl.NumberFormat('id-ID').format(visibleCount);
-    caption.textContent=hasOpenDetailFilter
-      ? `${selectedUser?.name||'Semua petugas'}${selectedDate?` · ${selectedDate}`:''} · ${new Intl.NumberFormat('id-ID').format(visibleCount)} SPK OPEN`
-      : 'Seluruh SPK OPEN dari periode import terpilih';
+    caption.textContent=[selectedUser?.name,selectedUser?.section].filter(Boolean).join(' · ');
+    caption.hidden=!caption.textContent;
     if(reset){
       reset.hidden=!hasOpenDetailFilter;
       reset.disabled=!hasOpenDetailFilter;

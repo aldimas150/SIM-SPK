@@ -15,7 +15,8 @@ import {
 } from '../repositories/section-admins.js';
 
 export async function listPics() {
-  const pics = await listActiveSectionAdmins();
+  const admins = await listActiveSectionAdmins();
+  const pics = admins.map(admin => ({ ...admin, active: true }));
   return { pics, sections: [...new Set(pics.map((pic) => pic.section).filter(Boolean))] };
 }
 

@@ -237,8 +237,8 @@ export function mountLucideIcons(container){
     const icon=(button.textContent||'').trim().toLowerCase()==='tambah'?'UserRoundPlus':'Save';
     addBefore(button,icon,18,'lucide-button-icon');
   });
-  container.querySelectorAll('.btn-cancel,#cancelDeleteImport').forEach(button=>addBefore(button,'X',18,'lucide-button-icon'));
-  container.querySelectorAll('.btn-outline-danger,.delete-import-button,#confirmDeleteImport').forEach(button=>addBefore(button,'Trash2',18,'lucide-button-icon'));
+  container.querySelectorAll('.btn-cancel,.delete-dialog .btn-light').forEach(button=>addBefore(button,'X',18,'lucide-button-icon'));
+  container.querySelectorAll('.btn-outline-danger,.delete-import-button,.delete-dialog .btn-danger').forEach(button=>addBefore(button,'Trash2',18,'lucide-button-icon'));
   container.querySelectorAll('.pick-file').forEach(button=>{if(!button.querySelector('.lucide-icon-slot'))addBefore(button,'FolderOpen',18,'lucide-button-icon');});
   container.querySelectorAll('.reset-file').forEach(button=>addBefore(button,'RotateCcw',18,'lucide-button-icon'));
   container.querySelectorAll('.alert-success').forEach(alert=>addBefore(alert,'CircleCheck',18,'lucide-alert-icon'));
