@@ -1,5 +1,5 @@
 import XLSX from 'xlsx';
-import { value, date } from '../../calculations/spk-metrics.js';
+import { value, date, metrics } from '../../calculations/spk-metrics.js';
 import { tx } from '../db.js';
 import {
   completeImport,
@@ -17,6 +17,11 @@ function read(file, maxMegabytes) {
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: null, blankrows: false });
   const keys = (rows.shift() || []).map((value) => String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' '));
+  // Pine repeats Kode Bagian three times. Keep the last value under the legacy key.
+  const sectionColumns = keys.flatMap((key, i) => key === 'kode bagian' ? [i] : []);
+  sectionColumns.slice(0, -1).forEach((index, i) => {
+    keys[index] = 'kode bagian ' + (i + 1);
+  });
   return rows
     .map((row) => Object.fromEntries(keys.map((key, index) => [key, row[index] ?? null]).filter(([key]) => key)))
     .filter((row) => Object.values(row).some((value) => value != null && value !== ''));
@@ -26,6 +31,8 @@ export async function ingest(headerFile, analysisFile, userId) {
   const headerRows = read(headerFile, 20);
   const analysisRows = read(analysisFile, 50);
   if (!headerRows.length || !analysisRows.length) throw Error('File kosong');
+  if (!headerRows.some(row => value(row, 'kode spk', 'kode_spk'))) throw Error('Kode SPK tidak ditemukan pada Header');
+  if (!analysisRows.some(row => value(row, 'no.spk', 'no spk', 'no_spk'))) throw Error('No.SPK tidak ditemukan pada Analisa');
 
   const latestDate = analysisRows
     .map((row) => date(value(row, 'tgl.spk', 'tgl spk', 'tgl_spk')))
@@ -72,8 +79,19 @@ export async function ingest(headerFile, analysisFile, userId) {
       if (!number) continue;
       const header = headersByCode.get(number.toLowerCase());
       if (!header) throw Error('SPK tidak ditemukan pada Header: ' + number);
-      const spkDate = date(value(row, 'tgl.spk', 'tgl spk', 'tgl_spk'));
+      row['no.spk'] = number;
+      row['tgl.spk'] = value(row, 'tgl.spk', 'tgl spk', 'tgl_spk');
+      const spkDate = date(row['tgl.spk']);
       const status = header.status;
+      const supplied = [
+        value(row, 'tepat waktu'),
+        value(row, '3-7 hari', '3 - 7 hari'),
+        value(row, '>7 hari', '> 7 hari', 'lebih dari 7 hari'),
+      ];
+      const calculated = metrics(row, status);
+      const categories = supplied.every(v => v == null)
+        ? [calculated.tepat_waktu, calculated.tiga_tujuh_hari, calculated.lebih_tujuh_hari]
+        : supplied.map(v => Math.trunc(Number(v) || 0));
       await upsertAnalysis(connection, [
         importId,
         number,
@@ -84,9 +102,7 @@ export async function ingest(headerFile, analysisFile, userId) {
         status,
         header.createdBy || null,
         +(String(status).trim().toLowerCase() !== 'close'),
-        Math.trunc(Number(value(row, 'tepat waktu')) || 0),
-        Math.trunc(Number(value(row, '3-7 hari', '3 - 7 hari')) || 0),
-        Math.trunc(Number(value(row, '>7 hari', '> 7 hari', 'lebih dari 7 hari')) || 0),
+        ...categories,
         JSON.stringify(row),
       ]);
     }

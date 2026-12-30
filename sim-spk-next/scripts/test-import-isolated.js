@@ -106,14 +106,23 @@ try {
   const analysisBuffer = await readFile(path.join(projectRoot, 'public', 'data-contoh', 'Analisa.xlsx'));
   const importForm = new FormData();
   importForm.set('_csrf', loggedIn.csrf);
-  importForm.set('header_file', new File([headerBuffer], 'Header.xlsx'));
-  importForm.set('analisa_file', new File([analysisBuffer], 'Analisa.xlsx'));
+  importForm.set('header_file', new File([headerBuffer], 'Header Pine.XLSX'));
+  importForm.set('analisa_file', new File([analysisBuffer], 'Analisa pine.XLSX'));
   const importResponse = await callApi('import', { cookie: adminCookie, method: 'POST', fields: importForm });
   assert.equal(importResponse.status, 200);
   assert.match((await importResponse.json()).message, /Import berhasil/);
   const imported = await summary();
   assert.ok(imported.currentImport);
-  assert.ok(imported.totals.total_spk > 0);
+  assert.equal(imported.totals.total_spk, 5);
+  const [categories] = await db.query(
+    'SELECT tepat_waktu, tiga_tujuh_hari, lebih_tujuh_hari FROM spk_analyses ORDER BY spk_no',
+  );
+  assert.deepEqual(categories.map(row => Object.values(row).map(Number)), [
+    [1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0], [0, 0, 0],
+  ]);
+  const [[firstHeader]] = await db.query('SELECT raw_data FROM spk_headers ORDER BY spk_code LIMIT 1');
+  const raw = JSON.parse(firstHeader.raw_data);
+  assert.deepEqual([raw['kode bagian 1'], raw['kode bagian 2'], raw['kode bagian']], ['PL1', '', 'BB11']);
   assert.ok(imported.totals.open + imported.totals.closed === imported.totals.total_spk);
   const historyResponse = await callApi('import', { cookie: adminCookie });
   assert.equal((await historyResponse.json()).total, 1);
