@@ -1025,7 +1025,8 @@
 .root .recapCard:first-child thead th:nth-last-child(2) { width: 15%; }
 .root .recapCard:first-child thead th:last-child { width: 13%; }
 .root .recapCard:nth-child(2) thead th:first-child { width: 13%; }
-.root .recapCard:nth-child(2) thead th:nth-child(2) { width: 16%; }
+.root .recapCard:nth-child(2) .scroll table { min-width: 660px; }
+.root .recapCard:nth-child(2) thead th:nth-child(2) { width: 124px; }
 .root .recapCard:nth-child(2) thead th:nth-child(3) { width: 15%; }
 .root .recapCard thead th:nth-last-child(2) { width: 13%; }
 .root .recapCard thead th:last-child { width: 12%; }
@@ -1062,6 +1063,12 @@
   line-height: 1.45;
 }
 .root .recapCard .scroll tr > :first-child { padding-inline: 4px; text-align: left; }
+.root .recapCard:nth-child(2) .scroll tr > :nth-child(2) {
+  padding-inline: 10px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
 .root .recapCard .scroll tbody th[scope="row"] {
   position: static;
   background: #f7f8fa;
@@ -1072,10 +1079,9 @@
 .root .recapCard .scroll tbody tr:hover :is(th, td) { background: #f3f5f7; }
 .root .recapCard .scroll tbody tr:last-child :is(th, td) { border-bottom: 0; }
 .root .recapCard .percentBadge { min-height: 25px; max-width: 100%; padding: 4px; font-weight: 600; white-space: normal; }
-.recapCard .percentBadge { color: #000 !important; }
-.recapCard .badgeLow { background: #72edaa; }
-.recapCard .badgeMedium { background: #ffdf56; }
-.recapCard .badgeHigh { background: #ff8989; }
+.recapCard .badgeLow { background: #00c853; color: #fff; }
+.recapCard .badgeMedium { background: #ffe500; color: #000; }
+.recapCard .badgeHigh { background: #ff3c43; color: #fff; }
 .root .recapCard .sourceText {
   margin: 20px -20px -20px;
   padding: 15px 20px;
