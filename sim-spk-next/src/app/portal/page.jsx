@@ -24,7 +24,7 @@ export default function PortalPage() {
               </div>
             </div>
             <nav aria-label="Navigasi utama">
-              <a href="#portal"><Globe size={16} aria-hidden="true" /> Portal Utama Estate</a>
+              <a href="https://estatepg1.online/"><Globe size={16} aria-hidden="true" /> Portal Utama Estate</a>
               <a href="/login" className={styles.admin}><ShieldCheck size={16} aria-hidden="true" /> Admin Pusat</a>
             </nav>
           </div>
