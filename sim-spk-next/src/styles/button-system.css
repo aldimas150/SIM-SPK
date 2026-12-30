@@ -175,22 +175,31 @@
 #openSpkDetail .panel-head > .reset-open-detail {
   width: auto !important;
   min-width: 0 !important;
-  height: 26px !important;
-  min-height: 26px !important;
-  padding: 4px 8px !important;
-  gap: 4px !important;
-  border-radius: 6px !important;
-  font-size: var(--font-button-compact, 11px) !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  border: 2px solid var(--spk-ui-green, #008447) !important;
+  background: #fff !important;
+  color: #000 !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
   font-weight: var(--font-weight-medium, 500) !important;
   line-height: 1 !important;
 }
 
 #openSpkDetail .panel-head > .reset-open-detail .lucide-icon-slot,
 #openSpkDetail .panel-head > .reset-open-detail svg {
-  flex: 0 0 12px !important;
-  width: 12px !important;
-  height: 12px !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--spk-ui-green, #008447) !important;
+  stroke-width: 2.4 !important;
 }
+
+#openSpkDetail .panel-head > .reset-open-detail:hover { border-color: #006b39 !important; }
+#openSpkDetail .panel-head > .reset-open-detail:active { border-color: #00562e !important; }
+#openSpkDetail .panel-head > .reset-open-detail:focus-visible { outline: 2px solid var(--spk-ui-green, #008447); outline-offset: 2px; }
 
 body.summary-dashboard .close-month-controls button {
   --month-button-size: 28px;

@@ -12,6 +12,7 @@ import {
   Menu,
   UserRoundMinus,
   UserRoundCog,
+  Layers,
   Search,
 } from 'lucide-react';
 import { minimumPageMs } from '../../components/layout/page-loading.js';
@@ -196,7 +197,10 @@ function BackdateContent() {
       <section className={`${styles.card} ${styles.tableCard} ${styles.recapCard}`}>
         <div className={styles.recapCardHeader}>
           <h3>{title}</h3>
-          <span className={styles.recapCount}>{fmt(rows.length)} {labels.length === 2 ? 'bagian' : 'admin'}</span>
+          <span className={styles.recapCount}>
+            {labels.length === 2 ? <Layers aria-hidden="true" size={18} /> : <UsersRound aria-hidden="true" size={18} />}
+            {fmt(rows.length)} {labels.length === 2 ? 'bagian' : 'admin'}
+          </span>
         </div>
         <ReportTable title={title} rows={rows} sortedBy="Jml Backdate"
           columns={[...labels, 'Total SPK', '< 3 hari', '3–7 hari', '> 7 hari', 'Jml Backdate', '% Backdate']}

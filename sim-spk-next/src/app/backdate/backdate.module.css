@@ -49,13 +49,18 @@
   }
   .root .statsGrid .statUnit { color: inherit !important; }
   .statLabel, .statNote, .sourceText, .chartHeader p, .chartFootnote,
-  .chartEmpty, .legendItem, .legendItem small, .recapCount, .recapHeading p,
+  .chartEmpty, .legendItem, .legendItem small, .recapHeading p,
   .percentBadge, .dayBadge, .loadingCompact {
     font-size: var(--font-caption) !important;
     line-height: 1.5 !important;
   }
   .legendItem strong { font-size: var(--font-caption) !important; font-weight: 600 !important; }
   .chartHeader h3 { font-size: 16px !important; line-height: 1.4 !important; }
+  .root .recapCount {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+  }
 }
 
 /* Backdate content styling. The surrounding shell is shared with Summary,
@@ -982,6 +987,7 @@
 }
 .recapCardHeader {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -995,17 +1001,21 @@
   line-height: 1.35;
   letter-spacing: -.2px;
 }
-.recapCount {
-  flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 7px;
-  background: #e5f6ec;
-  color: #166534;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.35;
+.root .recapCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 36px !important;
+  min-height: 36px !important;
+  gap: 6px !important;
+  padding: 0 12px !important;
+  border-radius: 8px;
+  color: #000;
+  background: #eaf6ef;
   white-space: nowrap;
 }
+.recapCount svg { color: #008447; stroke-width: 2.4 !important; }
 .root .recapCard .scroll {
   --head-height: 50px;
   --row-height: 46px;
@@ -1101,7 +1111,6 @@
   .recapSection .recapCard { padding: 0 14px 14px; border-radius: 13px; }
   .recapCardHeader { padding: 18px 0; }
   .recapCardHeader h3 { font-size: 16px; }
-  .recapCount { font-size: 11px; padding: 4px 8px; }
   .root .recapCard .sourceText { margin: 16px -14px -14px; padding: 12px 14px; }
 }
 
