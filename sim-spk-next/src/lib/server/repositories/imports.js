@@ -25,6 +25,11 @@ export function upsertImport(connection, values) {
   );
 }
 
+export async function clearImportRows(connection, importId) {
+  await q('DELETE FROM spk_analyses WHERE spk_import_id=?', [importId], connection);
+  await q('DELETE FROM spk_headers WHERE spk_import_id=?', [importId], connection);
+}
+
 export function upsertHeader(connection, values) {
   return q(
     'INSERT INTO spk_headers(spk_import_id,spk_code,mandor_name,spk_status,created_by,raw_data) VALUES(?,?,?,?,?,?) ON DUPLICATE KEY UPDATE mandor_name=VALUES(mandor_name),spk_status=VALUES(spk_status),created_by=VALUES(created_by),raw_data=VALUES(raw_data)',

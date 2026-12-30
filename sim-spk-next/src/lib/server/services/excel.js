@@ -2,6 +2,7 @@ import XLSX from 'xlsx';
 import { value, date, metrics } from '../../calculations/spk-metrics.js';
 import { tx } from '../db.js';
 import {
+  clearImportRows,
   completeImport,
   getCodeAliases,
   upsertAnalysis,
@@ -51,6 +52,8 @@ export async function ingest(headerFile, analysisFile, userId) {
       userId,
     ]);
     const importId = importResult.insertId;
+    // The period upsert locks this import until the replacement commits or rolls back.
+    await clearImportRows(connection, importId);
     const headersByCode = new Map();
 
     for (const row of headerRows) {

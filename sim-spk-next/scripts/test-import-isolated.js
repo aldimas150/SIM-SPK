@@ -144,6 +144,32 @@ try {
   const [[partial]] = await db.query('SELECT COUNT(*) AS count FROM spk_imports WHERE report_year=2099 AND report_month=1');
   assert.equal(Number(partial.count), 0, 'Failed import must roll back its import row');
 
+  const excelFile = (name, rows) => {
+    const book = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(rows), name);
+    const buffer = XLSX.write(book, { type: 'buffer', bookType: 'xlsx' });
+    return { originalname: name + '.xlsx', size: buffer.length, buffer };
+  };
+  const replace = (numbers, status, extra = []) => ingest(
+    excelFile('Header', [['Kode SPK', 'SPK Status'], ...numbers.map(n => [n, status])]),
+    excelFile('Analisa', [['No.SPK', 'Tgl.SPK'], ...numbers.concat(extra).map(n => [n, '2099-01-01'])]),
+    1,
+  );
+  await replace(['A', 'B'], 'Open');
+  const january = await summary();
+  await replace(['B'], 'Close');
+  await assert.rejects(() => replace(['C'], 'Open', ['MISSING']), /SPK tidak ditemukan/);
+  const replaced = await summary(january.importId);
+  assert.equal(replaced.totals.total_spk, 1);
+  assert.equal(replaced.totals.open, 0);
+  assert.equal(replaced.totals.daily[1], 0);
+  for (const [table, key] of [['spk_headers', 'spk_code'], ['spk_analyses', 'spk_no']]) {
+    const records = await q('SELECT ' + key + ' AS code FROM ' + table + ' WHERE spk_import_id=?', [january.importId]);
+    assert.deepEqual(records.map(r => r.code), ['B']);
+  }
+  assert.equal((await summary(imported.importId)).totals.total_spk, 5);
+  await q('DELETE FROM spk_imports WHERE id=?', [january.importId]);
+
   const deleteForm = new FormData();
   deleteForm.set('_csrf', loggedIn.csrf);
   deleteForm.set('import_id', String(imported.importId));
