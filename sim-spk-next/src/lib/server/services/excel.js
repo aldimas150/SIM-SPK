@@ -51,7 +51,7 @@ export async function ingest(headerFile, analysisFile, userId) {
       analysisFile.originalname,
       userId,
     ]);
-    const importId = importResult.insertId;
+    const importId = importResult.rows[0].id;
     // The period upsert locks this import until the replacement commits or rolls back.
     await clearImportRows(connection, importId);
     const headersByCode = new Map();

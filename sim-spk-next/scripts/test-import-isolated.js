@@ -2,45 +2,31 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import mysql from 'mysql2/promise';
+import pg from 'pg';
 import bcrypt from 'bcryptjs';
 import XLSX from 'xlsx';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const testDatabase = 'sim_spk_migration_test_' + Date.now();
-const dbHost = process.env.DB_HOST || '127.0.0.1';
-if (!['127.0.0.1', 'localhost', '::1'].includes(dbHost.toLowerCase())) {
-  throw new Error('Isolated import tests are restricted to a local Laragon MySQL host.');
-}
-const rootConnection = await mysql.createConnection({
-  host: dbHost,
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  multipleStatements: true,
-});
+if (!['127.0.0.1', 'localhost', '::1'].includes(process.env.PGHOST)) throw Error('Local PostgreSQL only');
+const rootConnection = new pg.Client();
+await rootConnection.connect();
 let created = false;
 let testPool;
 
 try {
-  const [found] = await rootConnection.query('SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME=?', [testDatabase]);
-  assert.equal(found.length, 0, 'The isolated test database name must be unused');
-  await rootConnection.query('CREATE DATABASE `' + testDatabase + '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
+  await rootConnection.query('CREATE DATABASE ' + testDatabase);
   created = true;
-
-  const schemaPath = path.join(projectRoot, 'database', 'monitoring_spk.sql');
-  const schema = (await readFile(schemaPath, 'utf8'))
-    .replaceAll('CREATE DATABASE IF NOT EXISTS monitoring_spk', 'CREATE DATABASE IF NOT EXISTS ' + testDatabase)
-    .replaceAll('USE monitoring_spk;', 'USE ' + testDatabase + ';');
-  await rootConnection.query(schema);
-  await rootConnection.query('CREATE TABLE sessions(session_id VARCHAR(128) NOT NULL PRIMARY KEY, expires INT UNSIGNED NOT NULL, data MEDIUMTEXT) ENGINE=InnoDB');
+  process.env.PGDATABASE = testDatabase;
+  const setup = new pg.Client();
+  await setup.connect();
+  try {
+    await setup.query(await readFile(path.join(projectRoot, 'database', 'postgresql.sql'), 'utf8'));
+  } finally {
+    await setup.end();
+  }
   const hashedPassword = await bcrypt.hash('migration-test-password', 4);
-  await rootConnection.query(
-    'INSERT INTO users(name,email,password,role) VALUES(?,?,?,\'admin\')',
-    ['Migration Test', 'migration-test@example.invalid', hashedPassword],
-  );
 
-  process.env.DB_NAME = testDatabase;
   const [{ db, q }, { ingest }, { summary }, { handleApi }] = await Promise.all([
     import('../src/lib/server/db.js'),
     import('../src/lib/server/services/excel.js'),
@@ -48,6 +34,9 @@ try {
     import('../src/lib/server/api-handler.js'),
   ]);
   testPool = db;
+  assert.equal((await q('SELECT current_database() AS name'))[0].name, testDatabase);
+  await q("INSERT INTO users(name,email,password) VALUES($1,$2,$3)",
+    ['Migration Test', 'migration-test@example.invalid', hashedPassword]);
 
   const callApi = (page, { cookie, method = 'GET', fields } = {}) => {
     const headers = cookie ? { cookie } : {};
@@ -114,13 +103,13 @@ try {
   const imported = await summary();
   assert.ok(imported.currentImport);
   assert.equal(imported.totals.total_spk, 5);
-  const [categories] = await db.query(
+  const categories = await q(
     'SELECT tepat_waktu, tiga_tujuh_hari, lebih_tujuh_hari FROM spk_analyses ORDER BY spk_no',
   );
   assert.deepEqual(categories.map(row => Object.values(row).map(Number)), [
     [1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0], [0, 0, 0],
   ]);
-  const [[firstHeader]] = await db.query('SELECT raw_data FROM spk_headers ORDER BY spk_code LIMIT 1');
+  const [firstHeader] = await q('SELECT raw_data FROM spk_headers ORDER BY spk_code LIMIT 1');
   const raw = JSON.parse(firstHeader.raw_data);
   assert.deepEqual([raw['kode bagian 1'], raw['kode bagian 2'], raw['kode bagian']], ['PL1', '', 'BB11']);
   assert.ok(imported.totals.open + imported.totals.closed === imported.totals.total_spk);
@@ -141,7 +130,7 @@ try {
     ),
     /SPK tidak ditemukan pada Header/,
   );
-  const [[partial]] = await db.query('SELECT COUNT(*) AS count FROM spk_imports WHERE report_year=2099 AND report_month=1');
+  const [partial] = await q('SELECT COUNT(*) AS count FROM spk_imports WHERE report_year=2099 AND report_month=1');
   assert.equal(Number(partial.count), 0, 'Failed import must roll back its import row');
 
   const excelFile = (name, rows) => {
@@ -172,11 +161,11 @@ try {
   assert.equal(replaced.totals.open, 0);
   assert.equal(replaced.totals.daily[1], 0);
   for (const [table, key] of [['spk_headers', 'spk_code'], ['spk_analyses', 'spk_no']]) {
-    const records = await q('SELECT ' + key + ' AS code FROM ' + table + ' WHERE spk_import_id=?', [january.importId]);
+    const records = await q('SELECT ' + key + ' AS code FROM ' + table + ' WHERE spk_import_id=$1', [january.importId]);
     assert.deepEqual(records.map(r => r.code), ['B']);
   }
   assert.equal((await summary(imported.importId)).totals.total_spk, 5);
-  await q('DELETE FROM spk_imports WHERE id=?', [january.importId]);
+  await q('DELETE FROM spk_imports WHERE id=$1', [january.importId]);
 
   const deleteForm = new FormData();
   deleteForm.set('_csrf', loggedIn.csrf);
@@ -200,7 +189,7 @@ try {
   console.log('Isolated integration passed: admin login/logout, PIC create/rename/delete, Excel import/history, Summary/export, import delete, and rollback.');
 } catch (error) {
   if (!created) {
-    console.error('Isolated import test could not create a temporary schema. Check MySQL CREATE DATABASE permission.');
+    console.error('Isolated import test could not create a temporary schema. Check PostgreSQL CREATE DATABASE permission.');
   } else {
     console.error('Isolated import test failed. The temporary schema will be removed.');
   }
@@ -208,6 +197,6 @@ try {
   process.exitCode = 1;
 } finally {
   if (testPool) await testPool.end();
-  if (created) await rootConnection.query('DROP DATABASE `' + testDatabase + '`');
+  if (created) await rootConnection.query('DROP DATABASE ' + testDatabase);
   await rootConnection.end();
 }

@@ -15,5 +15,5 @@ export async function importFiles(headerFile, analysisFile, userId) {
 
 export async function deleteImport(importId) {
   const result = await deleteImportById(importId);
-  return result.affectedRows > 0;
+  return result.rowCount > 0;
 }

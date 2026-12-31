@@ -1,4 +1,35 @@
-import mysql from 'mysql2/promise';
-export const options={host:process.env.DB_HOST||'127.0.0.1',port:Number(process.env.DB_PORT||3306),user:process.env.DB_USER||'root',password:process.env.DB_PASSWORD||'',database:process.env.DB_NAME||'monitoring_spk',dateStrings:true};
-export const db=mysql.createPool(options);export const q=async(sql,args=[],c=db)=>(await c.query(sql,args))[0];
-export async function tx(fn){const c=await db.getConnection();try{await c.beginTransaction();const r=await fn(c);await c.commit();return r}catch(e){await c.rollback();throw e}finally{c.release()}}
+﻿import pg from 'pg';
+
+// Preserve calendar dates and local timestamp strings used by the API.
+const types = {
+  getTypeParser(oid, format) {
+    if (format !== 'binary') {
+      if (oid === 1082) return value => value;
+      if (oid === 1184) return value => value.slice(0, 19);
+      if (oid === 20) return value => Number.isSafeInteger(Number(value)) ? Number(value) : value;
+    }
+    return pg.types.getTypeParser(oid, format);
+  },
+};
+
+export const db = new pg.Pool({ types, connectionTimeoutMillis: 10000 });
+
+export async function q(sql, args = [], connection = db) {
+  const result = await connection.query(sql, args);
+  return result.command === 'SELECT' ? result.rows : result;
+}
+
+export async function tx(fn) {
+  const connection = await db.connect();
+  try {
+    await connection.query('BEGIN');
+    const result = await fn(connection);
+    await connection.query('COMMIT');
+    return result;
+  } catch (error) {
+    await connection.query('ROLLBACK');
+    throw error;
+  } finally {
+    connection.release();
+  }
+}

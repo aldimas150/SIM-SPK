@@ -29,7 +29,7 @@ export async function savePic(body) {
   await tx(async (connection) => {
     if (body.action === 'delete') {
       const result = await softDeleteSectionAdmin(connection, code);
-      if (!result.affectedRows) throw Error('PIC tidak ditemukan');
+      if (!result.rowCount) throw Error('PIC tidak ditemukan');
       return;
     }
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { db, q } from '../src/lib/server/db.js';
 
-const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3001';
+const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 const temporarySessionIds = new Set();
 const cookiePair = (response) => {
   const value = response.headers.get('set-cookie')?.split(';', 1)[0];
@@ -35,10 +35,29 @@ try {
   const summaryResponse = await fetch(base + '/api?page=summary', { headers });
   assert.equal(summaryResponse.status, 200);
   const summary = await summaryResponse.json();
-  assert.equal(summary.totals.total_spk, 2376);
-  assert.equal(summary.totals.open, 1452);
-  assert.equal(summary.totals.closed, 924);
-  assert.equal(summary.totals.lead_time_spk, 7.393250688705234);
+  const [expected] = await q(`
+    WITH latest AS (
+      SELECT id, make_date(report_year, report_month, 1) AS start_date
+      FROM spk_imports ORDER BY report_year DESC, report_month DESC, id DESC LIMIT 1
+    ), data AS (
+      SELECT a.*, tgl_spk >= start_date AND tgl_spk < start_date + interval '1 month' AS in_period
+      FROM latest JOIN spk_analyses a ON a.spk_import_id = latest.id
+    ), dated AS (
+      SELECT *, max(tgl_spk) FILTER (WHERE in_period) OVER () AS ref FROM data
+    )
+    SELECT spk_import_id, sum(spk_count) AS total,
+      coalesce(sum(is_open) FILTER (WHERE in_period), 0) AS open,
+      avg(greatest(0, ref - tgl_spk)) FILTER (
+        WHERE is_open = 1 AND tgl_spk IS NOT NULL AND ref IS NOT NULL
+      )::float8 AS lead
+    FROM dated GROUP BY spk_import_id
+  `);
+  assert.ok(expected, 'HTTP smoke requires an imported report');
+  assert.equal(summary.importId, expected.spk_import_id);
+  assert.equal(summary.totals.total_spk, expected.total);
+  assert.equal(summary.totals.open, expected.open);
+  assert.equal(summary.totals.closed, expected.total - expected.open);
+  assert.equal(summary.totals.lead_time_spk, expected.lead);
 
   const explicitApiResponse = await fetch(base + '/api/summary', { headers });
   assert.equal(explicitApiResponse.status, 200);
@@ -69,7 +88,7 @@ try {
   console.log('HTTP smoke passed: page routing, legacy/explicit Summary APIs, totals, access guard, invalid-login response and logout.');
 } finally {
   if (temporarySessionIds.size) {
-    await q('DELETE FROM sessions WHERE session_id IN (' + [...temporarySessionIds].map(() => '?').join(',') + ')', [...temporarySessionIds]);
+    await q('DELETE FROM sessions WHERE session_id = ANY($1::text[])', [[...temporarySessionIds]]);
   }
   await db.end();
 }

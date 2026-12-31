@@ -14,8 +14,8 @@ try {
   const hashedPassword = await bcrypt.hash(password, 12);
   await q(
     `INSERT INTO users (name, email, password, role)
-     VALUES (?, ?, ?, 'admin')
-     ON DUPLICATE KEY UPDATE name=VALUES(name),password=VALUES(password),role='admin'`,
+     VALUES ($1, $2, $3, 'admin')
+     ON CONFLICT (email) DO UPDATE SET name=EXCLUDED.name,password=EXCLUDED.password,role='admin'`,
     [name.trim(), email.trim(), hashedPassword],
   );
   console.log('Akun Administrator berhasil disimpan.');

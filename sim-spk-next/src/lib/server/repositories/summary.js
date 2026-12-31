@@ -10,14 +10,14 @@ export function getPicsForSummary() {
 
 export function getAnalysisRows(importId) {
   return q(
-    'SELECT a.*,h.created_by AS header_by FROM spk_analyses a LEFT JOIN spk_headers h ON h.spk_import_id=a.spk_import_id AND h.spk_code=a.spk_no WHERE a.spk_import_id=? ORDER BY a.id',
+    'SELECT a.*,h.created_by AS header_by FROM spk_analyses a LEFT JOIN spk_headers h ON h.spk_import_id=a.spk_import_id AND h.spk_code=a.spk_no WHERE a.spk_import_id=$1 ORDER BY a.id',
     [importId],
   );
 }
 
 export function getHeadersForBackdate(importId) {
   return q(
-    'SELECT spk_code,created_by,raw_data FROM spk_headers WHERE spk_import_id=? ORDER BY id',
+    'SELECT spk_code,created_by,raw_data FROM spk_headers WHERE spk_import_id=$1 ORDER BY id',
     [importId],
   );
 }

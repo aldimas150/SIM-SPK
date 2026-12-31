@@ -1,33 +1,14 @@
 # SIM-SPK Next.js
 
-Next.js App Router migration for the existing SIM-SPK application. The original React/Vite + Express implementation stays alongside this folder for comparison and rollback. Existing page HTML, CSS classes, images, scripts and XLSX sample downloads are reused.
+The app uses PostgreSQL 18 and Node.js 20.9 or newer.
 
-## Requirements
+## Local setup
 
-- Node.js 20.9 or newer
-- npm
-- Laragon MySQL with the existing `monitoring_spk` database
-
-## Local setup with Laragon
-
-1. Start MySQL from Laragon. Keep the existing database and tables; this project does not run schema changes automatically.
-2. Copy `.env.example` to `.env.local`.
-3. Fill `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` for the existing Laragon database.
-4. Set `SESSION_SECRET` to the same value as the current Express deployment if existing `connect.sid` sessions should remain valid. It must be at least 32 characters.
-5. Run the app:
-
-   ```powershell
-   npm install
-   npm run dev
-   ```
-
-6. Open `http://localhost:3000/summary`. The existing Summary can remain public when `PUBLIC_SUMMARY=true` (default); Import and PIC pages require an Administrator.
-
-For a production build, run `npm run build` followed by `npm run start`. `npm run admin` runs the existing interactive administrator create/update flow using `.env.local`.
-
-## Environment
-
-`.env.local` is ignored by Git. `.env.example` contains safe local defaults and placeholders; never commit DB passwords or session secrets. `SESSION_COOKIE_SECURE` may be `true` behind HTTPS. Keep it `false` for Laragon over local HTTP.
+1. Run `npm ci`. Start PostgreSQL. For a new installation create an empty database named `monitoring_spk`.
+2. For an empty installation run `database/postgresql.sql` in a transaction as the database owner with permission to install citext. Skip this step if the tables already exist.
+3. Copy `.env.example` to `.env.local`. Set a fresh SESSION_SECRET and the credentials of a dedicated login role with CONNECT on the database, USAGE on public and the app sequences, and SELECT, INSERT, UPDATE, DELETE on the seven app tables. The local deployment uses sim_spk_app and Asia/Bangkok time.
+4. On a new installation run `npm run admin` to create the administrator. Migrated users retain their password hashes. Sessions start empty.
+5. Run `npm run dev` and open http://localhost:3000/summary. For production use `npm run build` then `npm start`. Set SESSION_COOKIE_SECURE=true behind HTTPS.
 
 ## Routes
 
@@ -48,18 +29,4 @@ npm test
 npm run build
 ```
 
-The unit suite covers workflow duration, import-period selection, CSV output, view templates, chart/detail selection and month navigation. Additional checks are available when the local Laragon MySQL and dev server are running:
-
-```powershell
-npm run dev
-# In another terminal:
-npm run test:http
-npm run test:db-parity
-npm run test:import
-```
-
-`test:db-parity` reads the existing database and compares the old/new Summary DTOs. `test:import` is restricted to a loopback MySQL host; it creates a unique temporary schema from the existing SQL, exercises login/PIC/import/export/rollback, and drops only that temporary schema afterward. The running app itself never creates or changes database tables. See `docs/BASELINE.md` for the recorded results and browser verification limitation.
-
-## Migration details
-
-See [`docs/MIGRATION_MAP.md`](docs/MIGRATION_MAP.md) for the audited source-to-target map, legacy API contracts, session compatibility and calculation findings. The source React/Vite and Express folders were retained; no migration step modifies the live MySQL data or schema.
+Run `npm run test:http` with the server running on port 3000 and an imported report. Set TEST_BASE_URL for another port. Run `npm run test:import` to check login, PIC changes, imports, exports and rollback in a disposable local PostgreSQL database. For this isolated test, provide PGHOST, PGPORT, PGDATABASE, PGUSER and PGPASSWORD in .env.migration.local for a local PostgreSQL role with CREATEDB. Keep the application role separate.
