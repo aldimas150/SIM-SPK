@@ -1,4 +1,4 @@
-import { Activity, Boxes, ClipboardList, Warehouse, ArrowRight, Globe, ShieldCheck } from 'lucide-react';
+import { Activity, Boxes, ClipboardList, Warehouse, ArrowRight, Globe, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { LoadingProvider } from '../../components/layout/LoadingContext.jsx';
 import styles from './portal.module.css';
 
@@ -48,7 +48,10 @@ export default function PortalPage() {
                 <article className={styles.card} key={title} id={title.replaceAll(' ', '-')}>
                   <div className={styles.cardTop}>
                     <div className={styles.icon}><Icon size={22} aria-hidden="true" /></div>
-                    <span>{href ? 'Aktif' : 'Dalam Pembuatan'}</span>
+                    <span>
+                      {!href && <TriangleAlert size={13} aria-hidden="true" />}
+                      {href ? 'Aktif' : 'Dalam Pembuatan'}
+                    </span>
                   </div>
                   <h3>{title}</h3>
                   <p className={styles.subtitle}>{subtitle}</p>
