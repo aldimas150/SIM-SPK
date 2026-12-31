@@ -5,9 +5,10 @@ import { ClipboardList, CalendarClock, Percent, Clock3 } from 'lucide-react';
 import { buildBackdateChartData } from '../../lib/calculations/backdate-chart-data.js';
 import styles from '../../app/backdate/backdate.module.css';
 
-const GREEN = '#1da56d';
-const YELLOW = '#e3aa30';
-const RED = '#dc5c5f';
+const GREEN = '#28cb90';
+const YELLOW = '#ffbf38';
+const RED = '#ff7175';
+const TURQUOISE = '#18baca';
 const LABELS = ['< 3 hari', '3–7 hari', '> 7 hari'];
 const COLORS = [GREEN, YELLOW, RED];
 const integer = (value) => new Intl.NumberFormat('id-ID').format(Number(value) || 0);
@@ -111,10 +112,10 @@ function CategoryChart({ categories, total }) {
 }
 
 function sectionBarColor(percent) {
-  if (percent >= 25) return '#d94445';
-  if (percent >= 14) return '#ec842b';
-  if (percent >= 10) return '#13818f';
-  return '#1c9e5a';
+  if (percent >= 25) return RED;
+  if (percent >= 14) return '#ffa340';
+  if (percent >= 10) return TURQUOISE;
+  return GREEN;
 }
 
 function HorizontalChart({ rows, mode, onSelect }) {
@@ -127,11 +128,11 @@ function HorizontalChart({ rows, mode, onSelect }) {
     const barColor = ({ chart, dataIndex }) => {
       if (isPercent) return sectionBarColor(values[dataIndex]);
       const area = chart.chartArea;
-      if (!area || !values[dataIndex]) return '#13818f';
+      if (!area || !values[dataIndex]) return TURQUOISE;
       const end = area.left + area.width * values[dataIndex] / maxValue;
       const gradient = chart.ctx.createLinearGradient(area.left, 0, end, 0);
-      gradient.addColorStop(0, '#13818f');
-      gradient.addColorStop(1, '#1c9e5a');
+      gradient.addColorStop(0, TURQUOISE);
+      gradient.addColorStop(1, GREEN);
       return gradient;
     };
     return {
